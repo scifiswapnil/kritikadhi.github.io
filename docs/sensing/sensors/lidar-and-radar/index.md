@@ -84,12 +84,41 @@ A 2D lidar in a room. Change the angular resolution and watch the points thin ou
 | Points per second, rotation rate | 5–20 Hz spins. Faster spin = more frames but coarser horizontal resolution. |
 | Wavelength | 905 nm (cheaper silicon detectors, power limited for eye safety) vs 1550 nm (more power allowed, longer range, costlier). Check the laser safety class (Class 1 is eye-safe). |
 | Multiple returns | a beam can hit a leaf edge and the wall behind; dual-return lidars report both. |
-| Solid-state, MEMS, flash, FMCW | no big spinning head. FMCW lidar also measures per-point velocity like radar. |
+| Solid-state, MEMS, flash, FMCW | no big spinning head; see [Kinds of lidar today](#kinds-of-lidar-today) below. |
 
 **Motion distortion.** A spinning lidar takes 50–100 ms per turn. If the robot moves during the turn, the
 scan is smeared. Good pipelines **deskew** each point using the [IMU](../imu/index.md) or odometry pose at
 the instant it was measured. Then come [point cloud processing](../../computer-vision/point-cloud-processing/index.md)
 and [clustering and shape fitting](../../computer-vision/lidar-object-fitting/index.md).
+
+## Kinds of lidar today
+
+The old picture of a lidar is a spinning bucket on a car roof. Today there are several ways to point the beam
+and several ways to measure the range.
+
+**How the beam is steered**
+
+| Type | How it works | Good at | Watch out for |
+|---|---|---|---|
+| Mechanical spinning | a stack of lasers and detectors (16–128 channels) rotates 10–20 times a second | 360° view, mature, the robotics workhorse | moving parts, size, motion distortion per turn |
+| Non-repetitive / prism scanning | rotating prisms trace a rosette pattern that fills in over time | cheap, dense coverage if you wait, popular for mapping | sparse in one short frame; accumulate scans |
+| MEMS mirror | a tiny tilting mirror steers one or a few beams | small, no big spinning part, automotive forward lidar | limited field of view per unit |
+| Optical phased array (OPA) | steers light electronically, like a phased-array radar | truly solid state, no moving parts | still early; range and beam quality are improving |
+| Flash | lights the whole scene at once and images it on a 2D detector array | no scanning, no motion distortion, very compact | short range, because the light is spread out |
+| Digital / SPAD array | 2D arrays of single-photon detectors read like a camera sensor | camera-like resolution and simplicity, falling cost | sunlight noise, needs clever histogram processing |
+
+**How the range is measured**
+
+| Method | Idea | What it adds |
+|---|---|---|
+| Pulsed time of flight | time a short pulse out and back, $r = c\Delta t/2$ | simple, long range; most lidars |
+| SPAD photon counting | count single photons over many pulses and build a histogram | very sensitive, cheap silicon, works with low laser power |
+| FMCW (frequency modulated continuous wave) | sweep the laser's frequency, mix the echo with the outgoing light, like FMCW radar | **velocity of every point** from Doppler, immunity to sunlight and other lidars' light |
+
+**Other trends worth knowing**: lidars that output a camera-like intensity or ambient image alongside depth,
+so image networks can run on lidar data; 1550 nm units with longer range at eye-safe power; and very small
+multi-zone dToF sensors (8×8 zones, a few metres) used as cheap proximity "lidars" on small robots. The
+[Depth cameras](../depth-cameras/index.md) lesson covers SPAD direct ToF in more detail.
 
 ## Radar datasheet words
 

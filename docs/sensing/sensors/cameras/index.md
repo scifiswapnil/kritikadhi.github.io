@@ -5,7 +5,7 @@ summary: "The pinhole model, lens distortion and why we calibrate it with a chec
 difficulty: intermediate
 status: complete
 prerequisites: ["rotations-and-transforms"]
-also_in: []
+also_in: ["sensing/computer-vision"]
 tags: [camera, pinhole, intrinsics, extrinsics, distortion, calibration, checkerboard, ros, stereo, disparity, depth]
 resources:
   - {title: "camera_calibration: monocular tutorial", url: "https://docs.ros.org/en/rolling/p/camera_calibration/tutorial_mono.html", by: "ROS 2 docs", kind: docs}
@@ -18,7 +18,7 @@ added: 2026-12-20
 # Cameras
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">rotations and transforms</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">rotations and transforms</span> &nbsp;·&nbsp; **Also in:** [Computer Vision](../../computer-vision/index.md) &nbsp;·&nbsp; **Leads to:** [Depth cameras](../depth-cameras/index.md), [Image sensors and shutters](../image-sensors/index.md), [Optical flow sensors](../optical-flow-sensors/index.md)</p>
 
 <!-- /kb:meta -->
 
@@ -225,13 +225,13 @@ matching fails on blank walls and repeating patterns, so many depth cameras add 
 
 | Term | What to know |
 |---|---|
-| Rolling vs global shutter | Rolling shutter reads rows one after another, so fast motion skews the image. Prefer global shutter for fast robots and visual odometry. |
+| Rolling vs global shutter | Rolling shutter reads rows one after another, so fast motion skews the image. Prefer global shutter for fast robots and visual odometry. More in [Image sensors and shutters](../image-sensors/index.md), along with event and thermal cameras. |
 | Exposure and motion blur | Long exposure in dim light smears moving scenes. Fix exposure or add light rather than letting auto-exposure wander during calibration. |
 | Dynamic range (dB) | How bright and dark a scene can be at once, such as a tunnel exit. HDR sensors help outdoors. |
 | Monochrome vs colour (Bayer) | Colour sensors interpolate a filter mosaic; monochrome is sharper and more sensitive, often preferred for SLAM. |
 | Hardware trigger and sync | Stereo pairs and camera-IMU rigs need frames captured at the same instant with accurate timestamps. |
 | Camera-IMU calibration | For visual-inertial odometry, tools such as Kalibr find the rotation, translation and time offset between camera and [IMU](../imu/index.md). |
-| Depth cameras | Active stereo, structured light and time of flight output a depth image directly, which is the input to [point cloud processing](../../computer-vision/point-cloud-processing/index.md). |
+| [Depth cameras](../depth-cameras/index.md) | Active stereo, structured light and time of flight output a depth image directly, which is the input to [point cloud processing](../../computer-vision/point-cloud-processing/index.md). |
 
 ## Try it yourself
 

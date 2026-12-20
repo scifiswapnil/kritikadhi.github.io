@@ -13,10 +13,10 @@ hide: [toc]
 
 <div class="kb-cards">
 <div class="kb-card">
-<span class="kb-role"><b>01</b>5 of 5 written</span>
+<span class="kb-role"><b>01</b>12 of 12 written</span>
 <a class="kb-card-title" href="sensors/">Sensors</a>
 <span class="kb-pillar-desc">The hardware a robot feels the world with, and what its numbers really mean.</span>
-<ul class="kb-topics"><li><a href="sensors/encoders/">Encoders</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/gnss/">GNSS</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/imu/">IMU</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/lidar-and-radar/">Lidar and radar</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/cameras/">Cameras</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
+<ul class="kb-topics"><li><a href="sensors/encoders/">Encoders</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/gnss/">GNSS</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/imu/">IMU</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/lidar-and-radar/">Lidar and radar</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/magnetometers/">Magnetometers</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/ultrasonic-and-proximity/">Ultrasonic and proximity sensors</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/cameras/">Cameras</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="sensors/depth-cameras/">Depth cameras</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="sensors/force-torque-sensors/">Force-torque sensors</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="sensors/image-sensors/">Image sensors and shutters</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="sensors/optical-flow-sensors/">Optical flow sensors</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="sensors/tactile-sensors/">Tactile sensors</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
 </div>
 <div class="kb-card">
 <span class="kb-role"><b>02</b>6 of 6 written</span>
@@ -32,10 +32,10 @@ hide: [toc]
 <span class="kb-chips kb-soon"><span>Odometry</span></span>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>04</b>2 of 6 written</span>
+<span class="kb-role"><b>04</b>2 of 5 written</span>
 <a class="kb-card-title" href="computer-vision/">Computer Vision</a>
 <span class="kb-pillar-desc">Getting geometry and meaning out of camera images.</span>
 <ul class="kb-topics"><li><a href="computer-vision/lidar-object-fitting/">Clustering and shape fitting for lidar</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="computer-vision/point-cloud-processing/">Point cloud sampling and normals</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
-<span class="kb-chips kb-soon"><span>Camera model and calibration</span><span>Feature matching</span><span>Object detection</span><span>Synthetic data for perception</span></span>
+<span class="kb-chips kb-soon"><span>Feature matching</span><span>Object detection</span><span>Synthetic data for perception</span></span>
 </div>
 </div>

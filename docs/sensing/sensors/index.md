@@ -32,9 +32,44 @@ hide: [toc]
 <span class="kb-card-title">Lidar and radar</span>
 <span class="kb-pillar-desc">How lidar measures range by timing light and radar by FMCW chirps, what channels, angular resolution, range precision, reflectivity and range resolution mean on a datasheet, and when to pick which.</span>
 </a>
+<a class="kb-card kb-card-link" href="magnetometers/">
+<span class="kb-role"><b>05</b>beginner <span class="kb-level" title="beginner">●○○</span></span>
+<span class="kb-card-title">Magnetometers</span>
+<span class="kb-pillar-desc">Using the Earth&#x27;s magnetic field as a compass: how Hall, magnetoresistive and fluxgate magnetometers work, hard and soft iron distortion, calibration by rotating the sensor, declination, tilt compensation, and why motors and steel ruin headings.</span>
+</a>
+<a class="kb-card kb-card-link" href="ultrasonic-and-proximity/">
+<span class="kb-role"><b>06</b>beginner <span class="kb-level" title="beginner">●○○</span></span>
+<span class="kb-card-title">Ultrasonic and proximity sensors</span>
+<span class="kb-pillar-desc">The cheap short-range sensors on almost every robot: ultrasonic rangers (wide cones, temperature-dependent sound speed, invisible slanted walls), single-point infrared and ToF rangers, and on/off proximity, bump and cliff sensors.</span>
+</a>
 <a class="kb-card kb-card-link" href="cameras/">
-<span class="kb-role"><b>05</b>intermediate <span class="kb-level" title="intermediate">●●○</span></span>
+<span class="kb-role"><b>07</b>intermediate <span class="kb-level" title="intermediate">●●○</span></span>
 <span class="kb-card-title">Cameras</span>
 <span class="kb-pillar-desc">The pinhole model, lens distortion and why we calibrate it with a checkerboard (including the ROS 2 workflow), how to turn a pixel into a ray or a point on the floor, and how a stereo pair gets depth from disparity.</span>
+</a>
+<a class="kb-card kb-card-link" href="depth-cameras/">
+<span class="kb-role"><b>08</b>intermediate <span class="kb-level" title="intermediate">●●○</span></span>
+<span class="kb-card-title">Depth cameras</span>
+<span class="kb-pillar-desc">The three ways a camera can measure distance at every pixel (active stereo, structured light, time of flight), how indirect and direct ToF work, why phase wraps, and the artefacts to expect: flying pixels, multipath, sunlight and dark surfaces.</span>
+</a>
+<a class="kb-card kb-card-link" href="force-torque-sensors/">
+<span class="kb-role"><b>09</b>intermediate <span class="kb-level" title="intermediate">●●○</span></span>
+<span class="kb-card-title">Force-torque sensors</span>
+<span class="kb-pillar-desc">How strain gauges and a Wheatstone bridge turn tiny stretches into force, what a 6-axis wrist sensor measures, how to read its datasheet (range, resolution, overload, crosstalk), and why you must subtract the tool&#x27;s weight before using it for contact control.</span>
+</a>
+<a class="kb-card kb-card-link" href="image-sensors/">
+<span class="kb-role"><b>10</b>intermediate <span class="kb-level" title="intermediate">●●○</span></span>
+<span class="kb-card-title">Image sensors and shutters</span>
+<span class="kb-pillar-desc">Inside the camera: how a pixel turns light into a number, global versus rolling shutter, exposure and motion blur, dynamic range, and the newer sensors robots use (event cameras, thermal, SWIR, polarisation).</span>
+</a>
+<a class="kb-card kb-card-link" href="optical-flow-sensors/">
+<span class="kb-role"><b>11</b>intermediate <span class="kb-level" title="intermediate">●●○</span></span>
+<span class="kb-card-title">Optical flow sensors</span>
+<span class="kb-pillar-desc">How a tiny downward-looking camera (the same idea as an optical mouse) measures a drone&#x27;s or robot&#x27;s speed over the ground, why it needs a height sensor and a gyro, and where it fails.</span>
+</a>
+<a class="kb-card kb-card-link" href="tactile-sensors/">
+<span class="kb-role"><b>12</b>intermediate <span class="kb-level" title="intermediate">●●○</span></span>
+<span class="kb-card-title">Tactile sensors</span>
+<span class="kb-pillar-desc">Robot skin and fingertips: resistive, capacitive, piezoelectric, magnetic and camera-based (GelSight-style) touch sensors, what spatial resolution and centre of pressure mean, and how touch helps grasping and slip detection.</span>
 </a>
 </div>

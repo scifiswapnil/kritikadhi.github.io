@@ -27,7 +27,6 @@
           "slug": "computer-vision",
           "title": "Computer Vision",
           "planned": [
-            "Camera model and calibration",
             "Feature matching",
             "Object detection",
             "Synthetic data for perception"
@@ -226,7 +225,9 @@
       "prerequisites": [
         "rotations-and-transforms"
       ],
-      "also_in": [],
+      "also_in": [
+        "sensing/computer-vision"
+      ],
       "tags": [
         "camera",
         "pinhole",
@@ -289,6 +290,35 @@
       ],
       "added": "2026-12-20",
       "path": "thinking/motion-planning/coverage-path-planning/"
+    },
+    {
+      "id": "depth-cameras",
+      "title": "Depth cameras",
+      "summary": "The three ways a camera can measure distance at every pixel (active stereo, structured light, time of flight), how indirect and direct ToF work, why phase wraps, and the artefacts to expect: flying pixels, multipath, sunlight and dark surfaces.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "intermediate",
+      "status": "complete",
+      "prerequisites": [
+        "cameras"
+      ],
+      "also_in": [
+        "sensing/computer-vision"
+      ],
+      "tags": [
+        "depth camera",
+        "rgbd",
+        "time of flight",
+        "tof",
+        "itof",
+        "dtof",
+        "spad",
+        "structured light",
+        "active stereo",
+        "point cloud"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/depth-cameras/"
     },
     {
       "id": "dubins-and-reeds-shepp-paths",
@@ -427,6 +457,33 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/localization-and-mapping/fastslam/"
+    },
+    {
+      "id": "force-torque-sensors",
+      "title": "Force-torque sensors",
+      "summary": "How strain gauges and a Wheatstone bridge turn tiny stretches into force, what a 6-axis wrist sensor measures, how to read its datasheet (range, resolution, overload, crosstalk), and why you must subtract the tool's weight before using it for contact control.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "intermediate",
+      "status": "complete",
+      "prerequisites": [],
+      "also_in": [
+        "acting/control"
+      ],
+      "tags": [
+        "force torque sensor",
+        "ft sensor",
+        "load cell",
+        "strain gauge",
+        "wheatstone bridge",
+        "wrench",
+        "gravity compensation",
+        "admittance",
+        "impedance",
+        "joint torque"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/force-torque-sensors/"
     },
     {
       "id": "forward-kinematics",
@@ -574,6 +631,38 @@
       ],
       "added": "2026-12-20",
       "path": "thinking/motion-planning/hybrid-a-star/"
+    },
+    {
+      "id": "image-sensors",
+      "title": "Image sensors and shutters",
+      "summary": "Inside the camera: how a pixel turns light into a number, global versus rolling shutter, exposure and motion blur, dynamic range, and the newer sensors robots use (event cameras, thermal, SWIR, polarisation).",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "intermediate",
+      "status": "complete",
+      "prerequisites": [
+        "cameras"
+      ],
+      "also_in": [
+        "sensing/computer-vision"
+      ],
+      "tags": [
+        "camera",
+        "cmos",
+        "global shutter",
+        "rolling shutter",
+        "motion blur",
+        "hdr",
+        "dynamic range",
+        "event camera",
+        "dvs",
+        "neuromorphic",
+        "thermal",
+        "lwir",
+        "swir"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/image-sensors/"
     },
     {
       "id": "imu",
@@ -766,6 +855,33 @@
       "path": "acting/control/lqr/"
     },
     {
+      "id": "magnetometers",
+      "title": "Magnetometers",
+      "summary": "Using the Earth's magnetic field as a compass: how Hall, magnetoresistive and fluxgate magnetometers work, hard and soft iron distortion, calibration by rotating the sensor, declination, tilt compensation, and why motors and steel ruin headings.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "beginner",
+      "status": "complete",
+      "prerequisites": [
+        "imu"
+      ],
+      "also_in": [],
+      "tags": [
+        "magnetometer",
+        "compass",
+        "heading",
+        "hall effect",
+        "magnetoresistive",
+        "fluxgate",
+        "hard iron",
+        "soft iron",
+        "declination",
+        "ahrs"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/magnetometers/"
+    },
+    {
       "id": "mobile-robot-kinematics",
       "title": "Mobile robot kinematics",
       "summary": "How wheel speeds become motion for a differential-drive robot (the unicycle model), why it can't slide sideways, and a classic controller that drives it to any position and heading.",
@@ -836,6 +952,32 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/localization-and-mapping/occupancy-grid-mapping/"
+    },
+    {
+      "id": "optical-flow-sensors",
+      "title": "Optical flow sensors",
+      "summary": "How a tiny downward-looking camera (the same idea as an optical mouse) measures a drone's or robot's speed over the ground, why it needs a height sensor and a gyro, and where it fails.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "intermediate",
+      "status": "complete",
+      "prerequisites": [
+        "imu",
+        "cameras"
+      ],
+      "also_in": [],
+      "tags": [
+        "optical flow",
+        "flow sensor",
+        "drone",
+        "velocity",
+        "px4",
+        "ardupilot",
+        "gps-denied",
+        "rangefinder"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/optical-flow-sensors/"
     },
     {
       "id": "particle-filter",
@@ -1192,6 +1334,34 @@
       "path": "thinking/decision-making/state-machines-and-behaviour-trees/"
     },
     {
+      "id": "tactile-sensors",
+      "title": "Tactile sensors",
+      "summary": "Robot skin and fingertips: resistive, capacitive, piezoelectric, magnetic and camera-based (GelSight-style) touch sensors, what spatial resolution and centre of pressure mean, and how touch helps grasping and slip detection.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "intermediate",
+      "status": "complete",
+      "prerequisites": [
+        "force-torque-sensors"
+      ],
+      "also_in": [],
+      "tags": [
+        "tactile",
+        "touch",
+        "robot skin",
+        "taxel",
+        "capacitive",
+        "piezoresistive",
+        "piezoelectric",
+        "gelsight",
+        "vision-based tactile",
+        "slip detection",
+        "grasping"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/tactile-sensors/"
+    },
+    {
       "id": "trajectory-generation",
       "title": "Trajectory generation: polynomials and optimisation",
       "summary": "Turn 'go from here to there' into a smooth motion in time: a quintic polynomial matches position, velocity and acceleration at both ends and minimises jerk. Pick the duration to respect limits, or optimise a model's inputs to hit a target state.",
@@ -1213,6 +1383,32 @@
       ],
       "added": "2026-12-20",
       "path": "thinking/motion-planning/trajectory-generation/"
+    },
+    {
+      "id": "ultrasonic-and-proximity",
+      "title": "Ultrasonic and proximity sensors",
+      "summary": "The cheap short-range sensors on almost every robot: ultrasonic rangers (wide cones, temperature-dependent sound speed, invisible slanted walls), single-point infrared and ToF rangers, and on/off proximity, bump and cliff sensors.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "beginner",
+      "status": "complete",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "ultrasonic",
+        "sonar",
+        "proximity",
+        "infrared",
+        "ir",
+        "tof",
+        "rangefinder",
+        "bump sensor",
+        "cliff sensor",
+        "inductive",
+        "capacitive"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/ultrasonic-and-proximity/"
     }
   ],
   "resources": [

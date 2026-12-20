@@ -254,6 +254,14 @@ def render_subarea(a: dict, s: dict, topics: list[dict], areas_by: dict) -> str:
                 f'<span class="kb-role"><b>{n:02d}</b>{esc(t.get("difficulty", ""))} {level(t)}{st}</span>',
                 f'<span class="kb-card-title">{esc(t["title"])}</span>',
                 f'<span class="kb-pillar-desc">{esc(t.get("summary", ""))}</span>', "</a>"]
+    for t in sorted([t for t in topics if d in t["also_in"]], key=sort_key):
+        n += 1
+        home = areas_by.get(t["area"], {})
+        sub = next((x["title"] for x in home.get("subareas", []) if x["slug"] == t["subarea"]), home.get("title", ""))
+        out += [f'<a class="kb-card kb-card-link" href="{rel(d, t["dir"])}/">',
+                f'<span class="kb-role"><b>{n:02d}</b>{esc(t.get("difficulty", ""))} {level(t)}<span class="kb-status">from {esc(sub)}</span></span>',
+                f'<span class="kb-card-title">{esc(t["title"])}</span>',
+                f'<span class="kb-pillar-desc">{esc(t.get("summary", ""))}</span>', "</a>"]
     for x in todo:
         n += 1
         out += ['<div class="kb-card kb-card-soon">', f'<span class="kb-role"><b>{n:02d}</b>coming soon</span>',
@@ -278,6 +286,17 @@ def render_meta(t: dict, by_id: dict, used_by: dict, areas_by: dict) -> str:
     parts = [f"{level(t)} {t.get('difficulty', '')}"]
     if t["prerequisites"]:
         parts.append(f"**Before this:** {links(t['prerequisites'])}")
+    if t["also_in"]:
+        also = []
+        for x in t["also_in"]:
+            xa, _, xs = x.partition("/")
+            a = areas_by.get(xa)
+            if not a:
+                continue
+            title = next((y["title"] for y in a["subareas"] if y["slug"] == xs), a["title"]) if xs else a["title"]
+            also.append(f"[{title}]({rel(d, x + '/index.md')})")
+        if also:
+            parts.append(f"**Also in:** {', '.join(also)}")
     if used_by.get(t["id"]):
         parts.append(f"**Leads to:** {links([u['id'] for u in sorted(used_by[t['id']], key=sort_key)])}")
     return f'\n<p class="kb-meta" markdown="1">{" &nbsp;·&nbsp; ".join(parts)}</p>\n\n'
@@ -594,8 +613,9 @@ def check() -> int:
         elif t["subarea"] and t["subarea"] not in known[t["area"]]:
             errors.append(f"{where}: subarea '{t['subarea']}' is not in taxonomy.yml under '{t['area']}'")
         for x in t["also_in"]:
-            if x not in known:
-                errors.append(f"{where}: also_in '{x}' is not an area")
+            xa, _, xs = x.partition("/")
+            if xa not in known or (xs and xs not in known[xa]):
+                errors.append(f"{where}: also_in '{x}' is not an area or area/section")
         if "kb:meta" not in (DOCS / t["file"]).read_text(encoding="utf-8"):
             warns.append(f"{where}: no <!-- kb:meta --> block, prerequisites will not be linked")
     for t in topics:

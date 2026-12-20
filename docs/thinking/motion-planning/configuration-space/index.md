@@ -14,7 +14,7 @@ added: 2026-12-20
 # Configuration space
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Forward kinematics](../../../acting/kinematics/forward-kinematics/index.md) &nbsp;·&nbsp; **Leads to:** [Grid search: BFS, Dijkstra and A*](../a-star-search/index.md), [Potential fields, bug algorithms and particle swarms](../potential-fields/index.md), [Roadmaps: PRM, Voronoi and visibility graphs](../roadmap-planners/index.md), [RRT and RRT*](../rrt/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Forward kinematics](../../../acting/kinematics/forward-kinematics/index.md) &nbsp;·&nbsp; **Also in:** [Acting](../../../acting/index.md) &nbsp;·&nbsp; **Leads to:** [Grid search: BFS, Dijkstra and A*](../a-star-search/index.md), [Potential fields, bug algorithms and particle swarms](../potential-fields/index.md), [Roadmaps: PRM, Voronoi and visibility graphs](../roadmap-planners/index.md), [RRT and RRT*](../rrt/index.md)</p>
 
 <!-- /kb:meta -->
 

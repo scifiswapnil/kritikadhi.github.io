@@ -25,7 +25,7 @@ areas:
       - slug: sensors
         title: Sensors
         description: "The hardware a robot feels the world with, and what its numbers really mean."
-        keywords: [sensor, imu, accelerometer, gyroscope, encoder, gps, gnss, lidar, camera, radar, ultrasonic, calibration, noise]
+        keywords: [sensor, imu, accelerometer, gyroscope, encoder, gps, gnss, lidar, camera, radar, ultrasonic, calibration, noise, shutter, event camera, time of flight, tof, depth camera, optical flow sensor, force torque, load cell, strain gauge, tactile, ultrasonic, sonar, proximity, magnetometer, compass, hall effect]
         planned: [IMU, Encoders, GNSS, Cameras, Lidar and radar]
       - slug: state-estimation
         title: State Estimation
@@ -41,7 +41,7 @@ areas:
         title: Computer Vision
         description: "Getting geometry and meaning out of camera images."
         keywords: [synthetic data, vision, image, pinhole, camera model, feature, stereo, epipolar, optical flow, point cloud, object detection, segmentation, yolo]
-        planned: [Camera model and calibration, Feature matching, Object detection, Synthetic data for perception]
+        planned: [Feature matching, Object detection, Synthetic data for perception]
 
   - slug: thinking
     title: Thinking

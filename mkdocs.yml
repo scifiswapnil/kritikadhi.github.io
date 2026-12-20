@@ -93,6 +93,14 @@ extra_javascript:
   - assets/widgets/lens-distortion.js
   - assets/widgets/stereo-depth.js
   - assets/widgets/lidar-scan.js
+  - assets/widgets/shutter-sim.js
+  - assets/widgets/event-camera.js
+  - assets/widgets/tof-phase.js
+  - assets/widgets/optical-flow.js
+  - assets/widgets/ft-gravity.js
+  - assets/widgets/tactile-array.js
+  - assets/widgets/ultrasonic-beam.js
+  - assets/widgets/mag-calibration.js
   - assets/widgets/occupancy-grid.js
   - assets/widgets/icp-matching.js
   - assets/widgets/ekf-slam.js
@@ -146,7 +154,14 @@ nav:
               - "GNSS": sensing/sensors/gnss/index.md
               - "IMU": sensing/sensors/imu/index.md
               - "Lidar and radar": sensing/sensors/lidar-and-radar/index.md
+              - "Magnetometers": sensing/sensors/magnetometers/index.md
+              - "Ultrasonic and proximity sensors": sensing/sensors/ultrasonic-and-proximity/index.md
               - "Cameras": sensing/sensors/cameras/index.md
+              - "Depth cameras": sensing/sensors/depth-cameras/index.md
+              - "Force-torque sensors": sensing/sensors/force-torque-sensors/index.md
+              - "Image sensors and shutters": sensing/sensors/image-sensors/index.md
+              - "Optical flow sensors": sensing/sensors/optical-flow-sensors/index.md
+              - "Tactile sensors": sensing/sensors/tactile-sensors/index.md
           - "State Estimation":
               - sensing/state-estimation/index.md
               - "Histogram filter": sensing/state-estimation/histogram-filter/index.md

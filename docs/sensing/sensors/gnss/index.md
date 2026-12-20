@@ -8,7 +8,7 @@ prerequisites: ["probability-and-gaussians"]
 also_in: []
 tags: [gnss, gps, galileo, beidou, glonass, rtk, dop, pseudorange, enu, ecef, navsatfix]
 resources:
-  - {title: "GPS accuracy", url: "https://www.gps.gov/systems/gps/performance/accuracy/", by: "GPS.gov", kind: docs}
+  - {title: "GPS accuracy", url: "https://archive.gps.gov/systems/gps/performance/accuracy/", by: "GPS.gov", kind: docs}
   - {title: "robot_localization: integrating GPS data", url: "https://docs.ros.org/en/melodic/api/robot_localization/html/integrating_gps.html", by: "ROS docs", kind: docs}
 added: 2026-12-20
 ---
@@ -156,7 +156,7 @@ A receiver shows 9 satellites with HDOP 1.2 and VDOP 2.0, and single-frequency U
 ## Learn more
 
 <!-- kb:resources -->
-- :material-book-open-variant: [GPS accuracy](https://www.gps.gov/systems/gps/performance/accuracy/) <span class="kb-summary">· GPS.gov · docs</span>
+- :material-book-open-variant: [GPS accuracy](https://archive.gps.gov/systems/gps/performance/accuracy/) <span class="kb-summary">· GPS.gov · docs</span>
 - :material-book-open-variant: [robot_localization: integrating GPS data](https://docs.ros.org/en/melodic/api/robot_localization/html/integrating_gps.html) <span class="kb-summary">· ROS docs · docs</span>
 
 <!-- /kb:resources -->

@@ -37,16 +37,21 @@ hide: [toc]
 <span class="kb-card-title">Rocket landing with trajectory optimisation</span>
 <span class="kb-pillar-desc">Land a rocket on a pad with as little fuel as possible by writing the descent as a convex optimisation problem: dynamics as linear equalities, the thrust limit as a cone, fuel as the cost. Successive convexification extends it to the full 6-DoF vehicle.</span>
 </a>
+<a class="kb-card kb-card-link" href="../../sensing/sensors/force-torque-sensors/">
+<span class="kb-role"><b>06</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">from Sensors</span></span>
+<span class="kb-card-title">Force-torque sensors</span>
+<span class="kb-pillar-desc">How strain gauges and a Wheatstone bridge turn tiny stretches into force, what a 6-axis wrist sensor measures, how to read its datasheet (range, resolution, overload, crosstalk), and why you must subtract the tool&#x27;s weight before using it for contact control.</span>
+</a>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>06</b>coming soon</span>
+<span class="kb-role"><b>07</b>coming soon</span>
 <span class="kb-card-title">Transfer functions</span>
 </div>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>07</b>coming soon</span>
+<span class="kb-role"><b>08</b>coming soon</span>
 <span class="kb-card-title">Feedback and block diagrams</span>
 </div>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>08</b>coming soon</span>
+<span class="kb-role"><b>09</b>coming soon</span>
 <span class="kb-card-title">State-space models</span>
 </div>
 </div>

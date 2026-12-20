@@ -14,7 +14,7 @@ added: 2026-12-20
 # Rocket landing with trajectory optimisation
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="advanced">●●●</span> advanced &nbsp;·&nbsp; **Before this:** [Model predictive control](../model-predictive-control/index.md), <span class="kb-missing" title="not written yet">optimization basics</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="advanced">●●●</span> advanced &nbsp;·&nbsp; **Before this:** [Model predictive control](../model-predictive-control/index.md), <span class="kb-missing" title="not written yet">optimization basics</span> &nbsp;·&nbsp; **Also in:** [Thinking](../../../thinking/index.md)</p>
 
 <!-- /kb:meta -->
 

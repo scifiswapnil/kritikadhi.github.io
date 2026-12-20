@@ -14,7 +14,7 @@ added: 2026-12-20
 # Dynamic window approach and elastic bands
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Mobile robot kinematics](../../../acting/kinematics/mobile-robot-kinematics/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Mobile robot kinematics](../../../acting/kinematics/mobile-robot-kinematics/index.md) &nbsp;·&nbsp; **Also in:** [Acting](../../../acting/index.md)</p>
 
 <!-- /kb:meta -->
 

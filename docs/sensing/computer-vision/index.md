@@ -22,20 +22,31 @@ hide: [toc]
 <span class="kb-card-title">Point cloud sampling and normals</span>
 <span class="kb-pillar-desc">Thin out a huge lidar or depth cloud without losing its shape (voxel grid, random and farthest-point sampling), then estimate a surface normal at each point from the shape of its neighbourhood.</span>
 </a>
+<a class="kb-card kb-card-link" href="../sensors/cameras/">
+<span class="kb-role"><b>03</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">from Sensors</span></span>
+<span class="kb-card-title">Cameras</span>
+<span class="kb-pillar-desc">The pinhole model, lens distortion and why we calibrate it with a checkerboard (including the ROS 2 workflow), how to turn a pixel into a ray or a point on the floor, and how a stereo pair gets depth from disparity.</span>
+</a>
+<a class="kb-card kb-card-link" href="../sensors/depth-cameras/">
+<span class="kb-role"><b>04</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">from Sensors</span></span>
+<span class="kb-card-title">Depth cameras</span>
+<span class="kb-pillar-desc">The three ways a camera can measure distance at every pixel (active stereo, structured light, time of flight), how indirect and direct ToF work, why phase wraps, and the artefacts to expect: flying pixels, multipath, sunlight and dark surfaces.</span>
+</a>
+<a class="kb-card kb-card-link" href="../sensors/image-sensors/">
+<span class="kb-role"><b>05</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">from Sensors</span></span>
+<span class="kb-card-title">Image sensors and shutters</span>
+<span class="kb-pillar-desc">Inside the camera: how a pixel turns light into a number, global versus rolling shutter, exposure and motion blur, dynamic range, and the newer sensors robots use (event cameras, thermal, SWIR, polarisation).</span>
+</a>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>03</b>coming soon</span>
-<span class="kb-card-title">Camera model and calibration</span>
-</div>
-<div class="kb-card kb-card-soon">
-<span class="kb-role"><b>04</b>coming soon</span>
+<span class="kb-role"><b>06</b>coming soon</span>
 <span class="kb-card-title">Feature matching</span>
 </div>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>05</b>coming soon</span>
+<span class="kb-role"><b>07</b>coming soon</span>
 <span class="kb-card-title">Object detection</span>
 </div>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>06</b>coming soon</span>
+<span class="kb-role"><b>08</b>coming soon</span>
 <span class="kb-card-title">Synthetic data for perception</span>
 </div>
 </div>
