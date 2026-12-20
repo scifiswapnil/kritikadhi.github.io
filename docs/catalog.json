@@ -1094,6 +1094,33 @@
       "path": "thinking/motion-planning/potential-fields/"
     },
     {
+      "id": "pressure-and-temperature-sensors",
+      "title": "Pressure and temperature sensors",
+      "summary": "Barometers turn air pressure into altitude (about 8 m per hPa) but drift with the weather, so drones fuse them with the accelerometer; temperature sensors (thermistors, RTDs, thermocouples, chip sensors) keep batteries and motors safe and let you correct other sensors' temperature drift.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "beginner",
+      "status": "complete",
+      "prerequisites": [
+        "imu"
+      ],
+      "also_in": [],
+      "tags": [
+        "barometer",
+        "pressure sensor",
+        "altimeter",
+        "altitude",
+        "complementary filter",
+        "temperature sensor",
+        "thermistor",
+        "rtd",
+        "thermocouple",
+        "internal sensors"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/pressure-and-temperature-sensors/"
+    },
+    {
       "id": "quadrotor-dynamics",
       "title": "Quadrotor dynamics",
       "summary": "A quadrotor can only push along its own up-axis, so to move sideways it must tilt first. Newton's and Euler's equations plus a cascaded controller (position loop outside, attitude loop inside) let it follow a smooth trajectory.",

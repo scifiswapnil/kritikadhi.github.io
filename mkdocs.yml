@@ -101,6 +101,12 @@ extra_javascript:
   - assets/widgets/tactile-array.js
   - assets/widgets/ultrasonic-beam.js
   - assets/widgets/mag-calibration.js
+  - assets/widgets/baro-altitude.js
+  - assets/widgets/rrt-steering.js
+  - assets/widgets/car-mpc.js
+  - assets/widgets/arm-rrt.js
+  - assets/widgets/eta3-spline.js
+  - assets/widgets/multi-robot-grid.js
   - assets/widgets/occupancy-grid.js
   - assets/widgets/icp-matching.js
   - assets/widgets/ekf-slam.js
@@ -155,6 +161,7 @@ nav:
               - "IMU": sensing/sensors/imu/index.md
               - "Lidar and radar": sensing/sensors/lidar-and-radar/index.md
               - "Magnetometers": sensing/sensors/magnetometers/index.md
+              - "Pressure and temperature sensors": sensing/sensors/pressure-and-temperature-sensors/index.md
               - "Ultrasonic and proximity sensors": sensing/sensors/ultrasonic-and-proximity/index.md
               - "Cameras": sensing/sensors/cameras/index.md
               - "Depth cameras": sensing/sensors/depth-cameras/index.md

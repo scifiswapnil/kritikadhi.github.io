@@ -25,7 +25,7 @@ areas:
       - slug: sensors
         title: Sensors
         description: "The hardware a robot feels the world with, and what its numbers really mean."
-        keywords: [sensor, imu, accelerometer, gyroscope, encoder, gps, gnss, lidar, camera, radar, ultrasonic, calibration, noise, shutter, event camera, time of flight, tof, depth camera, optical flow sensor, force torque, load cell, strain gauge, tactile, ultrasonic, sonar, proximity, magnetometer, compass, hall effect]
+        keywords: [sensor, imu, accelerometer, gyroscope, encoder, gps, gnss, lidar, camera, radar, ultrasonic, calibration, noise, shutter, event camera, time of flight, tof, depth camera, optical flow sensor, force torque, load cell, strain gauge, tactile, ultrasonic, sonar, proximity, magnetometer, compass, hall effect, barometer, pressure sensor, altimeter, temperature sensor, thermistor, thermocouple, rtd]
         planned: [IMU, Encoders, GNSS, Cameras, Lidar and radar]
       - slug: state-estimation
         title: State Estimation

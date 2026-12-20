@@ -73,6 +73,11 @@ method finds $\kappa_0$, $c$ and the length that land exactly on the goal pose.
 
 <div class="kb-widget" data-widget="clothoid"></div>
 
+**η³ splines.** A 7th-order polynomial between two poses where you also set the curvature at each end, so
+segments join with continuous curvature and curvature rate. The η values shape how strongly each end "pulls".
+
+<div class="kb-widget" data-widget="eta3-spline"></div>
+
 ## Worked example
 
 Quadratic Bézier with $\mathbf P_0 = (0,0)$, $\mathbf P_1 = (1,2)$, $\mathbf P_2 = (2,0)$ at $t = 0.5$:

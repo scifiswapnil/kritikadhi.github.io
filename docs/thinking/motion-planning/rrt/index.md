@@ -72,6 +72,19 @@ Informed sampling region: $\{\, \mathbf x : \lVert \mathbf x - \mathbf x_\text{s
 
 <div class="kb-widget" data-widget="rrt"></div>
 
+**Same tree, different edges.** The variants below change only how two nodes are joined (the *steer* step) or
+how samples are used: Dubins curves for a forward-only car, LQR-controller paths (the PythonRobotics LQR
+planner as the steer function), a closed-loop check that simulates a pure-pursuit car on each candidate path,
+and batch informed sampling, which grows a graph from batches of samples that shrink into the informed ellipse.
+
+<div class="kb-widget" data-widget="rrt-steering"></div>
+
+**High-dimensional: a 7-joint arm.** The same RRT\* works in joint space, where a node is a vector of seven
+angles. Each edge is checked by sampling the arm's links against the obstacles. The PythonRobotics version is a
+3D arm; this one is planar so it fits on screen.
+
+<div class="kb-widget" data-widget="arm-rrt"></div>
+
 ## Worked example
 
 Tree node at $(2, 2)$, random sample at $(6, 5)$, $\eta = 1$. Direction $(4, 3)/5 = (0.8, 0.6)$, so
@@ -92,7 +105,7 @@ $\mathbf x_\text{new} = (2.8, 2.6)$. With RRT\*, if another node at $(2.5, 3.2)$
 - RRT\* chooses parents and rewires, giving asymptotically optimal paths.
 - Informed and batch-informed variants focus samples once a solution exists; kinodynamic variants use real vehicle steering.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRT">RRT</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRTStar">RRTStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/InformedRRTStar">InformedRRTStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/BatchInformedRRTStar">BatchInformedRRTStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRTDubins">RRTDubins</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRTStarDubins">RRTStarDubins</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRTStarReedsShepp">RRTStarReedsShepp</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ClosedLoopRRTStar">ClosedLoopRRTStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/LQRRRTStar">LQRRRTStar</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/ArmNavigation/rrt_star_seven_joint_arm_control">rrt_star_seven_joint_arm_control</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRT">RRT</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRTStar">RRTStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/InformedRRTStar">InformedRRTStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/BatchInformedRRTStar">BatchInformedRRTStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRTDubins">RRTDubins</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRTStarDubins">RRTStarDubins</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/RRTStarReedsShepp">RRTStarReedsShepp</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ClosedLoopRRTStar">ClosedLoopRRTStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/LQRRRTStar">LQRRRTStar</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/ArmNavigation/rrt_star_seven_joint_arm_control">rrt_star_seven_joint_arm_control</a> by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations.</p>
 
 ## Learn more
 

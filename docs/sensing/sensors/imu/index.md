@@ -17,7 +17,7 @@ added: 2026-12-20
 # IMU
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">probability and gaussians</span> &nbsp;·&nbsp; **Leads to:** [Magnetometers](../magnetometers/index.md), [Optical flow sensors](../optical-flow-sensors/index.md), [Sensor fusion](../../state-estimation/sensor-fusion/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">probability and gaussians</span> &nbsp;·&nbsp; **Leads to:** [Magnetometers](../magnetometers/index.md), [Pressure and temperature sensors](../pressure-and-temperature-sensors/index.md), [Optical flow sensors](../optical-flow-sensors/index.md), [Sensor fusion](../../state-estimation/sensor-fusion/index.md)</p>
 
 <!-- /kb:meta -->
 

@@ -75,6 +75,10 @@ watch the gains (readout) and behaviour change. "Push" kicks the pole.
 
 <div class="kb-widget" data-widget="cartpole-lqr"></div>
 
+LQR also works as a **planner**: simulate the closed loop from start to goal and keep the path it drives.
+PythonRobotics' LQR planner does exactly that, and LQR-RRT\* uses it to connect tree nodes; try the "LQR-RRT\*"
+mode in the [RRT lesson](../../../thinking/motion-planning/rrt/index.md#see-it).
+
 ## Worked example
 
 Scalar system $x_{k+1} = x_k + u_k$ ($A = B = 1$) with $Q = 1$, $R = 1$. The Riccati equation becomes

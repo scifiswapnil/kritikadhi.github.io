@@ -1,5 +1,5 @@
 /* Grid search playground (after PythonRobotics PathPlanning/BreadthFirstSearch, DepthFirstSearch, Dijkstra,
- * GreedyBestFirstSearch, AStar, BidirectionalAStar, ThetaStar and FlowField).
+ * GreedyBestFirstSearch, AStar, BidirectionalAStar, BidirectionalBreadthFirstSearch, ThetaStar and FlowField).
  * Every best-first search pops the open node with the smallest  f(n) = g(n) + w·h(n):
  *   Dijkstra w = 0,  A* w = 1,  greedy best-first: f = h only. BFS/DFS ignore costs (queue / stack).
  * Click or drag on the grid to draw or erase walls.
@@ -10,7 +10,7 @@ KB.register("grid-search", (el) => {
     height: 340,
     caption: "Click and drag on the grid to draw or erase walls. Green = start, violet = goal.",
     controls: [
-      { k: "algo", label: "Algorithm", options: ["A*", "Dijkstra", "Greedy best-first", "Breadth-first", "Depth-first", "Bidirectional A*", "Theta* (any-angle)", "Flow field"], value: "A*" },
+      { k: "algo", label: "Algorithm", options: ["A*", "Dijkstra", "Greedy best-first", "Breadth-first", "Depth-first", "Bidirectional A*", "Bidirectional BFS", "Theta* (any-angle)", "Flow field"], value: "A*" },
       { k: "hw", label: "Heuristic weight w (A*)", min: 0, max: 5, step: 0.1, value: 1 },
       { k: "diag", check: true, label: "Allow diagonal moves", value: true },
       { k: "run", button: "Animate search" },
@@ -75,6 +75,21 @@ KB.register("grid-search", (el) => {
       }
       const path = []; if (meet >= 0) { let c = meet; while (c !== si) { path.unshift(c); c = parent[c]; } path.unshift(si); c = meet; while (c !== gi) { c = pb[c]; path.push(c); } }
       res = { order, path, cost: best }; return;
+    }
+    if (algo === "Bidirectional BFS") {
+      // two breadth-first waves, one from each end, take turns; stop when one wave reaches a cell the other has seen
+      const pb = new Int32Array(NX * NY).fill(-1); pb[gi] = gi;
+      const qf = [si], qb = [gi]; let meet = -1;
+      while (qf.length && qb.length && meet < 0) {
+        for (const [q, pp, other] of [[qf, parent, pb], [qb, pb, parent]]) {
+          if (meet >= 0 || !q.length) continue;
+          const c = q.shift(); order.push(c); const ci = c % NX, cj = (c / NX) | 0;
+          for (const [a, b] of nbrs(ci, cj)) { const n = id(a, b); if (pp[n] >= 0) continue; pp[n] = c; q.push(n); if (other[n] >= 0) { meet = n; break; } }
+        }
+      }
+      const path = []; if (meet >= 0) { let c = meet; while (c !== si) { path.unshift(c); c = parent[c]; } path.unshift(si); c = meet; while (c !== gi) { c = pb[c]; path.push(c); } }
+      let cost = 0; for (let k = 1; k < path.length; k++) cost += Math.hypot(path[k] % NX - path[k - 1] % NX, ((path[k] / NX) | 0) - ((path[k - 1] / NX) | 0));
+      res = { order, path, cost }; return;
     }
     // BFS / DFS / Dijkstra / Greedy / A* / Theta*
     const fifo = [], H = new KB.Heap();

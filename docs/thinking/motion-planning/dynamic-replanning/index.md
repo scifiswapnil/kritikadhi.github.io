@@ -76,6 +76,12 @@ as if the other robots were not there.
 
 <div class="kb-widget" data-widget="space-time-astar"></div>
 
+**Many robots, and safe intervals.** In priority planning, three robots must share a one-cell door: each is
+planned with space-time A\* against the paths already reserved by higher-priority robots. The second mode plans
+one robot over (cell, safe interval) states and compares the work done with space-time A\*.
+
+<div class="kb-widget" data-widget="multi-robot-grid"></div>
+
 ## Worked example
 
 Corridor of cells $0..5$, goal at 5, robot at 0, unit costs. Initially $g = rhs = (5,4,3,2,1,0)$. The robot
@@ -98,7 +104,7 @@ their values are still right. A from-scratch search would redo all six.
 - It is the classic method for navigation in partially known terrain.
 - For known moving obstacles, plan over (position, time): space-time A\*, safe intervals, priority-based multi-robot planning.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DStar">DStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DStarLite">DStarLite</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/TimeBasedPathPlanning">TimeBasedPathPlanning</a> (space-time A*, safe intervals, priority-based planning) by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations of D* Lite and space-time A*.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DStar">DStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DStarLite">DStarLite</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/TimeBasedPathPlanning">TimeBasedPathPlanning</a> (space-time A*, safe intervals, priority-based planning) by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations of D* Lite, space-time A*, priority-based planning and safe interval path planning.</p>
 
 ## Learn more
 

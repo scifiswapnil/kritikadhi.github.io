@@ -75,6 +75,14 @@ MPC's predicted pole angle over its horizon. Switch to "LQR with clipping" to co
 
 <div class="kb-widget" data-widget="cartpole-mpc"></div>
 
+**MPC on a car.** "Path tracking MPC" follows a course with a kinematic bicycle model, re-linearised along its
+own prediction three times per step, with acceleration, steering and steering-rate limits (red dots are the
+predicted horizon). "Nonlinear MPC, growing horizon" drives a robot to a goal pose the way C/GMRES does: the
+horizon grows from zero as $T(t) = T_f(1 - e^{-\alpha t})$, and the input plan is *updated once* per control step
+from the previous one instead of being solved from scratch.
+
+<div class="kb-widget" data-widget="car-mpc"></div>
+
 ## Worked example
 
 Scalar $x_{k+1} = x_k + u_k$, $x_0 = 5$, $N = 2$, $Q = 1$, $R = 0$, $\lvert u\rvert \le 2$. Unconstrained, $u_0 = -5$ reaches 0 in one step.
