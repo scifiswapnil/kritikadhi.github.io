@@ -95,8 +95,8 @@ the "Guide" page on the site.
 ## Deployment
 
 `.github/workflows/deploy.yml` builds the site on every push to `main` and publishes it to GitHub Pages.
-To turn it on, set **Settings → Pages → Source** to **GitHub Actions**. A custom domain can be added
-there later (plus a `docs/CNAME` file).
+To turn it on, set **Settings → Pages → Source** to **GitHub Actions**. The site is served at
+[kritikadhi.com](https://kritikadhi.com) (custom domain set in Pages settings and in `docs/CNAME`).
 
 ## Toolchain notes
 
