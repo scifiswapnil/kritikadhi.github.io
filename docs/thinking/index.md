@@ -13,21 +13,27 @@ hide: [toc]
 
 <div class="kb-cards">
 <div class="kb-card">
-<span class="kb-role"><b>01</b>0 of 4 written</span>
-<span class="kb-card-title">Motion Planning</span>
+<span class="kb-role"><b>01</b>13 of 13 written</span>
+<a class="kb-card-title" href="motion-planning/">Motion Planning</a>
 <span class="kb-pillar-desc">Finding a safe path through space and turning it into a trajectory.</span>
-<span class="kb-chips kb-soon"><span>Configuration space</span><span>A-star search</span><span>RRT</span><span>Trajectory generation</span></span>
+<ul class="kb-topics"><li><a href="motion-planning/configuration-space/">Configuration space</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="motion-planning/coverage-path-planning/">Coverage path planning</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="motion-planning/a-star-search/">Grid search: BFS, Dijkstra and A*</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="motion-planning/potential-fields/">Potential fields, bug algorithms and particle swarms</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="motion-planning/splines-and-curves/">Splines and smooth curves</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="motion-planning/dubins-and-reeds-shepp-paths/">Dubins and Reeds-Shepp paths</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="motion-planning/local-planners/">Dynamic window approach and elastic bands</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="motion-planning/roadmap-planners/">Roadmaps: PRM, Voronoi and visibility graphs</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="motion-planning/rrt/">RRT and RRT*</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="motion-planning/trajectory-generation/">Trajectory generation: polynomials and optimisation</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="motion-planning/frenet-optimal-trajectory/">Frenet optimal trajectory</a><span class="kb-level" title="advanced">●●●</span></li><li><a href="motion-planning/hybrid-a-star/">Hybrid A* and state lattices</a><span class="kb-level" title="advanced">●●●</span></li><li><a href="motion-planning/dynamic-replanning/">Replanning: D* Lite and space-time A*</a><span class="kb-level" title="advanced">●●●</span></li></ul>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>02</b>0 of 2 written</span>
-<span class="kb-card-title">Decision Making</span>
+<span class="kb-role"><b>02</b>1 of 2 written</span>
+<a class="kb-card-title" href="decision-making/">Decision Making</a>
 <span class="kb-pillar-desc">Choosing what to do next, from simple state machines to decisions under uncertainty.</span>
-<span class="kb-chips kb-soon"><span>State machines and behaviour trees</span><span>Markov decision processes</span></span>
+<ul class="kb-topics"><li><a href="decision-making/state-machines-and-behaviour-trees/">State machines and behaviour trees</a><span class="kb-level" title="beginner">●○○</span></li></ul>
+<span class="kb-chips kb-soon"><span>Markov decision processes</span></span>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>03</b>0 of 4 written</span>
-<span class="kb-card-title">Robot Learning</span>
+<span class="kb-role"><b>03</b>1 of 5 written</span>
+<a class="kb-card-title" href="robot-learning/">Robot Learning</a>
 <span class="kb-pillar-desc">Robots that learn skills from trial, error and demonstration.</span>
+<ul class="kb-topics"><li><a href="robot-learning/dynamic-movement-primitives/">Dynamic movement primitives</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
 <span class="kb-chips kb-soon"><span>Reinforcement learning</span><span>Imitation learning</span><span>Sim-to-real transfer</span><span>Vision-language-action models</span></span>
 </div>
 </div>
+
+## Also useful here
+
+- [Rocket landing with trajectory optimisation](../acting/control/rocket-powered-landing/index.md) <span class="kb-level" title="advanced">●●●</span> <span class="kb-status">draft</span><br><span class="kb-summary">Land a rocket on a pad with as little fuel as possible by writing the descent as a convex optimisation problem: dynamics as linear equalities, the thrust limit as a cone, fuel as the cost. Successive convexification extends it to the full 6-DoF vehicle.</span>

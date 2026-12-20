@@ -124,3 +124,13 @@ resources:
     pillar: general
     note: Short, runnable Python implementations of classic robotics algorithms.
     topics: [a-star-search, rrt, slam, path-tracking]
+
+  - id: python-robotics
+    title: PythonRobotics
+    by: Atsushi Sakai and contributors
+    url: https://github.com/AtsushiSakai/PythonRobotics
+    kind: code
+    free: true
+    pillar: general
+    note: "Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder."
+    topics: [kalman-filter, extended-kalman-filter, sigma-point-kalman-filters, particle-filter, histogram-filter, sensor-fusion, occupancy-grid-mapping, scan-matching, slam, fastslam, graph-based-slam, point-cloud-processing, lidar-object-fitting, configuration-space, a-star-search, dynamic-replanning, hybrid-a-star, rrt, roadmap-planners, potential-fields, local-planners, coverage-path-planning, trajectory-generation, splines-and-curves, dubins-and-reeds-shepp-paths, frenet-optimal-trajectory, state-machines-and-behaviour-trees, dynamic-movement-primitives, forward-kinematics, inverse-kinematics, jacobians, mobile-robot-kinematics, bicycle-model, quadrotor-dynamics, bipedal-walking, lqr, model-predictive-control, path-tracking, rocket-powered-landing]

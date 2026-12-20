@@ -9,31 +9,18 @@
         {
           "slug": "sensors",
           "title": "Sensors",
-          "planned": [
-            "IMU",
-            "Encoders",
-            "GNSS",
-            "Cameras",
-            "Lidar and radar"
-          ]
+          "planned": []
         },
         {
           "slug": "state-estimation",
           "title": "State Estimation",
-          "planned": [
-            "Kalman filter",
-            "Extended Kalman filter",
-            "Particle filter",
-            "Sensor fusion"
-          ]
+          "planned": []
         },
         {
           "slug": "localization-and-mapping",
           "title": "Localization and Mapping",
           "planned": [
-            "Odometry",
-            "Occupancy grid mapping",
-            "SLAM"
+            "Odometry"
           ]
         },
         {
@@ -56,18 +43,12 @@
         {
           "slug": "motion-planning",
           "title": "Motion Planning",
-          "planned": [
-            "Configuration space",
-            "A-star search",
-            "RRT",
-            "Trajectory generation"
-          ]
+          "planned": []
         },
         {
           "slug": "decision-making",
           "title": "Decision Making",
           "planned": [
-            "State machines and behaviour trees",
             "Markov decision processes"
           ]
         },
@@ -91,21 +72,14 @@
         {
           "slug": "kinematics",
           "title": "Kinematics",
-          "planned": [
-            "Forward kinematics",
-            "Inverse kinematics",
-            "Jacobians",
-            "Mobile robot kinematics"
-          ]
+          "planned": []
         },
         {
           "slug": "dynamics",
           "title": "Dynamics of Robots and Vehicles",
           "planned": [
             "Rigid body dynamics",
-            "Bicycle model",
-            "Tire models",
-            "Quadrotor dynamics"
+            "Tire models"
           ]
         },
         {
@@ -114,10 +88,7 @@
           "planned": [
             "Transfer functions",
             "Feedback and block diagrams",
-            "State-space models",
-            "LQR",
-            "Model predictive control",
-            "Path tracking"
+            "State-space models"
           ]
         },
         {
@@ -173,6 +144,746 @@
   ],
   "topics": [
     {
+      "id": "a-star-search",
+      "title": "Grid search: BFS, Dijkstra and A*",
+      "summary": "Find the shortest path on a grid by growing a frontier from the start. Dijkstra grows it evenly, A* leans it toward the goal with a heuristic, and a handful of variants trade optimality for speed.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "configuration-space"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "graph-search",
+        "a-star",
+        "dijkstra",
+        "bfs",
+        "theta-star",
+        "flow-field",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/a-star-search/"
+    },
+    {
+      "id": "bicycle-model",
+      "title": "Bicycle model",
+      "summary": "Squash a four-wheeled car into a bicycle with one front and one rear wheel. Three lines of equations then predict how steering and speed move the car, which is all most planners and controllers need.",
+      "area": "acting",
+      "subarea": "dynamics",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "mobile-robot-kinematics"
+      ],
+      "also_in": [],
+      "tags": [
+        "vehicle",
+        "kinematics",
+        "ackermann",
+        "steering",
+        "bicycle-model",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/dynamics/bicycle-model/"
+    },
+    {
+      "id": "bipedal-walking",
+      "title": "Bipedal walking with the inverted pendulum",
+      "summary": "Model a walking robot as a point mass on a telescoping leg kept at constant height: the linear inverted pendulum. Its simple exponential motion tells you where to put each foot, and the capture point tells you where to step to stop.",
+      "area": "acting",
+      "subarea": "dynamics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "differential-equations"
+      ],
+      "also_in": [],
+      "tags": [
+        "dynamics",
+        "legged",
+        "bipedal",
+        "lipm",
+        "capture-point",
+        "zmp",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/dynamics/bipedal-walking/"
+    },
+    {
+      "id": "cameras",
+      "title": "Cameras",
+      "summary": "The pinhole model, lens distortion and why we calibrate it with a checkerboard (including the ROS 2 workflow), how to turn a pixel into a ray or a point on the floor, and how a stereo pair gets depth from disparity.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "intermediate",
+      "status": "complete",
+      "prerequisites": [
+        "rotations-and-transforms"
+      ],
+      "also_in": [],
+      "tags": [
+        "camera",
+        "pinhole",
+        "intrinsics",
+        "extrinsics",
+        "distortion",
+        "calibration",
+        "checkerboard",
+        "ros",
+        "stereo",
+        "disparity",
+        "depth"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/cameras/"
+    },
+    {
+      "id": "configuration-space",
+      "title": "Configuration space",
+      "summary": "Describe the whole robot by one point (its joint angles or pose), mark every point where it would collide, and planning for a complicated body becomes planning for a dot.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "forward-kinematics"
+      ],
+      "also_in": [
+        "acting"
+      ],
+      "tags": [
+        "planning",
+        "c-space",
+        "collision",
+        "arm",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/configuration-space/"
+    },
+    {
+      "id": "coverage-path-planning",
+      "title": "Coverage path planning",
+      "summary": "Plan a route that passes over every free spot in an area, as a vacuum robot, lawn mower or crop sprayer must: back-and-forth sweeps, wavefront ordering, or walking around a spanning tree.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "a-star-search"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "coverage",
+        "boustrophedon",
+        "wavefront",
+        "spanning-tree",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/coverage-path-planning/"
+    },
+    {
+      "id": "dubins-and-reeds-shepp-paths",
+      "title": "Dubins and Reeds-Shepp paths",
+      "summary": "The shortest way for a car with a minimum turning radius to get from one pose to another is always a few circular arcs and a straight line. Dubins (forward only) has six patterns; Reeds-Shepp (forward and reverse) has 48.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "mobile-robot-kinematics"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "dubins",
+        "reeds-shepp",
+        "car",
+        "shortest-path",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/dubins-and-reeds-shepp-paths/"
+    },
+    {
+      "id": "dynamic-movement-primitives",
+      "title": "Dynamic movement primitives",
+      "summary": "Learn a motion from one demonstration and replay it toward a new goal or at a new speed: a spring that is guaranteed to reach the goal, plus a learned push that fades out and carries the shape.",
+      "area": "thinking",
+      "subarea": "robot-learning",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "imitation-learning",
+        "differential-equations"
+      ],
+      "also_in": [
+        "acting"
+      ],
+      "tags": [
+        "learning-from-demonstration",
+        "dmp",
+        "imitation",
+        "trajectory",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/robot-learning/dynamic-movement-primitives/"
+    },
+    {
+      "id": "dynamic-replanning",
+      "title": "Replanning: D* Lite and space-time A*",
+      "summary": "When the map changes under you, repair the old plan instead of starting over (D* and D* Lite), and when other things move on a schedule, plan in space and time together (space-time A* and safe intervals).",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "a-star-search"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "replanning",
+        "d-star-lite",
+        "incremental-search",
+        "multi-agent",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/dynamic-replanning/"
+    },
+    {
+      "id": "encoders",
+      "title": "Encoders",
+      "summary": "How incremental and absolute encoders measure rotation, what PPR, CPR and quadrature mean, and why counts per loop limit how well you can measure slow speeds and odometry.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "beginner",
+      "status": "complete",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "encoder",
+        "quadrature",
+        "odometry",
+        "ppr",
+        "cpr",
+        "absolute encoder",
+        "incremental encoder",
+        "velocity estimation"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/encoders/"
+    },
+    {
+      "id": "extended-kalman-filter",
+      "title": "Extended Kalman filter",
+      "summary": "The Kalman filter for curved (nonlinear) models: linearise the motion and sensor models around the current guess with Jacobians, then run the usual predict and update.",
+      "area": "sensing",
+      "subarea": "state-estimation",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "kalman-filter",
+        "mobile-robot-kinematics"
+      ],
+      "also_in": [],
+      "tags": [
+        "estimation",
+        "localization",
+        "jacobian",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/state-estimation/extended-kalman-filter/"
+    },
+    {
+      "id": "fastslam",
+      "title": "FastSLAM",
+      "summary": "SLAM with particles: each particle guesses the robot's path and, given that path, maps every landmark with its own tiny EKF. Scales far better than one giant EKF.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "slam",
+        "particle-filter"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "particle-filter",
+        "rao-blackwellization",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/fastslam/"
+    },
+    {
+      "id": "forward-kinematics",
+      "title": "Forward kinematics",
+      "summary": "Given the joint angles, where is the hand? Chain one homogeneous transform per joint, written compactly with Denavit-Hartenberg parameters, and multiply them out.",
+      "area": "acting",
+      "subarea": "kinematics",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "rotations-and-transforms"
+      ],
+      "also_in": [],
+      "tags": [
+        "kinematics",
+        "arm",
+        "dh-parameters",
+        "homogeneous-transform",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/kinematics/forward-kinematics/"
+    },
+    {
+      "id": "frenet-optimal-trajectory",
+      "title": "Frenet optimal trajectory",
+      "summary": "Plan in road coordinates (distance along the lane, offset across it): sample many polynomial manoeuvres, drop the unsafe ones, and pick the cheapest. A standard way for self-driving cars to change lanes and swerve around obstacles.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "trajectory-generation",
+        "splines-and-curves"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "frenet",
+        "autonomous-driving",
+        "lane-change",
+        "polynomial",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/frenet-optimal-trajectory/"
+    },
+    {
+      "id": "gnss",
+      "title": "GNSS",
+      "summary": "How satellite positioning works from pseudoranges, where the metres of error come from, what DOP, CEP, RTK and TTFF mean on a receiver datasheet, and how GNSS fits into a robot's frames and filters.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "beginner",
+      "status": "complete",
+      "prerequisites": [
+        "probability-and-gaussians"
+      ],
+      "also_in": [],
+      "tags": [
+        "gnss",
+        "gps",
+        "galileo",
+        "beidou",
+        "glonass",
+        "rtk",
+        "dop",
+        "pseudorange",
+        "enu",
+        "ecef",
+        "navsatfix"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/gnss/"
+    },
+    {
+      "id": "graph-based-slam",
+      "title": "Graph-based SLAM",
+      "summary": "Write the robot's trajectory as a graph of poses linked by relative measurements, then solve one big least-squares problem. Loop closures pull the drifted path back into shape.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "slam",
+        "scan-matching",
+        "optimization-basics"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "pose-graph",
+        "least-squares",
+        "gauss-newton",
+        "loop-closure",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/graph-based-slam/"
+    },
+    {
+      "id": "histogram-filter",
+      "title": "Histogram filter",
+      "summary": "Chop the world into cells and keep a probability for each one; moving shifts and blurs the histogram, sensing multiplies and renormalises it. The Bayes filter in its simplest form.",
+      "area": "sensing",
+      "subarea": "state-estimation",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "probability-and-gaussians"
+      ],
+      "also_in": [],
+      "tags": [
+        "estimation",
+        "bayes-filter",
+        "grid",
+        "localization",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/state-estimation/histogram-filter/"
+    },
+    {
+      "id": "hybrid-a-star",
+      "title": "Hybrid A* and state lattices",
+      "summary": "Plan for a car the way a car can actually drive: search over (x, y, heading) using short arcs it can follow, forward and in reverse. Hybrid A* and state-lattice planners are how real vehicles park.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "a-star-search",
+        "dubins-and-reeds-shepp-paths",
+        "bicycle-model"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "car",
+        "nonholonomic",
+        "hybrid-a-star",
+        "state-lattice",
+        "parking",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/hybrid-a-star/"
+    },
+    {
+      "id": "imu",
+      "title": "IMU",
+      "summary": "What an accelerometer and gyroscope really measure, how to read an IMU datasheet (noise density, random walk, bias instability, Allan deviation) and how to pick one for your robot.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "beginner",
+      "status": "complete",
+      "prerequisites": [
+        "probability-and-gaussians"
+      ],
+      "also_in": [],
+      "tags": [
+        "imu",
+        "accelerometer",
+        "gyroscope",
+        "magnetometer",
+        "mems",
+        "allan variance",
+        "noise",
+        "datasheet"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/imu/"
+    },
+    {
+      "id": "inverse-kinematics",
+      "title": "Inverse kinematics",
+      "summary": "Given where the hand should be, find the joint angles. For a two-link arm there is a neat closed form with two answers (elbow up and elbow down), or none if the target is out of reach.",
+      "area": "acting",
+      "subarea": "kinematics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "forward-kinematics"
+      ],
+      "also_in": [],
+      "tags": [
+        "kinematics",
+        "arm",
+        "inverse-kinematics",
+        "law-of-cosines",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/kinematics/inverse-kinematics/"
+    },
+    {
+      "id": "jacobians",
+      "title": "Jacobians",
+      "summary": "The Jacobian tells you how fast the hand moves when each joint turns a little. Invert it (carefully) and you can steer any arm's hand toward a target step by step, and see where it gets stuck at singularities.",
+      "area": "acting",
+      "subarea": "kinematics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "forward-kinematics",
+        "inverse-kinematics",
+        "linear-algebra-essentials"
+      ],
+      "also_in": [],
+      "tags": [
+        "kinematics",
+        "jacobian",
+        "inverse-kinematics",
+        "singularity",
+        "manipulability",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/kinematics/jacobians/"
+    },
+    {
+      "id": "kalman-filter",
+      "title": "Kalman filter",
+      "summary": "Blend a prediction from a motion model with a noisy measurement, weighting each by how much you trust it, to get a better estimate than either alone.",
+      "area": "sensing",
+      "subarea": "state-estimation",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "probability-and-gaussians"
+      ],
+      "also_in": [],
+      "tags": [
+        "estimation",
+        "gaussian",
+        "sensor-fusion",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/state-estimation/kalman-filter/"
+    },
+    {
+      "id": "lidar-and-radar",
+      "title": "Lidar and radar",
+      "summary": "How lidar measures range by timing light and radar by FMCW chirps, what channels, angular resolution, range precision, reflectivity and range resolution mean on a datasheet, and when to pick which.",
+      "area": "sensing",
+      "subarea": "sensors",
+      "difficulty": "beginner",
+      "status": "complete",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "lidar",
+        "radar",
+        "time of flight",
+        "fmcw",
+        "doppler",
+        "point cloud",
+        "range resolution",
+        "angular resolution"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/sensors/lidar-and-radar/"
+    },
+    {
+      "id": "lidar-object-fitting",
+      "title": "Clustering and shape fitting for lidar",
+      "summary": "Turn a raw lidar scan into objects: group points with k-means, then fit a circle to poles and an L-shaped rectangle to cars to get their size, position and heading.",
+      "area": "sensing",
+      "subarea": "computer-vision",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "point-cloud-processing",
+        "optimization-basics"
+      ],
+      "also_in": [],
+      "tags": [
+        "lidar",
+        "clustering",
+        "kmeans",
+        "circle-fitting",
+        "rectangle-fitting",
+        "object-detection",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/computer-vision/lidar-object-fitting/"
+    },
+    {
+      "id": "local-planners",
+      "title": "Dynamic window approach and elastic bands",
+      "summary": "Local planners decide the next velocity command in real time. The dynamic window approach tries every speed the robot can reach in the next instant and scores where each would lead; elastic bands bend a global path like a rubber band around obstacles.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "mobile-robot-kinematics"
+      ],
+      "also_in": [
+        "acting"
+      ],
+      "tags": [
+        "planning",
+        "local-planner",
+        "dwa",
+        "elastic-band",
+        "obstacle-avoidance",
+        "nav2",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/local-planners/"
+    },
+    {
+      "id": "lqr",
+      "title": "LQR",
+      "summary": "The linear quadratic regulator picks the feedback gains that best trade off state error against control effort, by solving one Riccati equation. It balances an inverted pendulum and steers cars along paths.",
+      "area": "acting",
+      "subarea": "control",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "state-space-models"
+      ],
+      "also_in": [],
+      "tags": [
+        "control",
+        "optimal-control",
+        "lqr",
+        "riccati",
+        "inverted-pendulum",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/control/lqr/"
+    },
+    {
+      "id": "mobile-robot-kinematics",
+      "title": "Mobile robot kinematics",
+      "summary": "How wheel speeds become motion for a differential-drive robot (the unicycle model), why it can't slide sideways, and a classic controller that drives it to any position and heading.",
+      "area": "acting",
+      "subarea": "kinematics",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "rotations-and-transforms"
+      ],
+      "also_in": [],
+      "tags": [
+        "kinematics",
+        "differential-drive",
+        "unicycle",
+        "nonholonomic",
+        "move-to-pose",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/kinematics/mobile-robot-kinematics/"
+    },
+    {
+      "id": "model-predictive-control",
+      "title": "Model predictive control",
+      "summary": "At every step, predict the next few seconds with a model, optimise the whole input sequence subject to limits, apply only the first input, and repeat. MPC handles constraints that LQR and PID simply ignore.",
+      "area": "acting",
+      "subarea": "control",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "lqr",
+        "optimization-basics"
+      ],
+      "also_in": [],
+      "tags": [
+        "control",
+        "mpc",
+        "optimisation",
+        "constraints",
+        "receding-horizon",
+        "nmpc",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/control/model-predictive-control/"
+    },
+    {
+      "id": "occupancy-grid-mapping",
+      "title": "Occupancy grid mapping",
+      "summary": "Turn lidar scans into a map: split the world into cells and let every beam vote, free along its length and occupied where it hits, using log-odds so the votes simply add up.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "lidar-and-radar",
+        "probability-and-gaussians"
+      ],
+      "also_in": [],
+      "tags": [
+        "mapping",
+        "lidar",
+        "grid-map",
+        "log-odds",
+        "distance-map",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/occupancy-grid-mapping/"
+    },
+    {
+      "id": "particle-filter",
+      "title": "Particle filter",
+      "summary": "Represent your belief as a cloud of guesses: move them all, weight each by how well it explains the sensors, and resample. Handles any model and any shape of uncertainty.",
+      "area": "sensing",
+      "subarea": "state-estimation",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "probability-and-gaussians",
+        "kalman-filter"
+      ],
+      "also_in": [],
+      "tags": [
+        "estimation",
+        "monte-carlo",
+        "localization",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/state-estimation/particle-filter/"
+    },
+    {
+      "id": "path-tracking",
+      "title": "Path tracking",
+      "summary": "Keep a car on a planned path by choosing the steering angle from how far off and how misaligned it is. Pure pursuit chases a look-ahead point, Stanley corrects at the front axle, and rear-wheel feedback and LQR use an error model.",
+      "area": "acting",
+      "subarea": "control",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "bicycle-model",
+        "pid-control"
+      ],
+      "also_in": [],
+      "tags": [
+        "control",
+        "path-tracking",
+        "pure-pursuit",
+        "stanley",
+        "autonomous-driving",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/control/path-tracking/"
+    },
+    {
       "id": "pid-control",
       "title": "PID control",
       "summary": "The workhorse feedback controller: push harder the further you are from the goal, remember past error, and brake as you approach.",
@@ -191,6 +902,317 @@
       ],
       "added": "2026-12-20",
       "path": "acting/control/pid-control/"
+    },
+    {
+      "id": "point-cloud-processing",
+      "title": "Point cloud sampling and normals",
+      "summary": "Thin out a huge lidar or depth cloud without losing its shape (voxel grid, random and farthest-point sampling), then estimate a surface normal at each point from the shape of its neighbourhood.",
+      "area": "sensing",
+      "subarea": "computer-vision",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "lidar-and-radar",
+        "linear-algebra-essentials"
+      ],
+      "also_in": [],
+      "tags": [
+        "point-cloud",
+        "lidar",
+        "pca",
+        "normals",
+        "downsampling",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/computer-vision/point-cloud-processing/"
+    },
+    {
+      "id": "potential-fields",
+      "title": "Potential fields, bug algorithms and particle swarms",
+      "summary": "Three simple ways to move toward a goal without a full plan: roll downhill on an attractive-repulsive landscape, follow walls with a bug algorithm, or let a swarm of particles search for low cost.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "configuration-space"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "reactive",
+        "potential-field",
+        "bug-algorithm",
+        "pso",
+        "optimisation",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/potential-fields/"
+    },
+    {
+      "id": "quadrotor-dynamics",
+      "title": "Quadrotor dynamics",
+      "summary": "A quadrotor can only push along its own up-axis, so to move sideways it must tilt first. Newton's and Euler's equations plus a cascaded controller (position loop outside, attitude loop inside) let it follow a smooth trajectory.",
+      "area": "acting",
+      "subarea": "dynamics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "rigid-body-dynamics",
+        "pid-control"
+      ],
+      "also_in": [],
+      "tags": [
+        "dynamics",
+        "drone",
+        "quadrotor",
+        "underactuated",
+        "cascaded-control",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/dynamics/quadrotor-dynamics/"
+    },
+    {
+      "id": "roadmap-planners",
+      "title": "Roadmaps: PRM, Voronoi and visibility graphs",
+      "summary": "Build a reusable network of free points once, then answer any start-to-goal query with a quick graph search. Random samples (PRM), maximum-clearance ridges (Voronoi) or obstacle corners (visibility graph) give different trade-offs.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "configuration-space",
+        "a-star-search"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "roadmap",
+        "prm",
+        "voronoi",
+        "visibility-graph",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/roadmap-planners/"
+    },
+    {
+      "id": "rocket-powered-landing",
+      "title": "Rocket landing with trajectory optimisation",
+      "summary": "Land a rocket on a pad with as little fuel as possible by writing the descent as a convex optimisation problem: dynamics as linear equalities, the thrust limit as a cone, fuel as the cost. Successive convexification extends it to the full 6-DoF vehicle.",
+      "area": "acting",
+      "subarea": "control",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "model-predictive-control",
+        "optimization-basics"
+      ],
+      "also_in": [
+        "thinking"
+      ],
+      "tags": [
+        "control",
+        "trajectory-optimisation",
+        "convex-optimisation",
+        "rocket",
+        "scvx",
+        "powered-descent",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/control/rocket-powered-landing/"
+    },
+    {
+      "id": "rrt",
+      "title": "RRT and RRT*",
+      "summary": "Grow a tree of random collision-free branches from the start until one reaches the goal. RRT finds a path fast; RRT* keeps rewiring the tree so the path approaches the shortest one.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "configuration-space"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "sampling",
+        "rrt",
+        "rrt-star",
+        "informed-rrt",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/rrt/"
+    },
+    {
+      "id": "scan-matching",
+      "title": "Scan matching: ICP and NDT",
+      "summary": "Find the rotation and translation that lay one lidar scan on top of another. ICP pairs up nearest points and solves in closed form; NDT matches points to Gaussians fitted per grid cell.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "rotations-and-transforms",
+        "lidar-and-radar"
+      ],
+      "also_in": [],
+      "tags": [
+        "lidar",
+        "registration",
+        "icp",
+        "ndt",
+        "odometry",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/scan-matching/"
+    },
+    {
+      "id": "sensor-fusion",
+      "title": "Sensor fusion",
+      "summary": "Combine a fast, smooth but drifting IMU with a slow, noisy but drift-free GPS in one EKF, and even estimate the IMU's own biases on the fly.",
+      "area": "sensing",
+      "subarea": "state-estimation",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "extended-kalman-filter",
+        "imu",
+        "gnss"
+      ],
+      "also_in": [],
+      "tags": [
+        "estimation",
+        "gps",
+        "imu",
+        "ins",
+        "ekf",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/state-estimation/sensor-fusion/"
+    },
+    {
+      "id": "sigma-point-kalman-filters",
+      "title": "Unscented, cubature and ensemble Kalman filters",
+      "summary": "Instead of linearising a curved model, push a handful of carefully chosen points (or a random ensemble) through it and measure where they land: more accurate than the EKF and no Jacobians needed.",
+      "area": "sensing",
+      "subarea": "state-estimation",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "extended-kalman-filter"
+      ],
+      "also_in": [],
+      "tags": [
+        "estimation",
+        "ukf",
+        "ckf",
+        "enkf",
+        "nonlinear",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/state-estimation/sigma-point-kalman-filters/"
+    },
+    {
+      "id": "slam",
+      "title": "SLAM",
+      "summary": "Simultaneous localization and mapping: estimate where the robot is and where the landmarks are at the same time. EKF SLAM puts both in one state vector and lets their correlations do the work.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "extended-kalman-filter",
+        "odometry"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "ekf",
+        "landmarks",
+        "mapping",
+        "localization",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/slam/"
+    },
+    {
+      "id": "splines-and-curves",
+      "title": "Splines and smooth curves",
+      "summary": "Turn a few waypoints into a smooth, drivable curve. Cubic splines and Catmull-Rom pass through every point, B-splines and Bézier curves stay near them, and clothoids grow curvature steadily as roads do.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "linear-algebra-essentials"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "spline",
+        "bezier",
+        "b-spline",
+        "catmull-rom",
+        "clothoid",
+        "curvature",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/splines-and-curves/"
+    },
+    {
+      "id": "state-machines-and-behaviour-trees",
+      "title": "State machines and behaviour trees",
+      "summary": "Two ways to organise what a robot does next. A state machine is a set of modes joined by events; a behaviour tree is a tree of tasks ticked many times a second, which stays readable as behaviour grows.",
+      "area": "thinking",
+      "subarea": "decision-making",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "decision-making",
+        "fsm",
+        "behaviour-tree",
+        "mission-planning",
+        "nav2",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/decision-making/state-machines-and-behaviour-trees/"
+    },
+    {
+      "id": "trajectory-generation",
+      "title": "Trajectory generation: polynomials and optimisation",
+      "summary": "Turn 'go from here to there' into a smooth motion in time: a quintic polynomial matches position, velocity and acceleration at both ends and minimises jerk. Pick the duration to respect limits, or optimise a model's inputs to hit a target state.",
+      "area": "thinking",
+      "subarea": "motion-planning",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "optimization-basics"
+      ],
+      "also_in": [],
+      "tags": [
+        "planning",
+        "trajectory",
+        "polynomial",
+        "minimum-jerk",
+        "optimisation",
+        "pythonrobotics"
+      ],
+      "added": "2026-12-20",
+      "path": "thinking/motion-planning/trajectory-generation/"
     }
   ],
   "resources": [
@@ -345,17 +1367,52 @@
     {
       "id": "python-robotics",
       "title": "PythonRobotics",
-      "by": "Atsushi Sakai",
+      "by": "Atsushi Sakai and contributors",
       "url": "https://github.com/AtsushiSakai/PythonRobotics",
       "kind": "code",
       "free": true,
       "pillar": "general",
-      "note": "Short, runnable Python implementations of classic robotics algorithms.",
+      "note": "Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder.",
       "topics": [
-        "a-star-search",
-        "rrt",
+        "kalman-filter",
+        "extended-kalman-filter",
+        "sigma-point-kalman-filters",
+        "particle-filter",
+        "histogram-filter",
+        "sensor-fusion",
+        "occupancy-grid-mapping",
+        "scan-matching",
         "slam",
-        "path-tracking"
+        "fastslam",
+        "graph-based-slam",
+        "point-cloud-processing",
+        "lidar-object-fitting",
+        "configuration-space",
+        "a-star-search",
+        "dynamic-replanning",
+        "hybrid-a-star",
+        "rrt",
+        "roadmap-planners",
+        "potential-fields",
+        "local-planners",
+        "coverage-path-planning",
+        "trajectory-generation",
+        "splines-and-curves",
+        "dubins-and-reeds-shepp-paths",
+        "frenet-optimal-trajectory",
+        "state-machines-and-behaviour-trees",
+        "dynamic-movement-primitives",
+        "forward-kinematics",
+        "inverse-kinematics",
+        "jacobians",
+        "mobile-robot-kinematics",
+        "bicycle-model",
+        "quadrotor-dynamics",
+        "bipedal-walking",
+        "lqr",
+        "model-predictive-control",
+        "path-tracking",
+        "rocket-powered-landing"
       ]
     }
   ]

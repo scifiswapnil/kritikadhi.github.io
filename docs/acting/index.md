@@ -13,23 +13,24 @@ hide: [toc]
 
 <div class="kb-cards">
 <div class="kb-card">
-<span class="kb-role"><b>01</b>0 of 4 written</span>
-<span class="kb-card-title">Kinematics</span>
+<span class="kb-role"><b>01</b>4 of 4 written</span>
+<a class="kb-card-title" href="kinematics/">Kinematics</a>
 <span class="kb-pillar-desc">The geometry of motion: where joints and wheels put the robot, ignoring forces.</span>
-<span class="kb-chips kb-soon"><span>Forward kinematics</span><span>Inverse kinematics</span><span>Jacobians</span><span>Mobile robot kinematics</span></span>
+<ul class="kb-topics"><li><a href="kinematics/forward-kinematics/">Forward kinematics</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="kinematics/mobile-robot-kinematics/">Mobile robot kinematics</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="kinematics/inverse-kinematics/">Inverse kinematics</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="kinematics/jacobians/">Jacobians</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>02</b>0 of 4 written</span>
-<span class="kb-card-title">Dynamics of Robots and Vehicles</span>
+<span class="kb-role"><b>02</b>3 of 5 written</span>
+<a class="kb-card-title" href="dynamics/">Dynamics of Robots and Vehicles</a>
 <span class="kb-pillar-desc">Forces, torques and inertia: why robots and vehicles move the way they do.</span>
-<span class="kb-chips kb-soon"><span>Rigid body dynamics</span><span>Bicycle model</span><span>Tire models</span><span>Quadrotor dynamics</span></span>
+<ul class="kb-topics"><li><a href="dynamics/bicycle-model/">Bicycle model</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="dynamics/bipedal-walking/">Bipedal walking with the inverted pendulum</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="dynamics/quadrotor-dynamics/">Quadrotor dynamics</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
+<span class="kb-chips kb-soon"><span>Rigid body dynamics</span><span>Tire models</span></span>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>03</b>1 of 7 written</span>
+<span class="kb-role"><b>03</b>5 of 8 written</span>
 <a class="kb-card-title" href="control/">Control</a>
 <span class="kb-pillar-desc">Feedback that keeps a robot on track despite disturbances and model errors.</span>
-<ul class="kb-topics"><li><a href="control/pid-control/">PID control</a><span class="kb-level" title="beginner">●○○</span></li></ul>
-<span class="kb-chips kb-soon"><span>Transfer functions</span><span>Feedback and block diagrams</span><span>State-space models</span><span>LQR</span><span>Model predictive control</span><span>Path tracking</span></span>
+<ul class="kb-topics"><li><a href="control/pid-control/">PID control</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="control/lqr/">LQR</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="control/path-tracking/">Path tracking</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="control/model-predictive-control/">Model predictive control</a><span class="kb-level" title="advanced">●●●</span></li><li><a href="control/rocket-powered-landing/">Rocket landing with trajectory optimisation</a><span class="kb-level" title="advanced">●●●</span></li></ul>
+<span class="kb-chips kb-soon"><span>Transfer functions</span><span>Feedback and block diagrams</span><span>State-space models</span></span>
 </div>
 <div class="kb-card">
 <span class="kb-role"><b>04</b>0 of 3 written</span>
@@ -38,3 +39,9 @@ hide: [toc]
 <span class="kb-chips kb-soon"><span>DC and BLDC motors</span><span>Motor drivers and PWM</span><span>Servos and steppers</span></span>
 </div>
 </div>
+
+## Also useful here
+
+- [Configuration space](../thinking/motion-planning/configuration-space/index.md) <span class="kb-level" title="beginner">●○○</span> <span class="kb-status">draft</span><br><span class="kb-summary">Describe the whole robot by one point (its joint angles or pose), mark every point where it would collide, and planning for a complicated body becomes planning for a dot.</span>
+- [Dynamic movement primitives](../thinking/robot-learning/dynamic-movement-primitives/index.md) <span class="kb-level" title="intermediate">●●○</span> <span class="kb-status">draft</span><br><span class="kb-summary">Learn a motion from one demonstration and replay it toward a new goal or at a new speed: a spring that is guaranteed to reach the goal, plus a learned push that fades out and carries the shape.</span>
+- [Dynamic window approach and elastic bands](../thinking/motion-planning/local-planners/index.md) <span class="kb-level" title="intermediate">●●○</span> <span class="kb-status">draft</span><br><span class="kb-summary">Local planners decide the next velocity command in real time. The dynamic window approach tries every speed the robot can reach in the next instant and scores where each would lead; elastic bands bend a global path like a rubber band around obstacles.</span>

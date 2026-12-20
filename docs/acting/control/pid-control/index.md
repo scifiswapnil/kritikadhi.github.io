@@ -15,7 +15,7 @@ added: 2026-12-20
 # PID control
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">transfer functions</span>, <span class="kb-missing" title="not written yet">feedback and block diagrams</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">transfer functions</span>, <span class="kb-missing" title="not written yet">feedback and block diagrams</span> &nbsp;·&nbsp; **Leads to:** [Path tracking](../path-tracking/index.md), [Quadrotor dynamics](../../dynamics/quadrotor-dynamics/index.md)</p>
 
 <!-- /kb:meta -->
 

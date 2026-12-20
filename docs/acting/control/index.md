@@ -17,28 +17,36 @@ hide: [toc]
 <span class="kb-card-title">PID control</span>
 <span class="kb-pillar-desc">The workhorse feedback controller: push harder the further you are from the goal, remember past error, and brake as you approach.</span>
 </a>
+<a class="kb-card kb-card-link" href="lqr/">
+<span class="kb-role"><b>02</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">LQR</span>
+<span class="kb-pillar-desc">The linear quadratic regulator picks the feedback gains that best trade off state error against control effort, by solving one Riccati equation. It balances an inverted pendulum and steers cars along paths.</span>
+</a>
+<a class="kb-card kb-card-link" href="path-tracking/">
+<span class="kb-role"><b>03</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Path tracking</span>
+<span class="kb-pillar-desc">Keep a car on a planned path by choosing the steering angle from how far off and how misaligned it is. Pure pursuit chases a look-ahead point, Stanley corrects at the front axle, and rear-wheel feedback and LQR use an error model.</span>
+</a>
+<a class="kb-card kb-card-link" href="model-predictive-control/">
+<span class="kb-role"><b>04</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Model predictive control</span>
+<span class="kb-pillar-desc">At every step, predict the next few seconds with a model, optimise the whole input sequence subject to limits, apply only the first input, and repeat. MPC handles constraints that LQR and PID simply ignore.</span>
+</a>
+<a class="kb-card kb-card-link" href="rocket-powered-landing/">
+<span class="kb-role"><b>05</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Rocket landing with trajectory optimisation</span>
+<span class="kb-pillar-desc">Land a rocket on a pad with as little fuel as possible by writing the descent as a convex optimisation problem: dynamics as linear equalities, the thrust limit as a cone, fuel as the cost. Successive convexification extends it to the full 6-DoF vehicle.</span>
+</a>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>02</b>coming soon</span>
+<span class="kb-role"><b>06</b>coming soon</span>
 <span class="kb-card-title">Transfer functions</span>
 </div>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>03</b>coming soon</span>
+<span class="kb-role"><b>07</b>coming soon</span>
 <span class="kb-card-title">Feedback and block diagrams</span>
 </div>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>04</b>coming soon</span>
+<span class="kb-role"><b>08</b>coming soon</span>
 <span class="kb-card-title">State-space models</span>
-</div>
-<div class="kb-card kb-card-soon">
-<span class="kb-role"><b>05</b>coming soon</span>
-<span class="kb-card-title">LQR</span>
-</div>
-<div class="kb-card kb-card-soon">
-<span class="kb-role"><b>06</b>coming soon</span>
-<span class="kb-card-title">Model predictive control</span>
-</div>
-<div class="kb-card kb-card-soon">
-<span class="kb-role"><b>07</b>coming soon</span>
-<span class="kb-card-title">Path tracking</span>
 </div>
 </div>

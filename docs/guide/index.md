@@ -94,6 +94,17 @@ Widgets are small dependency-free JavaScript files in `docs/assets/widgets/`. A 
 and the widget file calls `KB.register("pid-tuner", (el, opts) => { ... })`. Add the file to
 `extra_javascript` in `mkdocs.yml`.
 
+Most widgets are built on the shared helpers in `docs/assets/js/kb-plot.js`: `KB.ui` (sliders, selects,
+buttons and a themed canvas), `KB.axes` (plot axes), `KB.loop` (animation), `KB.M` (small matrix maths),
+`KB.rng` (seeded random numbers, so demos repeat) and `KB.Heap` (priority queue for search). Widget styles
+live in `docs/assets/css/widgets.css`.
+
+## Credits
+
+Lessons adapted from another project name it in a `<p class="kb-credit">` line that links the exact source.
+Many algorithm lessons are adapted from [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)
+(MIT); their widgets are independent JavaScript re-implementations.
+
 ## Maths
 
 Use `$...$` inline and `$$...$$` for display equations. They are rendered with KaTeX.

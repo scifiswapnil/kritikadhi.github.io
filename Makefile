@@ -3,6 +3,10 @@ VENV ?= .venv
 PY   := $(VENV)/bin/python
 KB   := $(PY) scripts/kb.py
 DIFF ?= beginner
+# Preview address. 0.0.0.0 makes the preview reachable from other devices on the LAN,
+# e.g. http://$(shell hostname).local:8000 via mDNS. Use HOST=127.0.0.1 to keep it local-only.
+HOST ?= 0.0.0.0
+PORT ?= 8000
 # Material for MkDocs prints an end-of-life banner on every run; see README "Toolchain notes".
 export NO_MKDOCS_2_WARNING := 1
 
@@ -10,7 +14,7 @@ export NO_MKDOCS_2_WARNING := 1
 
 help:
 	@echo "make setup                        create .venv and install the toolchain"
-	@echo "make serve                        live preview at http://127.0.0.1:8000"
+	@echo "make serve                        live preview on http://<hostname>.local:8000 (HOST=127.0.0.1 for local only)"
 	@echo "make build                        regenerate links + build the static site into site/"
 	@echo "make check                        validate topic front matter"
 	@echo "make suggest T=\"topic\"            where should a topic live?"
@@ -26,7 +30,8 @@ setup: $(PY)
 
 serve: $(PY)
 	$(KB) build
-	$(VENV)/bin/mkdocs serve --livereload
+	@echo "Preview: http://127.0.0.1:$(PORT)  |  on your network: http://$$(hostname).local:$(PORT)"
+	$(VENV)/bin/mkdocs serve --livereload -a $(HOST):$(PORT)
 
 build: $(PY)
 	$(KB) build

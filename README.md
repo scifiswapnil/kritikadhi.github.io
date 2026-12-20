@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/kritikadhi-lockup-dark.svg">
+    <img alt="Kritikadhi" src="brand/kritikadhi-lockup-light.svg" width="360">
+  </picture>
+</p>
+
 # Kritikadhi
 
 **A one-stop robotics learning portal for people and AI agents.**
@@ -63,6 +70,8 @@ scripts/kb.py         generator + workflow commands (new, suggest, move, build, 
 redirects.yml         old URL -> new URL, kept forever
 resources.yml         curated outside resources (courses, docs, tools)
 agents/               context for AI agents only (not published on the site)
+brand/                logo files (lockups, 512 px icons) for the README and social use
+overrides/            theme overrides: header logo icon and favicon links
 templates/            skeletons for new topics
 ```
 
@@ -105,6 +114,14 @@ and KaTeX for maths. Material is in maintenance mode (security fixes until May 2
 successor is [Zensical](https://zensical.org/), which reads the same `mkdocs.yml`. The generator does not
 depend on any MkDocs plugin: it writes plain Markdown, HTML and JSON, so switching generators later only
 means swapping the build command. `requirements.txt` pins MkDocs below 2.0, which drops plugin support.
+
+## Credits
+
+Many lessons and widgets (39 of them, across Sensing, Thinking and Acting) are adapted from
+[PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) by Atsushi Sakai and contributors, used under
+the MIT License (Copyright (c) 2016 - now Atsushi Sakai and other contributors). The widgets are independent
+JavaScript re-implementations of those algorithms. Each derived lesson names and links the exact PythonRobotics
+folder it is based on, and the `python-robotics` entry in `resources.yml` lists them all.
 
 ## License
 

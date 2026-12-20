@@ -7,8 +7,10 @@ copyright: Content CC BY 4.0 · Code MIT
 
 theme:
   name: material
+  custom_dir: overrides
+  favicon: assets/favicon.svg
   icon:
-    logo: material/robot-outline
+    logo: kritikadhi/logo
     repo: fontawesome/brands/github
   font:
     text: Inter
@@ -62,18 +64,68 @@ markdown_extensions:
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      options:
+        custom_icons:
+          - overrides/.icons
 
 extra_css:
   - https://unpkg.com/katex@0.16.11/dist/katex.min.css
   - assets/css/extra.css
+  - assets/css/widgets.css
 
 extra_javascript:
   - assets/js/katex-init.js
   - https://unpkg.com/katex@0.16.11/dist/katex.min.js
   - https://unpkg.com/katex@0.16.11/dist/contrib/auto-render.min.js
   - assets/js/widgets.js
+  - assets/js/kb-plot.js
   - assets/widgets/pid-tuner.js
   - assets/widgets/ask-form.js
+  - assets/widgets/kalman-1d.js
+  - assets/widgets/ekf-localization.js
+  - assets/widgets/sigma-points.js
+  - assets/widgets/particle-filter.js
+  - assets/widgets/histogram-filter.js
+  - assets/widgets/gps-imu-fusion.js
+  - assets/widgets/imu-allan.js
+  - assets/widgets/encoder-velocity.js
+  - assets/widgets/gnss-dop.js
+  - assets/widgets/lens-distortion.js
+  - assets/widgets/stereo-depth.js
+  - assets/widgets/lidar-scan.js
+  - assets/widgets/occupancy-grid.js
+  - assets/widgets/icp-matching.js
+  - assets/widgets/ekf-slam.js
+  - assets/widgets/fastslam.js
+  - assets/widgets/pose-graph.js
+  - assets/widgets/point-cloud.js
+  - assets/widgets/lidar-fitting.js
+  - assets/widgets/cspace-arm.js
+  - assets/widgets/grid-search.js
+  - assets/widgets/dstar-lite.js
+  - assets/widgets/hybrid-astar.js
+  - assets/widgets/rrt.js
+  - assets/widgets/roadmaps.js
+  - assets/widgets/potential-field.js
+  - assets/widgets/dwa.js
+  - assets/widgets/coverage.js
+  - assets/widgets/quintic.js
+  - assets/widgets/splines.js
+  - assets/widgets/dubins.js
+  - assets/widgets/frenet.js
+  - assets/widgets/behavior-tree.js
+  - assets/widgets/dmp.js
+  - assets/widgets/fk-arm.js
+  - assets/widgets/ik-2link.js
+  - assets/widgets/jacobian-ik.js
+  - assets/widgets/move-to-pose.js
+  - assets/widgets/bicycle-model.js
+  - assets/widgets/quadrotor.js
+  - assets/widgets/lipm-walk.js
+  - assets/widgets/cartpole-lqr.js
+  - assets/widgets/cartpole-mpc.js
+  - assets/widgets/path-tracking.js
+  - assets/widgets/rocket-landing.js
 
 # The block between the kb:nav markers is rewritten by `python scripts/kb.py build`
 # from taxonomy.yml and topic front matter. Do not edit it by hand.
@@ -83,13 +135,75 @@ nav:
       - index.md
       - "Sensing":
           - sensing/index.md
+          - "Sensors":
+              - sensing/sensors/index.md
+              - "Encoders": sensing/sensors/encoders/index.md
+              - "GNSS": sensing/sensors/gnss/index.md
+              - "IMU": sensing/sensors/imu/index.md
+              - "Lidar and radar": sensing/sensors/lidar-and-radar/index.md
+              - "Cameras": sensing/sensors/cameras/index.md
+          - "State Estimation":
+              - sensing/state-estimation/index.md
+              - "Histogram filter": sensing/state-estimation/histogram-filter/index.md
+              - "Kalman filter": sensing/state-estimation/kalman-filter/index.md
+              - "Extended Kalman filter": sensing/state-estimation/extended-kalman-filter/index.md
+              - "Particle filter": sensing/state-estimation/particle-filter/index.md
+              - "Sensor fusion": sensing/state-estimation/sensor-fusion/index.md
+              - "Unscented, cubature and ensemble Kalman filters": sensing/state-estimation/sigma-point-kalman-filters/index.md
+          - "Localization and Mapping":
+              - sensing/localization-and-mapping/index.md
+              - "Occupancy grid mapping": sensing/localization-and-mapping/occupancy-grid-mapping/index.md
+              - "Scan matching: ICP and NDT": sensing/localization-and-mapping/scan-matching/index.md
+              - "FastSLAM": sensing/localization-and-mapping/fastslam/index.md
+              - "Graph-based SLAM": sensing/localization-and-mapping/graph-based-slam/index.md
+              - "SLAM": sensing/localization-and-mapping/slam/index.md
+          - "Computer Vision":
+              - sensing/computer-vision/index.md
+              - "Clustering and shape fitting for lidar": sensing/computer-vision/lidar-object-fitting/index.md
+              - "Point cloud sampling and normals": sensing/computer-vision/point-cloud-processing/index.md
       - "Thinking":
           - thinking/index.md
+          - "Motion Planning":
+              - thinking/motion-planning/index.md
+              - "Configuration space": thinking/motion-planning/configuration-space/index.md
+              - "Coverage path planning": thinking/motion-planning/coverage-path-planning/index.md
+              - "Grid search: BFS, Dijkstra and A*": thinking/motion-planning/a-star-search/index.md
+              - "Potential fields, bug algorithms and particle swarms": thinking/motion-planning/potential-fields/index.md
+              - "Splines and smooth curves": thinking/motion-planning/splines-and-curves/index.md
+              - "Dubins and Reeds-Shepp paths": thinking/motion-planning/dubins-and-reeds-shepp-paths/index.md
+              - "Dynamic window approach and elastic bands": thinking/motion-planning/local-planners/index.md
+              - "Roadmaps: PRM, Voronoi and visibility graphs": thinking/motion-planning/roadmap-planners/index.md
+              - "RRT and RRT*": thinking/motion-planning/rrt/index.md
+              - "Trajectory generation: polynomials and optimisation": thinking/motion-planning/trajectory-generation/index.md
+              - "Frenet optimal trajectory": thinking/motion-planning/frenet-optimal-trajectory/index.md
+              - "Hybrid A* and state lattices": thinking/motion-planning/hybrid-a-star/index.md
+              - "Replanning: D* Lite and space-time A*": thinking/motion-planning/dynamic-replanning/index.md
+          - "Decision Making":
+              - thinking/decision-making/index.md
+              - "State machines and behaviour trees": thinking/decision-making/state-machines-and-behaviour-trees/index.md
+          - "Robot Learning":
+              - thinking/robot-learning/index.md
+              - "Dynamic movement primitives": thinking/robot-learning/dynamic-movement-primitives/index.md
       - "Acting":
           - acting/index.md
+          - "Kinematics":
+              - acting/kinematics/index.md
+              - "Forward kinematics": acting/kinematics/forward-kinematics/index.md
+              - "Mobile robot kinematics": acting/kinematics/mobile-robot-kinematics/index.md
+              - "Inverse kinematics": acting/kinematics/inverse-kinematics/index.md
+              - "Jacobians": acting/kinematics/jacobians/index.md
+          - "Dynamics of Robots and Vehicles":
+              - acting/dynamics/index.md
+              - "Bicycle model": acting/dynamics/bicycle-model/index.md
+              - "Bipedal walking with the inverted pendulum": acting/dynamics/bipedal-walking/index.md
+              - "Quadrotor dynamics": acting/dynamics/quadrotor-dynamics/index.md
           - "Control":
               - acting/control/index.md
               - "PID control": acting/control/pid-control/index.md
+              - "LQR": acting/control/lqr/index.md
+              - "Path tracking": acting/control/path-tracking/index.md
+              - "Model predictive control": acting/control/model-predictive-control/index.md
+              - "Rocket landing with trajectory optimisation": acting/control/rocket-powered-landing/index.md
       - "Foundations":
           - foundations/index.md
       - "How this site works": guide/index.md

@@ -13,12 +13,21 @@ Robotics learning portal built with MkDocs Material. Structure: Sensing (input) 
    - prerequisites are topic ids; they may refer to topics not written yet (use the slug of the
      planned title).
    - use `--also-in` for genuine overlaps instead of duplicating a page.
-4. Write the lesson in the generated index.md: Intuition, The maths (KaTeX), Interactive (a widget in
-   docs/assets/widgets/ if one helps; register it in mkdocs.yml extra_javascript), Try it yourself,
-   Key takeaways, Further reading. Set `status` to draft or complete and write a real `summary`.
+4. Write the lesson in the generated index.md, following the template's sections: The idea, The
+   equation, The equation in plain words (`kb-terms` table), See it (a widget), Worked example,
+   Try it yourself, Key takeaways, Learn more. Set `status` to draft or complete and write a real
+   `summary`.
+   - Widgets live in `docs/assets/widgets/<name>.js`, call `KB.register("<name>", ...)`, and must be
+     added to `extra_javascript` in mkdocs.yml. Build them with the shared helpers in
+     `docs/assets/js/kb-plot.js` (`KB.ui` controls + canvas, `KB.axes`, `KB.loop` animation,
+     `KB.M` linear algebra, `KB.rng` seeded random, `KB.Heap`). Widget styles go in
+     `docs/assets/css/widgets.css`, theme styles in `extra.css`.
+   - Outside sources go in `resources.yml` with the lesson id in `topics`, so they show under
+     "Learn more". A lesson adapted from PythonRobotics also gets a `<p class="kb-credit">` line linking
+     the exact PythonRobotics folder (MIT), and its id must be in the `python-robotics` entry's `topics`.
 5. `.venv/bin/python scripts/kb.py build && .venv/bin/python scripts/kb.py check`, then
    `NO_MKDOCS_2_WARNING=1 .venv/bin/mkdocs build --strict`. Check the page in a browser via
-   `make serve` (http://127.0.0.1:8000).
+   `make serve` (http://127.0.0.1:8000, or http://robotboy.local:8000 from other devices).
 
 ## Lesson style (visual first)
 

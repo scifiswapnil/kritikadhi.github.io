@@ -1,0 +1,9 @@
+/* Extra controls used by lesson widgets (see docs/assets/js/kb-plot.js). */
+.kb-widget select { font: inherit; font-size: .74rem; margin-top: .2rem; padding: .25rem .4rem; border-radius: .35rem;
+  border: 1px solid var(--kb-line); background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.kb-widget .kb-btn { font-size: .7rem; padding: .35rem .9rem; margin: .4rem 0 0; align-self: end; justify-self: start; cursor: pointer; }
+.kb-widget label.kb-check { flex-direction: row; align-items: center; gap: .4em; align-self: end; }
+.kb-widget .kb-caption { font-size: .7rem; color: var(--md-default-fg-color--light); margin-bottom: .5rem; }
+.kb-widget canvas { cursor: default; }
+.kb-widget canvas.kb-draggable { cursor: crosshair; }
+.kb-credit { font-size: .72rem; color: var(--md-default-fg-color--light); border-left: 2px solid var(--kb-line); padding-left: .7rem; }

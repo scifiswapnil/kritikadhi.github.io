@@ -43,9 +43,10 @@ Goal: understand how robots learn skills today, from RL to vision-language-actio
 
 ### Refresh the classics
 - [ ] topic `pid-control` (lesson drafted 2026-12-20)
-- [ ] topic `kalman-filter`
-- [ ] topic `model-predictive-control`
+- [ ] topic `kalman-filter` (lesson written 2026-12-20)
+- [ ] topic `model-predictive-control` (lesson written 2026-12-20)
 
 ## Log
 
 - 2026-12-20: Site set up. First lesson drafted: PID control.
+- 2026-12-20: 44 more lessons drafted: 39 adapted from PythonRobotics across all three pillars, plus 5 sensor lessons (IMU, encoders, GNSS, cameras, lidar and radar). Not yet reviewed by the owner.

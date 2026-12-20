@@ -52,7 +52,7 @@ areas:
       - slug: motion-planning
         title: Motion Planning
         description: "Finding a safe path through space and turning it into a trajectory."
-        keywords: [path planning, a star, a*, dijkstra, rrt, prm, configuration space, collision, trajectory, spline, minimum snap, obstacle avoidance]
+        keywords: [path planning, a star, a*, dijkstra, rrt, prm, configuration space, collision, trajectory, spline, minimum snap, obstacle avoidance, dubins, reeds shepp, frenet, coverage, potential field, dynamic window, hybrid a*, d* lite, voronoi]
         planned: [Configuration space, A-star search, RRT, Trajectory generation]
       - slug: decision-making
         title: Decision Making
@@ -79,12 +79,12 @@ areas:
       - slug: dynamics
         title: Dynamics of Robots and Vehicles
         description: "Forces, torques and inertia: why robots and vehicles move the way they do."
-        keywords: [dynamics, newton euler, lagrangian, inertia, vehicle dynamics, bicycle model, tire, tyre, slip, quadrotor, drone, quadcopter, aircraft, thrust]
+        keywords: [dynamics, newton euler, lagrangian, inertia, vehicle dynamics, bicycle model, tire, tyre, slip, quadrotor, drone, quadcopter, aircraft, thrust, bipedal, walking, legged, humanoid, zmp, capture point]
         planned: [Rigid body dynamics, Bicycle model, Tire models, Quadrotor dynamics]
       - slug: control
         title: Control
         description: "Feedback that keeps a robot on track despite disturbances and model errors."
-        keywords: [control, pid, transfer function, feedback, root locus, bode, state space, lqr, mpc, model predictive, lyapunov, pure pursuit, stanley, path tracking]
+        keywords: [control, pid, transfer function, feedback, root locus, bode, state space, lqr, mpc, model predictive, lyapunov, pure pursuit, stanley, path tracking, trajectory optimization, rocket landing]
         planned: [Transfer functions, Feedback and block diagrams, PID control, State-space models, LQR, Model predictive control, Path tracking]
       - slug: actuators
         title: Actuators

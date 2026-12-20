@@ -13,27 +13,29 @@ hide: [toc]
 
 <div class="kb-cards">
 <div class="kb-card">
-<span class="kb-role"><b>01</b>0 of 5 written</span>
-<span class="kb-card-title">Sensors</span>
+<span class="kb-role"><b>01</b>5 of 5 written</span>
+<a class="kb-card-title" href="sensors/">Sensors</a>
 <span class="kb-pillar-desc">The hardware a robot feels the world with, and what its numbers really mean.</span>
-<span class="kb-chips kb-soon"><span>IMU</span><span>Encoders</span><span>GNSS</span><span>Cameras</span><span>Lidar and radar</span></span>
+<ul class="kb-topics"><li><a href="sensors/encoders/">Encoders</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/gnss/">GNSS</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/imu/">IMU</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/lidar-and-radar/">Lidar and radar</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="sensors/cameras/">Cameras</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>02</b>0 of 4 written</span>
-<span class="kb-card-title">State Estimation</span>
+<span class="kb-role"><b>02</b>6 of 6 written</span>
+<a class="kb-card-title" href="state-estimation/">State Estimation</a>
 <span class="kb-pillar-desc">Blending noisy measurements and models into one best guess of the robot&#x27;s state.</span>
-<span class="kb-chips kb-soon"><span>Kalman filter</span><span>Extended Kalman filter</span><span>Particle filter</span><span>Sensor fusion</span></span>
+<ul class="kb-topics"><li><a href="state-estimation/histogram-filter/">Histogram filter</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="state-estimation/kalman-filter/">Kalman filter</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="state-estimation/extended-kalman-filter/">Extended Kalman filter</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="state-estimation/particle-filter/">Particle filter</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="state-estimation/sensor-fusion/">Sensor fusion</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="state-estimation/sigma-point-kalman-filters/">Unscented, cubature and ensemble Kalman filters</a><span class="kb-level" title="advanced">●●●</span></li></ul>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>03</b>0 of 3 written</span>
-<span class="kb-card-title">Localization and Mapping</span>
+<span class="kb-role"><b>03</b>5 of 6 written</span>
+<a class="kb-card-title" href="localization-and-mapping/">Localization and Mapping</a>
 <span class="kb-pillar-desc">Working out where you are while building a map of where you have been.</span>
-<span class="kb-chips kb-soon"><span>Odometry</span><span>Occupancy grid mapping</span><span>SLAM</span></span>
+<ul class="kb-topics"><li><a href="localization-and-mapping/occupancy-grid-mapping/">Occupancy grid mapping</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="localization-and-mapping/scan-matching/">Scan matching: ICP and NDT</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="localization-and-mapping/fastslam/">FastSLAM</a><span class="kb-level" title="advanced">●●●</span></li><li><a href="localization-and-mapping/graph-based-slam/">Graph-based SLAM</a><span class="kb-level" title="advanced">●●●</span></li><li><a href="localization-and-mapping/slam/">SLAM</a><span class="kb-level" title="advanced">●●●</span></li></ul>
+<span class="kb-chips kb-soon"><span>Odometry</span></span>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>04</b>0 of 4 written</span>
-<span class="kb-card-title">Computer Vision</span>
+<span class="kb-role"><b>04</b>2 of 6 written</span>
+<a class="kb-card-title" href="computer-vision/">Computer Vision</a>
 <span class="kb-pillar-desc">Getting geometry and meaning out of camera images.</span>
+<ul class="kb-topics"><li><a href="computer-vision/lidar-object-fitting/">Clustering and shape fitting for lidar</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="computer-vision/point-cloud-processing/">Point cloud sampling and normals</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
 <span class="kb-chips kb-soon"><span>Camera model and calibration</span><span>Feature matching</span><span>Object detection</span><span>Synthetic data for perception</span></span>
 </div>
 </div>
