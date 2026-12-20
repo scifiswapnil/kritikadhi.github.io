@@ -1,0 +1,362 @@
+{
+  "generated": "scripts/kb.py",
+  "areas": [
+    {
+      "slug": "sensing",
+      "title": "Sensing",
+      "description": "Cameras, lidar and IMUs give noisy, partial clues. Learn how a robot turns them into a confident picture of itself and the world.",
+      "subareas": [
+        {
+          "slug": "sensors",
+          "title": "Sensors",
+          "planned": [
+            "IMU",
+            "Encoders",
+            "GNSS",
+            "Cameras",
+            "Lidar and radar"
+          ]
+        },
+        {
+          "slug": "state-estimation",
+          "title": "State Estimation",
+          "planned": [
+            "Kalman filter",
+            "Extended Kalman filter",
+            "Particle filter",
+            "Sensor fusion"
+          ]
+        },
+        {
+          "slug": "localization-and-mapping",
+          "title": "Localization and Mapping",
+          "planned": [
+            "Odometry",
+            "Occupancy grid mapping",
+            "SLAM"
+          ]
+        },
+        {
+          "slug": "computer-vision",
+          "title": "Computer Vision",
+          "planned": [
+            "Camera model and calibration",
+            "Feature matching",
+            "Object detection",
+            "Synthetic data for perception"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "thinking",
+      "title": "Thinking",
+      "description": "Given what it knows, what should the robot do next? Planning paths, making decisions and learning from experience.",
+      "subareas": [
+        {
+          "slug": "motion-planning",
+          "title": "Motion Planning",
+          "planned": [
+            "Configuration space",
+            "A-star search",
+            "RRT",
+            "Trajectory generation"
+          ]
+        },
+        {
+          "slug": "decision-making",
+          "title": "Decision Making",
+          "planned": [
+            "State machines and behaviour trees",
+            "Markov decision processes"
+          ]
+        },
+        {
+          "slug": "robot-learning",
+          "title": "Robot Learning",
+          "planned": [
+            "Reinforcement learning",
+            "Imitation learning",
+            "Sim-to-real transfer",
+            "Vision-language-action models"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "acting",
+      "title": "Acting",
+      "description": "Turning decisions into motion. How joints, wheels and rotors move, why they move that way, and how control keeps them on track.",
+      "subareas": [
+        {
+          "slug": "kinematics",
+          "title": "Kinematics",
+          "planned": [
+            "Forward kinematics",
+            "Inverse kinematics",
+            "Jacobians",
+            "Mobile robot kinematics"
+          ]
+        },
+        {
+          "slug": "dynamics",
+          "title": "Dynamics of Robots and Vehicles",
+          "planned": [
+            "Rigid body dynamics",
+            "Bicycle model",
+            "Tire models",
+            "Quadrotor dynamics"
+          ]
+        },
+        {
+          "slug": "control",
+          "title": "Control",
+          "planned": [
+            "Transfer functions",
+            "Feedback and block diagrams",
+            "State-space models",
+            "LQR",
+            "Model predictive control",
+            "Path tracking"
+          ]
+        },
+        {
+          "slug": "actuators",
+          "title": "Actuators",
+          "planned": [
+            "DC and BLDC motors",
+            "Motor drivers and PWM",
+            "Servos and steppers"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "foundations",
+      "title": "Foundations",
+      "description": "The maths, electronics and software every block stands on. Dip in whenever a lesson needs it.",
+      "subareas": [
+        {
+          "slug": "mathematics",
+          "title": "Mathematics",
+          "planned": [
+            "Linear algebra essentials",
+            "Probability and Gaussians",
+            "Differential equations",
+            "Optimization basics",
+            "Rotations and transforms",
+            "Fourier and filtering"
+          ]
+        },
+        {
+          "slug": "electronics-and-embedded",
+          "title": "Electronics and Embedded",
+          "planned": [
+            "Circuit basics",
+            "Microcontrollers",
+            "Communication buses",
+            "Real-time systems"
+          ]
+        },
+        {
+          "slug": "robot-software",
+          "title": "Robot Software",
+          "planned": [
+            "ROS 2 basics",
+            "Navigation and manipulation stacks",
+            "Simulation",
+            "Accelerated robotics with GPUs"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "pid-control",
+      "title": "PID control",
+      "summary": "The workhorse feedback controller: push harder the further you are from the goal, remember past error, and brake as you approach.",
+      "area": "acting",
+      "subarea": "control",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "transfer-functions",
+        "feedback-and-block-diagrams"
+      ],
+      "also_in": [],
+      "tags": [
+        "feedback",
+        "tuning"
+      ],
+      "added": "2026-12-20",
+      "path": "acting/control/pid-control/"
+    }
+  ],
+  "resources": [
+    {
+      "id": "nvidia-physical-ai-learning",
+      "title": "Physical AI Learning",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/learning/physical-ai/",
+      "kind": "course",
+      "free": true,
+      "pillar": "general",
+      "note": "Self-paced courses on Isaac Sim, Isaac Lab, Isaac ROS and robot learning, from first robot to sim-to-real.",
+      "topics": [
+        "simulation",
+        "sim-to-real-transfer",
+        "reinforcement-learning",
+        "accelerated-robotics-with-gpus"
+      ]
+    },
+    {
+      "id": "nvidia-robotics-learning-path",
+      "title": "Robotics learning path",
+      "by": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/learn/learning-path/robotics/",
+      "kind": "course",
+      "free": true,
+      "pillar": "general",
+      "note": "NVIDIA's ordered path through simulation, ROS 2 integration, synthetic data and robot learning.",
+      "topics": [
+        "synthetic-data-for-perception"
+      ]
+    },
+    {
+      "id": "isaac-lab-docs",
+      "title": "Isaac Lab documentation",
+      "by": "NVIDIA",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/index.html",
+      "kind": "docs",
+      "pillar": "thinking",
+      "note": "Open-source framework for robot learning (RL and imitation) on top of Isaac Sim.",
+      "topics": [
+        "reinforcement-learning",
+        "sim-to-real-transfer"
+      ]
+    },
+    {
+      "id": "lerobot",
+      "title": "LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/index",
+      "kind": "code",
+      "free": true,
+      "pillar": "thinking",
+      "note": "Datasets, pretrained policies and tools for imitation learning and low-cost real robots.",
+      "topics": [
+        "imitation-learning",
+        "vision-language-action-models"
+      ]
+    },
+    {
+      "id": "ros2-docs",
+      "title": "ROS 2 documentation",
+      "by": "Open Robotics",
+      "url": "https://docs.ros.org/en/rolling/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "topics": [
+        "ros-2-basics"
+      ]
+    },
+    {
+      "id": "nav2-docs",
+      "title": "Nav2",
+      "by": "Open Navigation",
+      "url": "https://docs.nav2.org/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The ROS 2 navigation stack.",
+      "topics": [
+        "navigation-and-manipulation-stacks"
+      ]
+    },
+    {
+      "id": "moveit2-docs",
+      "title": "MoveIt 2",
+      "by": "PickNik",
+      "url": "https://moveit.picknik.ai/main/index.html",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The ROS 2 motion planning and manipulation framework.",
+      "topics": [
+        "navigation-and-manipulation-stacks"
+      ]
+    },
+    {
+      "id": "feedback-systems",
+      "title": "Feedback Systems",
+      "by": "Åström and Murray",
+      "url": "https://fbswiki.org/wiki/index.php/Main_Page",
+      "kind": "book",
+      "free": true,
+      "pillar": "acting",
+      "topics": [
+        "pid-control",
+        "transfer-functions",
+        "state-space-models"
+      ]
+    },
+    {
+      "id": "underactuated",
+      "title": "Underactuated Robotics",
+      "by": "Russ Tedrake, MIT",
+      "url": "https://underactuated.csail.mit.edu/",
+      "kind": "book",
+      "free": true,
+      "pillar": "acting",
+      "note": "Dynamics, optimal control and learning for robots, with live simulations.",
+      "topics": [
+        "lqr",
+        "model-predictive-control"
+      ]
+    },
+    {
+      "id": "manipulation",
+      "title": "Robotic Manipulation",
+      "by": "Russ Tedrake, MIT",
+      "url": "https://manipulation.csail.mit.edu/",
+      "kind": "book",
+      "free": true,
+      "pillar": "thinking",
+      "topics": [
+        "imitation-learning"
+      ]
+    },
+    {
+      "id": "kalman-filters-python",
+      "title": "Kalman and Bayesian Filters in Python",
+      "by": "Roger Labbe",
+      "url": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python",
+      "kind": "book",
+      "free": true,
+      "pillar": "sensing",
+      "topics": [
+        "kalman-filter",
+        "extended-kalman-filter",
+        "particle-filter"
+      ]
+    },
+    {
+      "id": "python-robotics",
+      "title": "PythonRobotics",
+      "by": "Atsushi Sakai",
+      "url": "https://github.com/AtsushiSakai/PythonRobotics",
+      "kind": "code",
+      "free": true,
+      "pillar": "general",
+      "note": "Short, runnable Python implementations of classic robotics algorithms.",
+      "topics": [
+        "a-star-search",
+        "rrt",
+        "slam",
+        "path-tracking"
+      ]
+    }
+  ]
+}

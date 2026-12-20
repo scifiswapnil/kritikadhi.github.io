@@ -1,0 +1,108 @@
+# ---------------------------------------------------------------------------
+# kritikadhi topic map  (single source of truth)
+#
+# Every system is input -> processing -> output. For a robot that is
+#   SENSING (input)  ->  THINKING (processing)  ->  ACTING (output)
+# and every topic belongs to one of those, or to FOUNDATIONS (prerequisites).
+#
+# - Top level = pillars, shown as blocks on the home page (order = order on the site).
+#   `base: true` draws a pillar as the wide slab under the others (Foundations).
+#   Pillars sit under Home in the menu; `tab: true` would give one its own top-bar tab.
+# - Sections become folders:   docs/<pillar>/<section>/<topic>/index.md
+# - `planned` is the roadmap. `kb.py suggest` uses it plus `keywords` to
+#   decide where a new topic belongs.
+# - Titles and descriptions can change freely. Changing a slug moves a folder:
+#   use `python scripts/kb.py move <old> <new>` so old links keep working.
+# ---------------------------------------------------------------------------
+
+areas:
+  - slug: sensing
+    title: Sensing
+    role: Input
+    icon: material/eye-outline
+    description: Cameras, lidar and IMUs give noisy, partial clues. Learn how a robot turns them into a confident picture of itself and the world.
+    subareas:
+      - slug: sensors
+        title: Sensors
+        keywords: [sensor, imu, accelerometer, gyroscope, encoder, gps, gnss, lidar, camera, radar, ultrasonic, calibration, noise]
+        planned: [IMU, Encoders, GNSS, Cameras, Lidar and radar]
+      - slug: state-estimation
+        title: State Estimation
+        keywords: [kalman, ekf, ukf, particle filter, complementary filter, estimation, sensor fusion, bayes filter]
+        planned: [Kalman filter, Extended Kalman filter, Particle filter, Sensor fusion]
+      - slug: localization-and-mapping
+        title: Localization and Mapping
+        keywords: [slam, localization, mapping, odometry, occupancy grid, pose graph, loop closure, visual odometry]
+        planned: [Odometry, Occupancy grid mapping, SLAM]
+      - slug: computer-vision
+        title: Computer Vision
+        keywords: [synthetic data, vision, image, pinhole, camera model, feature, stereo, epipolar, optical flow, point cloud, object detection, segmentation, yolo]
+        planned: [Camera model and calibration, Feature matching, Object detection, Synthetic data for perception]
+
+  - slug: thinking
+    title: Thinking
+    role: Processing
+    icon: material/brain
+    description: Given what it knows, what should the robot do next? Planning paths, making decisions and learning from experience.
+    subareas:
+      - slug: motion-planning
+        title: Motion Planning
+        keywords: [path planning, a star, a*, dijkstra, rrt, prm, configuration space, collision, trajectory, spline, minimum snap, obstacle avoidance]
+        planned: [Configuration space, A-star search, RRT, Trajectory generation]
+      - slug: decision-making
+        title: Decision Making
+        keywords: [state machine, fsm, behavior tree, behaviour tree, task planning, mdp, pomdp, markov decision, value iteration]
+        planned: [State machines and behaviour trees, Markov decision processes]
+      - slug: robot-learning
+        title: Robot Learning
+        keywords: [reinforcement learning, rl, ppo, imitation, behaviour cloning, sim to real, policy, llm, vla, foundation model, neural network]
+        planned: [Reinforcement learning, Imitation learning, Sim-to-real transfer, Vision-language-action models]
+
+  - slug: acting
+    title: Acting
+    role: Output
+    icon: material/robot-industrial
+    description: Turning decisions into motion. How joints, wheels and rotors move, why they move that way, and how control keeps them on track.
+    subareas:
+      - slug: kinematics
+        title: Kinematics
+        keywords: [kinematics, arm, manipulator, dh parameters, inverse kinematics, jacobian, singularity, differential drive, ackermann, mecanum, wheel]
+        planned: [Forward kinematics, Inverse kinematics, Jacobians, Mobile robot kinematics]
+      - slug: dynamics
+        title: Dynamics of Robots and Vehicles
+        keywords: [dynamics, newton euler, lagrangian, inertia, vehicle dynamics, bicycle model, tire, tyre, slip, quadrotor, drone, quadcopter, aircraft, thrust]
+        planned: [Rigid body dynamics, Bicycle model, Tire models, Quadrotor dynamics]
+      - slug: control
+        title: Control
+        keywords: [control, pid, transfer function, feedback, root locus, bode, state space, lqr, mpc, model predictive, lyapunov, pure pursuit, stanley, path tracking]
+        planned: [Transfer functions, Feedback and block diagrams, PID control, State-space models, LQR, Model predictive control, Path tracking]
+      - slug: actuators
+        title: Actuators
+        keywords: [motor, dc motor, bldc, foc, servo, stepper, h bridge, esc, pwm, driver, hydraulic]
+        planned: [DC and BLDC motors, Motor drivers and PWM, Servos and steppers]
+
+  - slug: foundations
+    title: Foundations
+    role: Prerequisites
+    base: true
+    icon: material/school-outline
+    description: The maths, electronics and software every block stands on. Dip in whenever a lesson needs it.
+    subareas:
+      - slug: mathematics
+        title: Mathematics
+        keywords: [matrix, vector, eigen, svd, probability, gaussian, bayes, derivative, ode, differential equation, optimization, gradient descent, rotation, quaternion, transform, fourier, frequency, laplace]
+        planned: [Linear algebra essentials, Probability and Gaussians, Differential equations, Optimization basics, Rotations and transforms, Fourier and filtering]
+      - slug: electronics-and-embedded
+        title: Electronics and Embedded
+        keywords: [circuit, ohm, voltage, resistor, op amp, mosfet, microcontroller, mcu, stm32, arduino, esp32, gpio, interrupt, uart, i2c, spi, can bus, rtos, real time, battery, power]
+        planned: [Circuit basics, Microcontrollers, Communication buses, Real-time systems]
+      - slug: robot-software
+        title: Robot Software
+        keywords: [ros, ros2, ros 2, middleware, nav2, moveit, simulation, simulator, gazebo, mujoco, isaac, gpu, cuda, architecture]
+        planned: [ROS 2 basics, Navigation and manipulation stacks, Simulation, Accelerated robotics with GPUs]
+
+# Extra top-bar tabs after the pillars, in this order. Each points at a page in docs/.
+tabs:
+  - {title: Resources, page: resources/index.md}
+  - {title: Applications, page: applications/index.md}
+  - {title: Ask, page: ask/index.md}

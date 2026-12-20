@@ -1,0 +1,12 @@
+name: Topic request
+description: Ask for a lesson on something you want to learn.
+title: "Topic request: "
+labels: [topic-request]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like to learn?
+      description: The topic, and what you already know or what confuses you about it.
+    validations:
+      required: true

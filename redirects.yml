@@ -1,0 +1,3 @@
+# Old URL -> new URL, recorded automatically by `kb.py move`.
+# Paths are folders inside docs/. Keep entries forever so old links never break.
+redirects: {}

@@ -1,0 +1,12 @@
+name: Question or feedback
+description: Ask a question about a lesson, report a mistake, or say hello.
+title: "Question: "
+labels: [question]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Your question or feedback
+      description: If it is about a lesson, include its link.
+    validations:
+      required: true
