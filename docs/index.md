@@ -7,7 +7,7 @@ hide:
 
 <div class="kb-hero" markdown="1">
 
-<p class="kb-eyebrow">An open robotics notebook</p>
+<p class="kb-eyebrow">Sense. Think. Act. Understand.</p>
 
 # Learn robotics the way <span class="kb-grad">robots work</span>
 
