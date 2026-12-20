@@ -72,6 +72,8 @@ becomes logarithmic in map size.
 Each violet dot is a particle with its own path history (faint lines). Green ellipses are the map of the
 current best particle.
 
+Switch the algorithm to FastSLAM 2.0 to sample each pose from a proposal that already includes the measurement.
+
 <div class="kb-widget" data-widget="fastslam"></div>
 
 ## Worked example
@@ -84,7 +86,7 @@ EKF SLAM: one update over a $2003 \times 2003$ covariance, about $4 \times 10^6$
 1. Set particles to 1. That is just odometry plus mapping. How does the map look after a lap?
 2. Raise to 100. How quickly does the best particle's path match the truth?
 3. Increase odometry noise. Watch path histories collapse at resampling: this is "particle depletion" of old path hypotheses.
-4. In your own words, what does FastSLAM 2.0 change to need fewer particles?
+4. Set 5 particles and compare FastSLAM 1.0 with 2.0. Which keeps the best particle closer to the truth, and why does it resample less often?
 
 ## Key takeaways
 
@@ -93,7 +95,7 @@ EKF SLAM: one update over a $2003 \times 2003$ covariance, about $4 \times 10^6$
 - 2.0 improves the proposal by using the measurement, needing fewer particles.
 - The same idea with occupancy grids instead of landmarks is the core of GMapping.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/FastSLAM1">SLAM/FastSLAM1</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/FastSLAM2">SLAM/FastSLAM2</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation of FastSLAM 1.0.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/FastSLAM1">SLAM/FastSLAM1</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/FastSLAM2">SLAM/FastSLAM2</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation of both versions.</p>
 
 ## Learn more
 

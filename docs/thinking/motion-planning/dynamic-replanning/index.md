@@ -70,6 +70,12 @@ The robot only knows walls within its sensor radius (the circle). Hidden walls a
 
 <div class="kb-widget" data-widget="dstar-lite"></div>
 
+Space-time A\* handles robots that move on a known schedule. The search state is (cell, time), "wait" is a
+move, and a cell is blocked only at the moments another robot is in it. Compare it with plain A\*, which plans
+as if the other robots were not there.
+
+<div class="kb-widget" data-widget="space-time-astar"></div>
+
 ## Worked example
 
 Corridor of cells $0..5$, goal at 5, robot at 0, unit costs. Initially $g = rhs = (5,4,3,2,1,0)$. The robot
@@ -92,7 +98,7 @@ their values are still right. A from-scratch search would redo all six.
 - It is the classic method for navigation in partially known terrain.
 - For known moving obstacles, plan over (position, time): space-time A\*, safe intervals, priority-based multi-robot planning.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DStar">DStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DStarLite">DStarLite</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/TimeBasedPathPlanning">TimeBasedPathPlanning</a> (space-time A*, safe intervals, priority-based planning) by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation of D* Lite.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DStar">DStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DStarLite">DStarLite</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/TimeBasedPathPlanning">TimeBasedPathPlanning</a> (space-time A*, safe intervals, priority-based planning) by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations of D* Lite and space-time A*.</p>
 
 ## Learn more
 

@@ -126,6 +126,11 @@ extra_javascript:
   - assets/widgets/cartpole-mpc.js
   - assets/widgets/path-tracking.js
   - assets/widgets/rocket-landing.js
+  - assets/widgets/reeds-shepp.js
+  - assets/widgets/elastic-band.js
+  - assets/widgets/space-time-astar.js
+  - assets/widgets/mptg.js
+  - assets/widgets/clothoid.js
 
 # The block between the kb:nav markers is rewritten by `python scripts/kb.py build`
 # from taxonomy.yml and topic front matter. Do not edit it by hand.

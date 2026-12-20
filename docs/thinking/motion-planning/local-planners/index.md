@@ -70,6 +70,12 @@ Each cycle the violet arcs are the candidates, red ones would collide, the green
 
 <div class="kb-widget" data-widget="dwa"></div>
 
+The elastic band works on the whole path instead. Each bubble's radius is its clearance; contraction pulls
+neighbours together, repulsion $k_r(\rho_0 - \rho)\nabla\rho$ pushes bubbles away from obstacles closer than $\rho_0$.
+Drag an obstacle into the band.
+
+<div class="kb-widget" data-widget="elastic-band"></div>
+
 ## Worked example
 
 $v_c = 0.5$ m/s, $a_v = 0.4$ m/s², $\Delta t = 0.1$ s: next cycle's $v$ lies in $[0.46, 0.54]$ m/s. Even if a wall
@@ -81,7 +87,8 @@ arcs that come too close *within the horizon*, not just at the next step.
 1. Set the clearance weight $\beta$ to 0.1. What goes wrong, and why does the robot end up stuck?
 2. Set the heading weight to 1. The robot aims hard at the goal. Where does that hurt?
 3. Set the speed weight to 0. Does it still reach the goal? How long does it take?
-4. A DWA robot facing a U-shaped wall with the goal behind it gets stuck. Why does a global planner fix this?
+4. In the elastic band, set the repulsion gain to 0. What happens to the clearance, and why is the band still useful as a smoother?
+5. A DWA robot facing a U-shaped wall with the goal behind it gets stuck. Why does a global planner fix this?
 
 ## Key takeaways
 
@@ -90,7 +97,7 @@ arcs that come too close *within the horizon*, not just at the next step.
 - Elastic bands deform a path smoothly under internal tension and obstacle repulsion.
 - Both can get stuck in local minima; pair them with a global planner.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DynamicWindowApproach">DynamicWindowApproach</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ElasticBands">ElasticBands</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation of DWA.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DynamicWindowApproach">DynamicWindowApproach</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ElasticBands">ElasticBands</a> by Atsushi Sakai and contributors (MIT License). Both widgets are browser re-implementations.</p>
 
 ## Learn more
 

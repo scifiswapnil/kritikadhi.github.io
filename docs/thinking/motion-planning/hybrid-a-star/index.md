@@ -76,6 +76,12 @@ with the car's outline every other step.
 
 <div class="kb-widget" data-widget="hybrid-astar"></div>
 
+Where do lattice primitives come from? Model-predictive trajectory generation: give the car a curvature
+profile $\kappa(s)$ (a quadratic through three knots), simulate it, and adjust the knots and the length with
+Newton steps until the end pose hits the target exactly. Repeat for a grid of end poses and you have a state lattice.
+
+<div class="kb-widget" data-widget="mptg"></div>
+
 ## Worked example
 
 $L = 2.5$ m, $\delta_{\max} = 33°$: $\tan 33° = 0.65$, so the tightest turning radius is $R = L / \tan\delta = 3.85$ m.
@@ -87,7 +93,8 @@ arc usually lands in the next heading bin, which is why the arc length and bin s
 1. Parallel parking: count the reverse arcs. Raise the reverse cost to 10. What does the planner do instead?
 2. Lower max steering to 15°. Which scenario becomes impossible, and why?
 3. U-turn in a corridor: compare the corridor width with twice the turning radius. Why is a three-point turn needed?
-4. Why does Hybrid A\* need a final "analytic expansion" (a Reeds-Shepp shot to the goal) in practice?
+4. In the trajectory generator, turn the target heading to 90° while keeping it close. When does Newton fail to converge, and why?
+5. Why does Hybrid A\* need a final "analytic expansion" (a Reeds-Shepp shot to the goal) in practice?
 
 ## Key takeaways
 
@@ -96,7 +103,7 @@ arc usually lands in the next heading bin, which is why the arc length and bin s
 - A good heuristic combines obstacle-aware distance with turning constraints.
 - State lattices precompute exact primitives on a regular grid; model-predictive trajectory generation builds them.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/HybridAStar">HybridAStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/StateLatticePlanner">StateLatticePlanner</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ModelPredictiveTrajectoryGenerator">ModelPredictiveTrajectoryGenerator</a> by Atsushi Sakai and contributors (MIT License). The widget is a simplified browser re-implementation (no analytic expansion).</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/HybridAStar">HybridAStar</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/StateLatticePlanner">StateLatticePlanner</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ModelPredictiveTrajectoryGenerator">ModelPredictiveTrajectoryGenerator</a> by Atsushi Sakai and contributors (MIT License). The Hybrid A* widget is a simplified browser re-implementation (no analytic expansion); the trajectory generator widget re-implements the model-predictive generator.</p>
 
 ## Learn more
 

@@ -68,6 +68,11 @@ Drag the violet points. The pink comb sticks out by the curvature: long teeth me
 
 <div class="kb-widget" data-widget="splines"></div>
 
+A clothoid joins two poses with curvature that changes at a constant rate, $\kappa(s) = \kappa_0 + c\,s$. Newton's
+method finds $\kappa_0$, $c$ and the length that land exactly on the goal pose.
+
+<div class="kb-widget" data-widget="clothoid"></div>
+
 ## Worked example
 
 Quadratic Bézier with $\mathbf P_0 = (0,0)$, $\mathbf P_1 = (1,2)$, $\mathbf P_2 = (2,0)$ at $t = 0.5$:
@@ -79,7 +84,8 @@ the middle control point: Bézier curves are pulled toward control points but ra
 1. Drag one middle point far away with each curve type. Which ones change everywhere, which only locally?
 2. Find the curve type with the smallest maximum curvature for the default points. Why does that one win?
 3. Make two points nearly coincide. Which curve type produces a curvature spike or a loop?
-4. A car has wheelbase 2.7 m and max steering 35°. What is the largest curvature it can follow?
+4. In the clothoid widget, set start and goal headings equal. Why does the curvature have to cross zero?
+5. A car has wheelbase 2.7 m and max steering 35°. What is the largest curvature it can follow?
 
 ## Key takeaways
 
@@ -88,7 +94,7 @@ the middle control point: Bézier curves are pulled toward control points but ra
 - Curvature determines steering; keep it continuous and bounded.
 - Clothoids and η³ splines control how curvature changes, which matters for comfort at speed.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/CubicSpline">CubicSpline</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/Catmull_RomSplinePath">Catmull_RomSplinePath</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/BSplinePath">BSplinePath</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/BezierPath">BezierPath</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ClothoidPath">ClothoidPath</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/Eta3SplinePath">Eta3SplinePath</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/CubicSpline">CubicSpline</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/Catmull_RomSplinePath">Catmull_RomSplinePath</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/BSplinePath">BSplinePath</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/BezierPath">BezierPath</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ClothoidPath">ClothoidPath</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/Eta3SplinePath">Eta3SplinePath</a> by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations.</p>
 
 ## Learn more
 

@@ -72,6 +72,12 @@ the other candidate words; dotted circles are the tightest turns at each end.
 
 <div class="kb-widget" data-widget="dubins"></div>
 
+Now allow reverse. The Reeds-Shepp planner tries a dozen base word families, plus their mirror images and
+time-reversed versions, and keeps the shortest. Blue segments drive forward, orange ones reverse; the dashed
+violet path is the best forward-only candidate for comparison.
+
+<div class="kb-widget" data-widget="reeds-shepp"></div>
+
 ## Worked example
 
 Start $(0,0)$ heading east, goal $(0, 2\rho)$ heading west. Driving half a circle to the left (L for $\pi$ radians)
@@ -83,7 +89,8 @@ is longer or degenerates to this one.
 1. Put the goal right next to the start, facing the same way. Why is the shortest Dubins path so long?
 2. Increase the turning radius until the winning word changes. Which word takes over?
 3. Find a pose pair where RLR or LRL wins. What do they have in common (hint: how far apart are the poses)?
-4. A Reeds-Shepp car could solve exercise 1 much more cheaply. Sketch the manoeuvre you'd use.
+4. Repeat exercise 1 in the Reeds-Shepp widget. Which word wins, and how much shorter is it than the forward-only path?
+5. Put the goal directly beside the start (a sideways shift of 2 m). Count the cusps (direction changes) in the shortest path.
 
 ## Key takeaways
 
@@ -92,7 +99,7 @@ is longer or degenerates to this one.
 - Both are closed-form, which makes them fast steering functions and heuristics for planners.
 - They ignore obstacles: planners must check the resulting path for collisions.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DubinsPath">DubinsPath</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ReedsSheppPath">ReedsSheppPath</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation of the Dubins case.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/DubinsPath">DubinsPath</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ReedsSheppPath">ReedsSheppPath</a> by Atsushi Sakai and contributors (MIT License). The Dubins widget is a browser re-implementation; the Reeds-Shepp widget is a JavaScript port of the PythonRobotics planner.</p>
 
 ## Learn more
 
