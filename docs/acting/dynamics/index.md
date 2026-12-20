@@ -33,6 +33,18 @@ hide: [toc]
 </div>
 <div class="kb-card kb-card-soon">
 <span class="kb-role"><b>05</b>coming soon</span>
+<span class="kb-card-title">Manipulator dynamics</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>06</b>coming soon</span>
 <span class="kb-card-title">Tire models</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>07</b>coming soon</span>
+<span class="kb-card-title">Longitudinal vehicle dynamics</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>08</b>coming soon</span>
+<span class="kb-card-title">Fixed-wing flight dynamics</span>
 </div>
 </div>

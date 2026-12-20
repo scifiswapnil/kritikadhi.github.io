@@ -39,14 +39,26 @@ hide: [toc]
 </a>
 <div class="kb-card kb-card-soon">
 <span class="kb-role"><b>06</b>coming soon</span>
-<span class="kb-card-title">Feature matching</span>
+<span class="kb-card-title">Image processing basics</span>
 </div>
 <div class="kb-card kb-card-soon">
 <span class="kb-role"><b>07</b>coming soon</span>
-<span class="kb-card-title">Object detection</span>
+<span class="kb-card-title">Feature matching</span>
 </div>
 <div class="kb-card kb-card-soon">
 <span class="kb-role"><b>08</b>coming soon</span>
+<span class="kb-card-title">Camera calibration</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>09</b>coming soon</span>
+<span class="kb-card-title">Multi-view geometry</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>10</b>coming soon</span>
+<span class="kb-card-title">Object detection</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>11</b>coming soon</span>
 <span class="kb-card-title">Synthetic data for perception</span>
 </div>
 </div>

@@ -182,11 +182,19 @@ nav:
               - "Unscented, cubature and ensemble Kalman filters": sensing/state-estimation/sigma-point-kalman-filters/index.md
           - "Localization and Mapping":
               - sensing/localization-and-mapping/index.md
+              - "Odometry": sensing/localization-and-mapping/odometry/index.md
               - "Occupancy grid mapping": sensing/localization-and-mapping/occupancy-grid-mapping/index.md
               - "Scan matching: ICP and NDT": sensing/localization-and-mapping/scan-matching/index.md
+              - "SLAM": sensing/localization-and-mapping/slam/index.md
               - "FastSLAM": sensing/localization-and-mapping/fastslam/index.md
               - "Graph-based SLAM": sensing/localization-and-mapping/graph-based-slam/index.md
-              - "SLAM": sensing/localization-and-mapping/slam/index.md
+              - "Loop closure and place recognition": sensing/localization-and-mapping/loop-closure/index.md
+              - "Factor graphs and MAP estimation": sensing/localization-and-mapping/factor-graphs/index.md
+              - "Poses on manifolds: Lie groups for SLAM": sensing/localization-and-mapping/poses-on-manifolds/index.md
+              - "Outliers and robust SLAM": sensing/localization-and-mapping/robust-slam/index.md
+              - "Dense maps: TSDF and distance fields": sensing/localization-and-mapping/dense-mapping/index.md
+              - "Visual SLAM and bundle adjustment": sensing/localization-and-mapping/visual-slam/index.md
+              - "IMU preintegration and visual-inertial odometry": sensing/localization-and-mapping/imu-preintegration/index.md
           - "Computer Vision":
               - sensing/computer-vision/index.md
               - "Clustering and shape fitting for lidar": sensing/computer-vision/lidar-object-fitting/index.md
@@ -211,7 +219,7 @@ nav:
           - "Decision Making":
               - thinking/decision-making/index.md
               - "State machines and behaviour trees": thinking/decision-making/state-machines-and-behaviour-trees/index.md
-          - "Robot Learning":
+          - "Movement Primitives":
               - thinking/robot-learning/index.md
               - "Dynamic movement primitives": thinking/robot-learning/dynamic-movement-primitives/index.md
       - "Acting":
@@ -234,8 +242,43 @@ nav:
               - "Path tracking": acting/control/path-tracking/index.md
               - "Model predictive control": acting/control/model-predictive-control/index.md
               - "Rocket landing with trajectory optimisation": acting/control/rocket-powered-landing/index.md
+      - "Intelligence":
+          - intelligence/index.md
       - "Foundations":
           - foundations/index.md
+          - "Mathematics":
+              - foundations/mathematics/index.md
+              - "Linear algebra essentials": foundations/mathematics/linear-algebra-essentials/index.md
+              - "Calculus essentials": foundations/mathematics/calculus-essentials/index.md
+              - "Probability and Gaussians": foundations/mathematics/probability-and-gaussians/index.md
+              - "Rotations and transforms": foundations/mathematics/rotations-and-transforms/index.md
+              - "Differential equations": foundations/mathematics/differential-equations/index.md
+              - "Optimization basics": foundations/mathematics/optimization-basics/index.md
+              - "Fourier and filtering": foundations/mathematics/fourier-and-filtering/index.md
+              - "Information theory": foundations/mathematics/information-theory/index.md
+          - "Electronics and Embedded":
+              - foundations/electronics-and-embedded/index.md
+              - "Circuit basics": foundations/electronics-and-embedded/circuit-basics/index.md
+              - "Microcontrollers": foundations/electronics-and-embedded/microcontrollers/index.md
+              - "Communication buses": foundations/electronics-and-embedded/communication-buses/index.md
+              - "Real-time systems": foundations/electronics-and-embedded/real-time-systems/index.md
+          - "Programming":
+              - foundations/programming/index.md
+              - "C++ compilation and CMake": foundations/programming/c-plus-plus-compilation-and-cmake/index.md
+              - "C++ containers and algorithms": foundations/programming/c-plus-plus-containers-and-algorithms/index.md
+              - "C++ types and data layout": foundations/programming/c-plus-plus-types-and-data-layout/index.md
+              - "Python for robotics": foundations/programming/python-for-robotics/index.md
+              - "C++ classes and templates": foundations/programming/c-plus-plus-classes-and-templates/index.md
+              - "C++ functions and error handling": foundations/programming/c-plus-plus-functions-and-error-handling/index.md
+              - "C++ memory and ownership": foundations/programming/c-plus-plus-memory-and-ownership/index.md
+              - "C++ concurrency": foundations/programming/c-plus-plus-concurrency/index.md
+              - "C++ tooling and performance": foundations/programming/c-plus-plus-tooling-and-performance/index.md
+          - "Robot Software":
+              - foundations/robot-software/index.md
+              - "ROS 2 basics": foundations/robot-software/ros-2-basics/index.md
+              - "Navigation and manipulation stacks": foundations/robot-software/navigation-and-manipulation-stacks/index.md
+              - "Simulation": foundations/robot-software/simulation/index.md
+              - "Accelerated robotics with GPUs": foundations/robot-software/accelerated-robotics-with-gpus/index.md
       - "How this site works": guide/index.md
   - "Resources": resources/index.md
   - "Applications": applications/index.md

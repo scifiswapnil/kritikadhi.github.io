@@ -14,7 +14,7 @@ added: 2026-12-20
 # Histogram filter
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">probability and gaussians</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Probability and Gaussians](../../../foundations/mathematics/probability-and-gaussians/index.md)</p>
 
 <!-- /kb:meta -->
 
@@ -84,5 +84,6 @@ Normalised: doors 0.36 each, walls 0.09 each. One reading cannot tell the two do
 
 <!-- kb:resources -->
 - :material-code-braces: [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) <span class="kb-summary">· Atsushi Sakai and contributors · code · free</span><br><span class="kb-summary">Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder.</span>
+- :material-bookshelf: [Probabilistic Robotics](http://www.probabilistic-robotics.org/) <span class="kb-summary">· Sebastian Thrun, Wolfram Burgard and Dieter Fox · book</span><br><span class="kb-summary">The standard reference for Bayes filters, localization and mapping.</span>
 
 <!-- /kb:resources -->

@@ -4,6 +4,7 @@ title: "Scan matching: ICP and NDT"
 summary: "Find the rotation and translation that lay one lidar scan on top of another. ICP pairs up nearest points and solves in closed form; NDT matches points to Gaussians fitted per grid cell."
 difficulty: intermediate
 status: draft
+order: 20
 prerequisites: ["rotations-and-transforms", "lidar-and-radar"]
 also_in: []
 tags: [lidar, registration, icp, ndt, odometry, pythonrobotics]
@@ -14,7 +15,7 @@ added: 2026-12-20
 # Scan matching: ICP and NDT
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">rotations and transforms</span>, [Lidar and radar](../../sensors/lidar-and-radar/index.md) &nbsp;·&nbsp; **Leads to:** [Graph-based SLAM](../graph-based-slam/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Rotations and transforms](../../../foundations/mathematics/rotations-and-transforms/index.md), [Lidar and radar](../../sensors/lidar-and-radar/index.md) &nbsp;·&nbsp; **Leads to:** [Graph-based SLAM](../graph-based-slam/index.md), [Loop closure and place recognition](../loop-closure/index.md)</p>
 
 <!-- /kb:meta -->
 
@@ -94,9 +95,18 @@ $\sum(a_x b_y - a_y b_x) = 1\cdot1 + (-1)(-1) = 2$ and $\sum(a_x b_x + a_y b_y) 
 
 <p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/ICPMatching">SLAM/ICPMatching</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/ndt_map">Mapping/ndt_map</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation.</p>
 
+!!! abstract "Go deeper in the SLAM Handbook"
+    **Chapter 8, LiDAR SLAM** (Behley, Fallon, Zhao, Kim, Zhang, Zhang, Kim). §8.2 covers scan registration
+    and the parts of a lidar odometry system (point-to-plane ICP, feature-based registration, deskewing),
+    §8.3 lidar place recognition (e.g. Scan Context) for loop closures, and §8.4 a full lidar SLAM system.
+    Radar, with its own registration tricks, is **Chapter 9**.
+    [Open the book (PDF page 240)](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release/blob/main/main.pdf){ target="_blank" }
+
 ## Learn more
 
 <!-- kb:resources -->
 - :material-code-braces: [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) <span class="kb-summary">· Atsushi Sakai and contributors · code · free</span><br><span class="kb-summary">Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder.</span>
+- :material-bookshelf: [SLAM Handbook: From Localization and Mapping to Spatial Intelligence](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release) <span class="kb-summary">· Carlone, Kim, Barfoot, Cremers, Dellaert (eds.), Cambridge University Press · book · free</span><br><span class="kb-summary">The community reference on SLAM, free as a PDF. Factor graphs, Lie groups, robustness, dense maps, visual/lidar/radar/inertial SLAM and spatial AI. Each SLAM lesson here names the chapter to read next.</span>
+- :material-code-braces: [Awesome-SLAM](https://github.com/SilenceOverflow/Awesome-SLAM) <span class="kb-summary">· Youjie Xia and contributors · code · free</span><br><span class="kb-summary">Curated list of open-source SLAM systems (visual, visual-inertial, lidar, learning-based), datasets and tutorials on Lie groups, optimisation and calibration. Last updated 2021, so newer systems are missing.</span>
 
 <!-- /kb:resources -->

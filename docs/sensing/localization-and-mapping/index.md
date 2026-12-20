@@ -12,33 +12,73 @@ hide: [toc]
 </div>
 
 <div class="kb-cards">
-<a class="kb-card kb-card-link" href="occupancy-grid-mapping/">
+<a class="kb-card kb-card-link" href="odometry/">
 <span class="kb-role"><b>01</b>beginner <span class="kb-level" title="beginner">●○○</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Odometry</span>
+<span class="kb-pillar-desc">Estimating motion by adding up small steps measured on board: wheel turns, camera frames, lidar scans, IMU or leg kinematics. Cheap and smooth, but the errors add up too, which is why SLAM exists.</span>
+</a>
+<a class="kb-card kb-card-link" href="occupancy-grid-mapping/">
+<span class="kb-role"><b>02</b>beginner <span class="kb-level" title="beginner">●○○</span><span class="kb-status">draft</span></span>
 <span class="kb-card-title">Occupancy grid mapping</span>
 <span class="kb-pillar-desc">Turn lidar scans into a map: split the world into cells and let every beam vote, free along its length and occupied where it hits, using log-odds so the votes simply add up.</span>
 </a>
 <a class="kb-card kb-card-link" href="scan-matching/">
-<span class="kb-role"><b>02</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">draft</span></span>
+<span class="kb-role"><b>03</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">draft</span></span>
 <span class="kb-card-title">Scan matching: ICP and NDT</span>
 <span class="kb-pillar-desc">Find the rotation and translation that lay one lidar scan on top of another. ICP pairs up nearest points and solves in closed form; NDT matches points to Gaussians fitted per grid cell.</span>
 </a>
+<a class="kb-card kb-card-link" href="slam/">
+<span class="kb-role"><b>04</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">SLAM</span>
+<span class="kb-pillar-desc">Simultaneous localization and mapping: estimate where the robot is and where the landmarks are at the same time. EKF SLAM puts both in one state vector and lets their correlations do the work.</span>
+</a>
 <a class="kb-card kb-card-link" href="fastslam/">
-<span class="kb-role"><b>03</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-role"><b>05</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
 <span class="kb-card-title">FastSLAM</span>
 <span class="kb-pillar-desc">SLAM with particles: each particle guesses the robot&#x27;s path and, given that path, maps every landmark with its own tiny EKF. Scales far better than one giant EKF.</span>
 </a>
 <a class="kb-card kb-card-link" href="graph-based-slam/">
-<span class="kb-role"><b>04</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-role"><b>06</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
 <span class="kb-card-title">Graph-based SLAM</span>
 <span class="kb-pillar-desc">Write the robot&#x27;s trajectory as a graph of poses linked by relative measurements, then solve one big least-squares problem. Loop closures pull the drifted path back into shape.</span>
 </a>
-<a class="kb-card kb-card-link" href="slam/">
-<span class="kb-role"><b>05</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
-<span class="kb-card-title">SLAM</span>
-<span class="kb-pillar-desc">Simultaneous localization and mapping: estimate where the robot is and where the landmarks are at the same time. EKF SLAM puts both in one state vector and lets their correlations do the work.</span>
+<a class="kb-card kb-card-link" href="loop-closure/">
+<span class="kb-role"><b>07</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Loop closure and place recognition</span>
+<span class="kb-pillar-desc">Recognising that you are back somewhere you have been is what stops SLAM drift. Compress each view into a compact descriptor, search the past for a match, then verify it geometrically before trusting it.</span>
+</a>
+<a class="kb-card kb-card-link" href="factor-graphs/">
+<span class="kb-role"><b>08</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Factor graphs and MAP estimation</span>
+<span class="kb-pillar-desc">The language modern SLAM is written in: unknowns are nodes, measurements are factors, and the best map is one sparse least-squares solve. Variable ordering decides how fast that solve is.</span>
+</a>
+<a class="kb-card kb-card-link" href="poses-on-manifolds/">
+<span class="kb-role"><b>09</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Poses on manifolds: Lie groups for SLAM</span>
+<span class="kb-pillar-desc">Rotations and poses are not ordinary vectors, so SLAM optimises and stores uncertainty in a small tangent space and maps back with exp. That is why pose uncertainty looks like a banana, not an ellipse.</span>
+</a>
+<a class="kb-card kb-card-link" href="robust-slam/">
+<span class="kb-role"><b>10</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Outliers and robust SLAM</span>
+<span class="kb-pillar-desc">One wrong loop closure can fold a whole map. Robust SLAM rejects bad measurements in the front end (RANSAC, consistency checks) and down-weights the rest in the back end with robust losses and graduated non-convexity.</span>
+</a>
+<a class="kb-card kb-card-link" href="dense-mapping/">
+<span class="kb-role"><b>11</b>intermediate <span class="kb-level" title="intermediate">●●○</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Dense maps: TSDF and distance fields</span>
+<span class="kb-pillar-desc">Beyond landmarks: store the whole surface. A truncated signed distance field averages many noisy depth scans into a smooth surface, and a Euclidean distance field built from it tells a planner how far every point is from collision.</span>
+</a>
+<a class="kb-card kb-card-link" href="visual-slam/">
+<span class="kb-role"><b>12</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">Visual SLAM and bundle adjustment</span>
+<span class="kb-pillar-desc">Track keypoints across camera frames, then jointly adjust every camera pose and 3D point so their reprojections land on the observed pixels. That joint fit, bundle adjustment, is the back end of most visual SLAM.</span>
+</a>
+<a class="kb-card kb-card-link" href="imu-preintegration/">
+<span class="kb-role"><b>13</b>advanced <span class="kb-level" title="advanced">●●●</span><span class="kb-status">draft</span></span>
+<span class="kb-card-title">IMU preintegration and visual-inertial odometry</span>
+<span class="kb-pillar-desc">An IMU runs at hundreds of hertz, far too fast to give every sample its own variable. Preintegration sums the samples between camera keyframes into one motion factor that does not depend on the start state, so visual-inertial SLAM can re-optimise cheaply and even estimate sensor bias.</span>
 </a>
 <div class="kb-card kb-card-soon">
-<span class="kb-role"><b>06</b>coming soon</span>
-<span class="kb-card-title">Odometry</span>
+<span class="kb-role"><b>14</b>coming soon</span>
+<span class="kb-card-title">Visual odometry</span>
 </div>
 </div>

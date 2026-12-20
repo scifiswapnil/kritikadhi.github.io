@@ -14,7 +14,7 @@ added: 2026-12-20
 # Splines and smooth curves
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">linear algebra essentials</span> &nbsp;·&nbsp; **Leads to:** [Frenet optimal trajectory](../frenet-optimal-trajectory/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Linear algebra essentials](../../../foundations/mathematics/linear-algebra-essentials/index.md) &nbsp;·&nbsp; **Leads to:** [Frenet optimal trajectory](../frenet-optimal-trajectory/index.md)</p>
 
 <!-- /kb:meta -->
 

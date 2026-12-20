@@ -20,14 +20,17 @@
           "slug": "localization-and-mapping",
           "title": "Localization and Mapping",
           "planned": [
-            "Odometry"
+            "Visual odometry"
           ]
         },
         {
           "slug": "computer-vision",
           "title": "Computer Vision",
           "planned": [
+            "Image processing basics",
             "Feature matching",
+            "Camera calibration",
+            "Multi-view geometry",
             "Object detection",
             "Synthetic data for perception"
           ]
@@ -37,7 +40,7 @@
     {
       "slug": "thinking",
       "title": "Thinking",
-      "description": "Given what it knows, what should the robot do next? Planning paths, making decisions and learning from experience.",
+      "description": "Given what it knows, what should the robot do next? Planning paths, sequencing tasks and making decisions, alone or as a team.",
       "subareas": [
         {
           "slug": "motion-planning",
@@ -48,17 +51,34 @@
           "slug": "decision-making",
           "title": "Decision Making",
           "planned": [
-            "Markov decision processes"
+            "Markov decision processes",
+            "POMDPs and belief-space planning"
+          ]
+        },
+        {
+          "slug": "task-planning",
+          "title": "Task Planning",
+          "planned": [
+            "STRIPS and PDDL",
+            "Hierarchical task networks",
+            "Task and motion planning"
+          ]
+        },
+        {
+          "slug": "multi-robot-systems",
+          "title": "Multi-Robot Systems",
+          "planned": [
+            "Task allocation and auctions",
+            "Consensus and formation control",
+            "Swarm robotics",
+            "Game theory for robots"
           ]
         },
         {
           "slug": "robot-learning",
-          "title": "Robot Learning",
+          "title": "Movement Primitives",
           "planned": [
-            "Reinforcement learning",
-            "Imitation learning",
-            "Sim-to-real transfer",
-            "Vision-language-action models"
+            "Probabilistic movement primitives"
           ]
         }
       ]
@@ -71,14 +91,20 @@
         {
           "slug": "kinematics",
           "title": "Kinematics",
-          "planned": []
+          "planned": [
+            "Singularities and manipulability",
+            "Statics and the Jacobian transpose"
+          ]
         },
         {
           "slug": "dynamics",
           "title": "Dynamics of Robots and Vehicles",
           "planned": [
             "Rigid body dynamics",
-            "Tire models"
+            "Manipulator dynamics",
+            "Tire models",
+            "Longitudinal vehicle dynamics",
+            "Fixed-wing flight dynamics"
           ]
         },
         {
@@ -87,7 +113,11 @@
           "planned": [
             "Transfer functions",
             "Feedback and block diagrams",
-            "State-space models"
+            "State-space models",
+            "Stability and Lyapunov",
+            "Computed-torque control",
+            "Force and impedance control",
+            "Flight control loops"
           ]
         },
         {
@@ -96,7 +126,58 @@
           "planned": [
             "DC and BLDC motors",
             "Motor drivers and PWM",
-            "Servos and steppers"
+            "Servos and steppers",
+            "Gearboxes and transmissions",
+            "Hydraulic and pneumatic actuators",
+            "Electric powertrains"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "intelligence",
+      "title": "Intelligence",
+      "description": "Machine learning and AI sit above the loop. They learn from what the robot senses, does and sees happen, and feed better perception, decisions and control back into every block.",
+      "subareas": [
+        {
+          "slug": "machine-learning",
+          "title": "Machine Learning",
+          "planned": [
+            "Machine learning basics",
+            "Neural networks and backpropagation",
+            "Training and generalisation",
+            "Deep learning for perception",
+            "Gaussian processes"
+          ]
+        },
+        {
+          "slug": "learning-to-act",
+          "title": "Learning to Act",
+          "planned": [
+            "Reinforcement learning",
+            "Imitation learning",
+            "Sim-to-real transfer",
+            "Learned dynamics models"
+          ]
+        },
+        {
+          "slug": "robot-foundation-models",
+          "title": "Robot Foundation Models",
+          "planned": [
+            "Vision-language-action models",
+            "Language models for task planning",
+            "Diffusion policies",
+            "World models"
+          ]
+        },
+        {
+          "slug": "autonomy-and-safety",
+          "title": "Autonomy and Safety",
+          "planned": [
+            "Autonomy architectures",
+            "Uncertainty in learned models",
+            "Safety and verification",
+            "Robot ethics"
           ]
         }
       ]
@@ -109,34 +190,22 @@
         {
           "slug": "mathematics",
           "title": "Mathematics",
-          "planned": [
-            "Linear algebra essentials",
-            "Probability and Gaussians",
-            "Differential equations",
-            "Optimization basics",
-            "Rotations and transforms",
-            "Fourier and filtering"
-          ]
+          "planned": []
         },
         {
           "slug": "electronics-and-embedded",
           "title": "Electronics and Embedded",
-          "planned": [
-            "Circuit basics",
-            "Microcontrollers",
-            "Communication buses",
-            "Real-time systems"
-          ]
+          "planned": []
+        },
+        {
+          "slug": "programming",
+          "title": "Programming",
+          "planned": []
         },
         {
           "slug": "robot-software",
           "title": "Robot Software",
-          "planned": [
-            "ROS 2 basics",
-            "Navigation and manipulation stacks",
-            "Simulation",
-            "Accelerated robotics with GPUs"
-          ]
+          "planned": []
         }
       ]
     }
@@ -168,6 +237,42 @@
       "path": "thinking/motion-planning/a-star-search/"
     },
     {
+      "id": "accelerated-robotics-with-gpus",
+      "title": "Accelerated robotics with GPUs",
+      "summary": "Why GPUs speed up perception, planning, simulation and learning: data parallelism, the CUDA programming model, memory and copy costs, inference optimisation, embedded Jetson boards, and the GPU-accelerated ROS 2 packages that put it together.",
+      "area": "foundations",
+      "subarea": "robot-software",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "linear-algebra-essentials",
+        "ros-2-basics"
+      ],
+      "also_in": [],
+      "tags": [
+        "gpu",
+        "cuda",
+        "parallel computing",
+        "simt",
+        "kernel",
+        "memory bandwidth",
+        "tensorrt",
+        "quantization",
+        "jetson",
+        "isaac ros",
+        "nitros",
+        "nvblox",
+        "cuvslam",
+        "curobo",
+        "mppi",
+        "cupy",
+        "pytorch",
+        "edge ai"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/robot-software/accelerated-robotics-with-gpus/"
+    },
+    {
       "id": "bicycle-model",
       "title": "Bicycle model",
       "summary": "Squash a four-wheeled car into a bicycle with one front and one rear wheel. Three lines of equations then predict how steering and speed move the car, which is all most planners and controllers need.",
@@ -176,7 +281,8 @@
       "difficulty": "beginner",
       "status": "draft",
       "prerequisites": [
-        "mobile-robot-kinematics"
+        "mobile-robot-kinematics",
+        "differential-equations"
       ],
       "also_in": [],
       "tags": [
@@ -215,6 +321,213 @@
       "path": "acting/dynamics/bipedal-walking/"
     },
     {
+      "id": "c-plus-plus-classes-and-templates",
+      "title": "C++ classes and templates",
+      "summary": "Classes that protect their invariants, run-time polymorphism with virtual functions, compile-time polymorphism with templates and concepts, and std::variant.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "c-plus-plus-functions-and-error-handling"
+      ],
+      "also_in": [],
+      "tags": [
+        "c++",
+        "classes",
+        "polymorphism",
+        "templates",
+        "concepts",
+        "variant"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/c-plus-plus-classes-and-templates/"
+    },
+    {
+      "id": "c-plus-plus-compilation-and-cmake",
+      "title": "C++ compilation and CMake",
+      "summary": "How a folder of .cpp and .hpp files becomes one robot executable: preprocessor, compiler, linker, and the CMake file that drives them.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "c++",
+        "cmake",
+        "compiler",
+        "linker",
+        "build"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/c-plus-plus-compilation-and-cmake/"
+    },
+    {
+      "id": "c-plus-plus-concurrency",
+      "title": "C++ concurrency",
+      "summary": "Threads, mutexes, condition variables, atomics and a lock-free ring buffer: running sensing, planning and control at different rates without data races.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "c-plus-plus-classes-and-templates"
+      ],
+      "also_in": [],
+      "tags": [
+        "c++",
+        "threads",
+        "mutex",
+        "atomic",
+        "lock-free",
+        "real-time"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/c-plus-plus-concurrency/"
+    },
+    {
+      "id": "c-plus-plus-containers-and-algorithms",
+      "title": "C++ containers and algorithms",
+      "summary": "std::vector, std::array, iterators and the STL algorithms: how to store and filter sensor data without hidden allocations or dangling iterators.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "c-plus-plus-types-and-data-layout"
+      ],
+      "also_in": [],
+      "tags": [
+        "c++",
+        "stl",
+        "vector",
+        "iterators",
+        "ranges",
+        "real-time"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/c-plus-plus-containers-and-algorithms/"
+    },
+    {
+      "id": "c-plus-plus-functions-and-error-handling",
+      "title": "C++ functions and error handling",
+      "summary": "Passing parameters cheaply, lambdas as small callbacks, [[nodiscard]], and reporting failure with std::optional, std::expected or exceptions.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "c-plus-plus-memory-and-ownership"
+      ],
+      "also_in": [],
+      "tags": [
+        "c++",
+        "functions",
+        "lambdas",
+        "optional",
+        "expected",
+        "exceptions"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/c-plus-plus-functions-and-error-handling/"
+    },
+    {
+      "id": "c-plus-plus-memory-and-ownership",
+      "title": "C++ memory and ownership",
+      "summary": "Stack vs heap, pointers vs references, RAII, unique_ptr, shared_ptr, weak_ptr and move semantics: who owns a resource and when it is released.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "c-plus-plus-containers-and-algorithms"
+      ],
+      "also_in": [],
+      "tags": [
+        "c++",
+        "memory",
+        "raii",
+        "smart pointers",
+        "move semantics"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/c-plus-plus-memory-and-ownership/"
+    },
+    {
+      "id": "c-plus-plus-tooling-and-performance",
+      "title": "C++ tooling and performance",
+      "summary": "Warnings, sanitizers, clang-tidy, GoogleTest and profiling, plus the cache-friendly data layouts that make robot code fast in practice.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "c-plus-plus-concurrency"
+      ],
+      "also_in": [],
+      "tags": [
+        "c++",
+        "testing",
+        "sanitizers",
+        "profiling",
+        "cache",
+        "performance"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/c-plus-plus-tooling-and-performance/"
+    },
+    {
+      "id": "c-plus-plus-types-and-data-layout",
+      "title": "C++ types and data layout",
+      "summary": "Fixed-width integers, const and constexpr, strings, enums and structs, and why the exact bytes of a sensor packet matter on a robot.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "c-plus-plus-compilation-and-cmake"
+      ],
+      "also_in": [],
+      "tags": [
+        "c++",
+        "types",
+        "struct",
+        "constexpr",
+        "endianness"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/c-plus-plus-types-and-data-layout/"
+    },
+    {
+      "id": "calculus-essentials",
+      "title": "Calculus essentials",
+      "summary": "Derivatives, integrals, partial derivatives, gradients, Jacobians and Taylor series: the maths of change that lets a robot turn rates into positions and curves into straight lines it can compute with.",
+      "area": "foundations",
+      "subarea": "mathematics",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "linear-algebra-essentials"
+      ],
+      "also_in": [],
+      "tags": [
+        "derivative",
+        "integral",
+        "chain rule",
+        "partial derivative",
+        "gradient",
+        "jacobian",
+        "hessian",
+        "taylor series",
+        "linearization",
+        "numerical integration",
+        "numerical differentiation"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/mathematics/calculus-essentials/"
+    },
+    {
       "id": "cameras",
       "title": "Cameras",
       "summary": "The pinhole model, lens distortion and why we calibrate it with a checkerboard (including the ROS 2 workflow), how to turn a pixel into a ray or a point on the floor, and how a stereo pair gets depth from disparity.",
@@ -243,6 +556,75 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/sensors/cameras/"
+    },
+    {
+      "id": "circuit-basics",
+      "title": "Circuit basics",
+      "summary": "Voltage, current and Ohm's law; dividers, bridges, capacitors and inductors; diodes, MOSFETs and op-amps; ADCs, grounding and batteries: the electronics between a sensor's physics and the number your code reads.",
+      "area": "foundations",
+      "subarea": "electronics-and-embedded",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "voltage",
+        "current",
+        "resistance",
+        "ohms law",
+        "kirchhoff",
+        "voltage divider",
+        "wheatstone bridge",
+        "capacitor",
+        "inductor",
+        "rc filter",
+        "diode",
+        "mosfet",
+        "op amp",
+        "instrumentation amplifier",
+        "adc",
+        "quantization",
+        "pull-up",
+        "grounding",
+        "battery",
+        "regulator"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/electronics-and-embedded/circuit-basics/"
+    },
+    {
+      "id": "communication-buses",
+      "title": "Communication buses",
+      "summary": "How chips, boards and computers on a robot talk: UART, SPI, I²C, CAN, USB and Ethernet (with EtherCAT), framing and checksums, bandwidth budgets, and keeping sensor timestamps in sync.",
+      "area": "foundations",
+      "subarea": "electronics-and-embedded",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "microcontrollers"
+      ],
+      "also_in": [],
+      "tags": [
+        "uart",
+        "rs-485",
+        "spi",
+        "i2c",
+        "can bus",
+        "can fd",
+        "usb",
+        "ethernet",
+        "ethercat",
+        "crc",
+        "checksum",
+        "baud rate",
+        "bandwidth",
+        "time synchronization",
+        "pps",
+        "ptp",
+        "dronecan"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/electronics-and-embedded/communication-buses/"
     },
     {
       "id": "configuration-space",
@@ -292,6 +674,33 @@
       "path": "thinking/motion-planning/coverage-path-planning/"
     },
     {
+      "id": "dense-mapping",
+      "title": "Dense maps: TSDF and distance fields",
+      "summary": "Beyond landmarks: store the whole surface. A truncated signed distance field averages many noisy depth scans into a smooth surface, and a Euclidean distance field built from it tells a planner how far every point is from collision.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "occupancy-grid-mapping",
+        "depth-cameras"
+      ],
+      "also_in": [],
+      "tags": [
+        "mapping",
+        "dense-mapping",
+        "tsdf",
+        "esdf",
+        "signed-distance",
+        "voxels",
+        "surfels",
+        "meshes",
+        "slam-handbook"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/dense-mapping/"
+    },
+    {
       "id": "depth-cameras",
       "title": "Depth cameras",
       "summary": "The three ways a camera can measure distance at every pixel (active stereo, structured light, time of flight), how indirect and direct ToF work, why phase wraps, and the artefacts to expect: flying pixels, multipath, sunlight and dark surfaces.",
@@ -319,6 +728,38 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/sensors/depth-cameras/"
+    },
+    {
+      "id": "differential-equations",
+      "title": "Differential equations",
+      "summary": "Equations that describe how things change: first and second order systems, state-space form, stability from eigenvalues, discretisation, and the numerical solvers (Euler, RK4) that every simulator, filter and controller runs underneath.",
+      "area": "foundations",
+      "subarea": "mathematics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "calculus-essentials",
+        "linear-algebra-essentials"
+      ],
+      "also_in": [],
+      "tags": [
+        "ode",
+        "differential equation",
+        "time constant",
+        "natural frequency",
+        "damping ratio",
+        "state space",
+        "equilibrium",
+        "stability",
+        "matrix exponential",
+        "discretization",
+        "euler method",
+        "runge kutta",
+        "phase portrait",
+        "stiffness"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/mathematics/differential-equations/"
     },
     {
       "id": "dubins-and-reeds-shepp-paths",
@@ -356,7 +797,8 @@
         "differential-equations"
       ],
       "also_in": [
-        "acting"
+        "acting",
+        "intelligence"
       ],
       "tags": [
         "learning-from-demonstration",
@@ -399,7 +841,9 @@
       "subarea": "sensors",
       "difficulty": "beginner",
       "status": "complete",
-      "prerequisites": [],
+      "prerequisites": [
+        "microcontrollers"
+      ],
       "also_in": [],
       "tags": [
         "encoder",
@@ -424,7 +868,8 @@
       "status": "draft",
       "prerequisites": [
         "kalman-filter",
-        "mobile-robot-kinematics"
+        "mobile-robot-kinematics",
+        "calculus-essentials"
       ],
       "also_in": [],
       "tags": [
@@ -435,6 +880,33 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/state-estimation/extended-kalman-filter/"
+    },
+    {
+      "id": "factor-graphs",
+      "title": "Factor graphs and MAP estimation",
+      "summary": "The language modern SLAM is written in: unknowns are nodes, measurements are factors, and the best map is one sparse least-squares solve. Variable ordering decides how fast that solve is.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "graph-based-slam",
+        "probability-and-gaussians",
+        "optimization-basics"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "factor-graph",
+        "map-estimation",
+        "least-squares",
+        "sparsity",
+        "cholesky",
+        "isam",
+        "slam-handbook"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/factor-graphs/"
     },
     {
       "id": "fastslam",
@@ -466,7 +938,10 @@
       "subarea": "sensors",
       "difficulty": "intermediate",
       "status": "complete",
-      "prerequisites": [],
+      "prerequisites": [
+        "circuit-basics",
+        "linear-algebra-essentials"
+      ],
       "also_in": [
         "acting/control"
       ],
@@ -508,6 +983,41 @@
       "path": "acting/kinematics/forward-kinematics/"
     },
     {
+      "id": "fourier-and-filtering",
+      "title": "Fourier and filtering",
+      "summary": "Signals as sums of sine waves: sampling and aliasing, the Fourier transform and FFT, spectra and noise density, convolution, and the low-pass, high-pass, notch and complementary filters that clean up every sensor stream on a robot.",
+      "area": "foundations",
+      "subarea": "mathematics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "calculus-essentials",
+        "differential-equations"
+      ],
+      "also_in": [],
+      "tags": [
+        "signal processing",
+        "sampling",
+        "nyquist",
+        "aliasing",
+        "fourier transform",
+        "fft",
+        "spectrum",
+        "power spectral density",
+        "convolution",
+        "low-pass filter",
+        "high-pass filter",
+        "complementary filter",
+        "notch filter",
+        "fir",
+        "iir",
+        "butterworth",
+        "phase lag"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/mathematics/fourier-and-filtering/"
+    },
+    {
       "id": "frenet-optimal-trajectory",
       "title": "Frenet optimal trajectory",
       "summary": "Plan in road coordinates (distance along the lane, offset across it): sample many polynomial manoeuvres, drop the unsafe ones, and pick the cheapest. A standard way for self-driving cars to change lanes and swerve around obstacles.",
@@ -540,7 +1050,8 @@
       "difficulty": "beginner",
       "status": "complete",
       "prerequisites": [
-        "probability-and-gaussians"
+        "probability-and-gaussians",
+        "rotations-and-transforms"
       ],
       "also_in": [],
       "tags": [
@@ -673,7 +1184,8 @@
       "difficulty": "beginner",
       "status": "complete",
       "prerequisites": [
-        "probability-and-gaussians"
+        "probability-and-gaussians",
+        "calculus-essentials"
       ],
       "also_in": [],
       "tags": [
@@ -688,6 +1200,63 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/sensors/imu/"
+    },
+    {
+      "id": "imu-preintegration",
+      "title": "IMU preintegration and visual-inertial odometry",
+      "summary": "An IMU runs at hundreds of hertz, far too fast to give every sample its own variable. Preintegration sums the samples between camera keyframes into one motion factor that does not depend on the start state, so visual-inertial SLAM can re-optimise cheaply and even estimate sensor bias.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "imu",
+        "factor-graphs",
+        "poses-on-manifolds"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "imu",
+        "preintegration",
+        "visual-inertial-odometry",
+        "vio",
+        "bias",
+        "factor-graph",
+        "slam-handbook"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/imu-preintegration/"
+    },
+    {
+      "id": "information-theory",
+      "title": "Information theory",
+      "summary": "Measuring uncertainty in bits: entropy, cross-entropy, KL divergence and mutual information, and how robots use them to explore, choose sensors, detect outliers, compress data and train learned models.",
+      "area": "foundations",
+      "subarea": "mathematics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "probability-and-gaussians"
+      ],
+      "also_in": [],
+      "tags": [
+        "entropy",
+        "bits",
+        "surprise",
+        "cross-entropy",
+        "kl divergence",
+        "mutual information",
+        "information gain",
+        "active perception",
+        "exploration",
+        "fisher information",
+        "differential entropy",
+        "compression",
+        "loss functions"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/mathematics/information-theory/"
     },
     {
       "id": "inverse-kinematics",
@@ -722,7 +1291,8 @@
       "prerequisites": [
         "forward-kinematics",
         "inverse-kinematics",
-        "linear-algebra-essentials"
+        "linear-algebra-essentials",
+        "calculus-essentials"
       ],
       "also_in": [],
       "tags": [
@@ -765,7 +1335,9 @@
       "subarea": "sensors",
       "difficulty": "beginner",
       "status": "complete",
-      "prerequisites": [],
+      "prerequisites": [
+        "fourier-and-filtering"
+      ],
       "also_in": [],
       "tags": [
         "lidar",
@@ -806,6 +1378,32 @@
       "path": "sensing/computer-vision/lidar-object-fitting/"
     },
     {
+      "id": "linear-algebra-essentials",
+      "title": "Linear algebra essentials",
+      "summary": "Vectors, matrices, linear systems, eigenvalues and the SVD, from first definitions to the places they run inside every filter, planner and controller on a robot.",
+      "area": "foundations",
+      "subarea": "mathematics",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "vector",
+        "matrix",
+        "determinant",
+        "inverse",
+        "rank",
+        "eigenvalues",
+        "svd",
+        "pseudoinverse",
+        "least squares",
+        "covariance",
+        "pca"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/mathematics/linear-algebra-essentials/"
+    },
+    {
       "id": "local-planners",
       "title": "Dynamic window approach and elastic bands",
       "summary": "Local planners decide the next velocity command in real time. The dynamic window approach tries every speed the robot can reach in the next instant and scores where each would lead; elastic bands bend a global path like a rubber band around obstacles.",
@@ -832,6 +1430,31 @@
       "path": "thinking/motion-planning/local-planners/"
     },
     {
+      "id": "loop-closure",
+      "title": "Loop closure and place recognition",
+      "summary": "Recognising that you are back somewhere you have been is what stops SLAM drift. Compress each view into a compact descriptor, search the past for a match, then verify it geometrically before trusting it.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "odometry",
+        "scan-matching"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "loop-closure",
+        "place-recognition",
+        "bag-of-words",
+        "scan-context",
+        "perceptual-aliasing",
+        "slam-handbook"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/loop-closure/"
+    },
+    {
       "id": "lqr",
       "title": "LQR",
       "summary": "The linear quadratic regulator picks the feedback gains that best trade off state error against control effort, by solving one Riccati equation. It balances an inverted pendulum and steers cars along paths.",
@@ -840,7 +1463,8 @@
       "difficulty": "intermediate",
       "status": "draft",
       "prerequisites": [
-        "state-space-models"
+        "state-space-models",
+        "linear-algebra-essentials"
       ],
       "also_in": [],
       "tags": [
@@ -863,7 +1487,8 @@
       "difficulty": "beginner",
       "status": "complete",
       "prerequisites": [
-        "imu"
+        "imu",
+        "linear-algebra-essentials"
       ],
       "also_in": [],
       "tags": [
@@ -880,6 +1505,40 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/sensors/magnetometers/"
+    },
+    {
+      "id": "microcontrollers",
+      "title": "Microcontrollers",
+      "summary": "What is inside a microcontroller and how robot firmware uses it: GPIO, clocks, interrupts, timers, PWM, encoder counters, ADCs and DMA, plus where an MCU ends and a Linux computer begins.",
+      "area": "foundations",
+      "subarea": "electronics-and-embedded",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "circuit-basics"
+      ],
+      "also_in": [],
+      "tags": [
+        "microcontroller",
+        "mcu",
+        "stm32",
+        "esp32",
+        "rp2040",
+        "arm cortex-m",
+        "gpio",
+        "interrupt",
+        "timer",
+        "pwm",
+        "h-bridge",
+        "servo",
+        "quadrature encoder",
+        "dma",
+        "watchdog",
+        "firmware",
+        "micro-ros"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/electronics-and-embedded/microcontrollers/"
     },
     {
       "id": "mobile-robot-kinematics",
@@ -930,6 +1589,41 @@
       "path": "acting/control/model-predictive-control/"
     },
     {
+      "id": "navigation-and-manipulation-stacks",
+      "title": "Navigation and manipulation stacks",
+      "summary": "How Nav2, MoveIt 2 and ros2_control assemble the algorithms on this site into working robots: costmaps and inflation, planner and controller plugins, behaviour trees, planning scenes, IK solvers, time parameterisation and real-time controllers.",
+      "area": "foundations",
+      "subarea": "robot-software",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "ros-2-basics"
+      ],
+      "also_in": [],
+      "tags": [
+        "nav2",
+        "navigation",
+        "costmap",
+        "inflation",
+        "amcl",
+        "planner server",
+        "controller server",
+        "mppi",
+        "regulated pure pursuit",
+        "behavior tree",
+        "moveit",
+        "moveit 2",
+        "ompl",
+        "planning scene",
+        "inverse kinematics",
+        "time parameterization",
+        "ros2_control",
+        "controller manager"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/robot-software/navigation-and-manipulation-stacks/"
+    },
+    {
       "id": "occupancy-grid-mapping",
       "title": "Occupancy grid mapping",
       "summary": "Turn lidar scans into a map: split the world into cells and let every beam vote, free along its length and occupied where it hits, using log-odds so the votes simply add up.",
@@ -952,6 +1646,31 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/localization-and-mapping/occupancy-grid-mapping/"
+    },
+    {
+      "id": "odometry",
+      "title": "Odometry",
+      "summary": "Estimating motion by adding up small steps measured on board: wheel turns, camera frames, lidar scans, IMU or leg kinematics. Cheap and smooth, but the errors add up too, which is why SLAM exists.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "encoders",
+        "mobile-robot-kinematics"
+      ],
+      "also_in": [],
+      "tags": [
+        "odometry",
+        "dead-reckoning",
+        "wheel-odometry",
+        "visual-odometry",
+        "lidar-odometry",
+        "drift",
+        "slam-handbook"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/odometry/"
     },
     {
       "id": "optical-flow-sensors",
@@ -978,6 +1697,41 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/sensors/optical-flow-sensors/"
+    },
+    {
+      "id": "optimization-basics",
+      "title": "Optimization basics",
+      "summary": "Costs, constraints and convexity; gradient descent, Newton, Gauss–Newton and Levenberg–Marquardt; robust losses and RANSAC; Lagrange multipliers, KKT and quadratic programs: the solvers behind SLAM, trajectory planning, MPC and calibration.",
+      "area": "foundations",
+      "subarea": "mathematics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "calculus-essentials",
+        "linear-algebra-essentials"
+      ],
+      "also_in": [],
+      "tags": [
+        "optimization",
+        "cost function",
+        "convex",
+        "gradient descent",
+        "momentum",
+        "newton method",
+        "gauss newton",
+        "levenberg marquardt",
+        "robust loss",
+        "huber",
+        "ransac",
+        "lagrange multipliers",
+        "kkt",
+        "quadratic programming",
+        "sqp",
+        "ceres",
+        "osqp"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/mathematics/optimization-basics/"
     },
     {
       "id": "particle-filter",
@@ -1035,7 +1789,8 @@
       "status": "draft",
       "prerequisites": [
         "transfer-functions",
-        "feedback-and-block-diagrams"
+        "feedback-and-block-diagrams",
+        "differential-equations"
       ],
       "also_in": [],
       "tags": [
@@ -1070,6 +1825,32 @@
       "path": "sensing/computer-vision/point-cloud-processing/"
     },
     {
+      "id": "poses-on-manifolds",
+      "title": "Poses on manifolds: Lie groups for SLAM",
+      "summary": "Rotations and poses are not ordinary vectors, so SLAM optimises and stores uncertainty in a small tangent space and maps back with exp. That is why pose uncertainty looks like a banana, not an ellipse.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "rotations-and-transforms",
+        "factor-graphs"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "lie-groups",
+        "se2",
+        "se3",
+        "manifold",
+        "uncertainty",
+        "retraction",
+        "slam-handbook"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/poses-on-manifolds/"
+    },
+    {
       "id": "potential-fields",
       "title": "Potential fields, bug algorithms and particle swarms",
       "summary": "Three simple ways to move toward a goal without a full plan: roll downhill on an attractive-repulsive landscape, follow walls with a bug algorithm, or let a swarm of particles search for low cost.",
@@ -1102,7 +1883,8 @@
       "difficulty": "beginner",
       "status": "complete",
       "prerequisites": [
-        "imu"
+        "imu",
+        "circuit-basics"
       ],
       "also_in": [],
       "tags": [
@@ -1121,6 +1903,69 @@
       "path": "sensing/sensors/pressure-and-temperature-sensors/"
     },
     {
+      "id": "probability-and-gaussians",
+      "title": "Probability and Gaussians",
+      "summary": "Random variables, Bayes' rule, mean and covariance, the Gaussian in one and many dimensions, and how uncertainty is propagated, fused and tested: the language every estimator on a robot speaks.",
+      "area": "foundations",
+      "subarea": "mathematics",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [
+        "calculus-essentials"
+      ],
+      "also_in": [],
+      "tags": [
+        "probability",
+        "bayes",
+        "random variable",
+        "expectation",
+        "variance",
+        "covariance",
+        "gaussian",
+        "normal distribution",
+        "mahalanobis",
+        "chi-square",
+        "log-odds",
+        "sampling",
+        "bayes filter",
+        "noise"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/mathematics/probability-and-gaussians/"
+    },
+    {
+      "id": "python-for-robotics",
+      "title": "Python for robotics",
+      "summary": "Python the way robotics uses it: the language essentials, NumPy and SciPy for vectorised maths, the classic algorithms and data structures behind planners and perception (with a map into TheAlgorithms/Python for deep study), and when to move code to C++.",
+      "area": "foundations",
+      "subarea": "programming",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "python",
+        "numpy",
+        "scipy",
+        "vectorization",
+        "broadcasting",
+        "algorithms",
+        "data structures",
+        "big o",
+        "heap",
+        "priority queue",
+        "graph search",
+        "kd tree",
+        "union find",
+        "dynamic programming",
+        "rclpy",
+        "numba",
+        "profiling"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/programming/python-for-robotics/"
+    },
+    {
       "id": "quadrotor-dynamics",
       "title": "Quadrotor dynamics",
       "summary": "A quadrotor can only push along its own up-axis, so to move sideways it must tilt first. Newton's and Euler's equations plus a cascaded controller (position loop outside, attitude loop inside) let it follow a smooth trajectory.",
@@ -1130,7 +1975,8 @@
       "status": "draft",
       "prerequisites": [
         "rigid-body-dynamics",
-        "pid-control"
+        "pid-control",
+        "rotations-and-transforms"
       ],
       "also_in": [],
       "tags": [
@@ -1143,6 +1989,40 @@
       ],
       "added": "2026-12-20",
       "path": "acting/dynamics/quadrotor-dynamics/"
+    },
+    {
+      "id": "real-time-systems",
+      "title": "Real-time systems",
+      "summary": "Deadlines, latency and jitter; periodic tasks, worst-case execution time and utilisation; rate-monotonic and EDF scheduling; priority inversion; RTOS building blocks; and real-time Linux and ROS 2 control loops.",
+      "area": "foundations",
+      "subarea": "electronics-and-embedded",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "microcontrollers"
+      ],
+      "also_in": [],
+      "tags": [
+        "real time",
+        "deadline",
+        "latency",
+        "jitter",
+        "wcet",
+        "scheduling",
+        "rate monotonic",
+        "edf",
+        "utilization",
+        "priority inversion",
+        "priority inheritance",
+        "rtos",
+        "freertos",
+        "zephyr",
+        "preempt_rt",
+        "sched_fifo",
+        "ros2_control"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/electronics-and-embedded/real-time-systems/"
     },
     {
       "id": "roadmap-planners",
@@ -1167,6 +2047,33 @@
       ],
       "added": "2026-12-20",
       "path": "thinking/motion-planning/roadmap-planners/"
+    },
+    {
+      "id": "robust-slam",
+      "title": "Outliers and robust SLAM",
+      "summary": "One wrong loop closure can fold a whole map. Robust SLAM rejects bad measurements in the front end (RANSAC, consistency checks) and down-weights the rest in the back end with robust losses and graduated non-convexity.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "factor-graphs"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "outliers",
+        "robust-estimation",
+        "m-estimator",
+        "irls",
+        "gnc",
+        "ransac",
+        "pcm",
+        "loop-closure",
+        "slam-handbook"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/robust-slam/"
     },
     {
       "id": "rocket-powered-landing",
@@ -1194,6 +2101,76 @@
       ],
       "added": "2026-12-20",
       "path": "acting/control/rocket-powered-landing/"
+    },
+    {
+      "id": "ros-2-basics",
+      "title": "ROS 2 basics",
+      "summary": "What ROS 2 is and how its pieces fit: nodes, topics, services, actions and parameters; QoS and DDS; tf2 frames, time and launch files; workspaces, bags and tools, with a minimal Python node.",
+      "area": "foundations",
+      "subarea": "robot-software",
+      "difficulty": "beginner",
+      "status": "draft",
+      "prerequisites": [],
+      "also_in": [],
+      "tags": [
+        "ros",
+        "ros 2",
+        "ros2",
+        "rclpy",
+        "rclcpp",
+        "node",
+        "topic",
+        "service",
+        "action",
+        "parameter",
+        "qos",
+        "dds",
+        "rmw",
+        "zenoh",
+        "tf2",
+        "launch",
+        "colcon",
+        "rosbag2",
+        "mcap",
+        "rviz",
+        "micro-ros",
+        "jazzy",
+        "lyrical"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/robot-software/ros-2-basics/"
+    },
+    {
+      "id": "rotations-and-transforms",
+      "title": "Rotations and transforms",
+      "summary": "Coordinate frames, rotation matrices, Euler angles and gimbal lock, axis-angle, quaternions, homogeneous transforms and a first look at Lie groups: how a robot keeps track of where everything is and which way it faces.",
+      "area": "foundations",
+      "subarea": "mathematics",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "linear-algebra-essentials"
+      ],
+      "also_in": [],
+      "tags": [
+        "coordinate frames",
+        "rotation matrix",
+        "so3",
+        "se3",
+        "euler angles",
+        "gimbal lock",
+        "quaternion",
+        "axis angle",
+        "rodrigues",
+        "homogeneous transform",
+        "tf",
+        "lie group",
+        "ecef",
+        "enu",
+        "ned"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/mathematics/rotations-and-transforms/"
     },
     {
       "id": "rrt",
@@ -1253,7 +2230,8 @@
       "prerequisites": [
         "extended-kalman-filter",
         "imu",
-        "gnss"
+        "gnss",
+        "fourier-and-filtering"
       ],
       "also_in": [],
       "tags": [
@@ -1289,6 +2267,43 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/state-estimation/sigma-point-kalman-filters/"
+    },
+    {
+      "id": "simulation",
+      "title": "Simulation",
+      "summary": "What is inside a robot simulator (rigid-body dynamics, collision and contact, integrators, sensor models, rendering), how to describe robots and worlds, which simulator fits which job, and how to cross the sim-to-real gap with system identification and domain randomisation.",
+      "area": "foundations",
+      "subarea": "robot-software",
+      "difficulty": "intermediate",
+      "status": "draft",
+      "prerequisites": [
+        "ros-2-basics",
+        "differential-equations"
+      ],
+      "also_in": [],
+      "tags": [
+        "simulation",
+        "physics engine",
+        "contact",
+        "time step",
+        "real-time factor",
+        "gazebo",
+        "isaac sim",
+        "mujoco",
+        "webots",
+        "urdf",
+        "sdf",
+        "mjcf",
+        "usd",
+        "sensor simulation",
+        "sim-to-real",
+        "domain randomization",
+        "system identification",
+        "synthetic data",
+        "software in the loop"
+      ],
+      "added": "2026-12-20",
+      "path": "foundations/robot-software/simulation/"
     },
     {
       "id": "slam",
@@ -1436,6 +2451,33 @@
       ],
       "added": "2026-12-20",
       "path": "sensing/sensors/ultrasonic-and-proximity/"
+    },
+    {
+      "id": "visual-slam",
+      "title": "Visual SLAM and bundle adjustment",
+      "summary": "Track keypoints across camera frames, then jointly adjust every camera pose and 3D point so their reprojections land on the observed pixels. That joint fit, bundle adjustment, is the back end of most visual SLAM.",
+      "area": "sensing",
+      "subarea": "localization-and-mapping",
+      "difficulty": "advanced",
+      "status": "draft",
+      "prerequisites": [
+        "cameras",
+        "factor-graphs",
+        "poses-on-manifolds"
+      ],
+      "also_in": [],
+      "tags": [
+        "slam",
+        "visual-slam",
+        "visual-odometry",
+        "bundle-adjustment",
+        "reprojection-error",
+        "keypoints",
+        "orb-slam",
+        "slam-handbook"
+      ],
+      "added": "2026-12-20",
+      "path": "sensing/localization-and-mapping/visual-slam/"
     }
   ],
   "resources": [
@@ -1636,6 +2678,642 @@
         "model-predictive-control",
         "path-tracking",
         "rocket-powered-landing"
+      ]
+    },
+    {
+      "id": "slam-handbook",
+      "title": "SLAM Handbook: From Localization and Mapping to Spatial Intelligence",
+      "by": "Carlone, Kim, Barfoot, Cremers, Dellaert (eds.), Cambridge University Press",
+      "url": "https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release",
+      "kind": "book",
+      "free": true,
+      "pillar": "sensing",
+      "note": "The community reference on SLAM, free as a PDF. Factor graphs, Lie groups, robustness, dense maps, visual/lidar/radar/inertial SLAM and spatial AI. Each SLAM lesson here names the chapter to read next.",
+      "topics": [
+        "slam",
+        "fastslam",
+        "graph-based-slam",
+        "factor-graphs",
+        "poses-on-manifolds",
+        "robust-slam",
+        "occupancy-grid-mapping",
+        "dense-mapping",
+        "scan-matching",
+        "visual-slam",
+        "odometry",
+        "loop-closure",
+        "imu-preintegration"
+      ]
+    },
+    {
+      "id": "awesome-slam",
+      "title": "Awesome-SLAM",
+      "by": "Youjie Xia and contributors",
+      "url": "https://github.com/SilenceOverflow/Awesome-SLAM",
+      "kind": "code",
+      "free": true,
+      "pillar": "sensing",
+      "note": "Curated list of open-source SLAM systems (visual, visual-inertial, lidar, learning-based), datasets and tutorials on Lie groups, optimisation and calibration. Last updated 2021, so newer systems are missing.",
+      "topics": [
+        "slam",
+        "graph-based-slam",
+        "factor-graphs",
+        "poses-on-manifolds",
+        "robust-slam",
+        "dense-mapping",
+        "scan-matching",
+        "visual-slam",
+        "odometry",
+        "loop-closure",
+        "imu-preintegration"
+      ]
+    },
+    {
+      "id": "robotics-cpp-notes",
+      "title": "Robotics C++ Notes",
+      "by": "arjunskumar",
+      "url": "https://github.com/arjunskumar/Robotics_CPP_Notes",
+      "kind": "course",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Modern C++17/20/23 for robotics engineers in 16 modules, from compilation to lock-free concurrency, with a multi-threaded sensor-pipeline capstone. The outline Kritikadhi's C++ lessons follow; go here for the deep study.",
+      "topics": [
+        "c-plus-plus-compilation-and-cmake",
+        "c-plus-plus-types-and-data-layout",
+        "c-plus-plus-containers-and-algorithms",
+        "c-plus-plus-memory-and-ownership",
+        "c-plus-plus-functions-and-error-handling",
+        "c-plus-plus-classes-and-templates",
+        "c-plus-plus-concurrency",
+        "c-plus-plus-tooling-and-performance"
+      ]
+    },
+    {
+      "id": "cppreference",
+      "title": "cppreference.com",
+      "by": "community",
+      "url": "https://en.cppreference.com/w/cpp",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The reference for the C++ language and standard library, with which standard each feature arrived in.",
+      "topics": [
+        "c-plus-plus-compilation-and-cmake",
+        "c-plus-plus-types-and-data-layout",
+        "c-plus-plus-containers-and-algorithms",
+        "c-plus-plus-memory-and-ownership",
+        "c-plus-plus-functions-and-error-handling",
+        "c-plus-plus-classes-and-templates",
+        "c-plus-plus-concurrency",
+        "c-plus-plus-tooling-and-performance"
+      ]
+    },
+    {
+      "id": "cpp-core-guidelines",
+      "title": "C++ Core Guidelines",
+      "by": "Bjarne Stroustrup and Herb Sutter",
+      "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Rules for safe, modern C++ (ownership, interfaces, concurrency) that clang-tidy can check for you.",
+      "topics": [
+        "c-plus-plus-memory-and-ownership",
+        "c-plus-plus-functions-and-error-handling",
+        "c-plus-plus-classes-and-templates",
+        "c-plus-plus-concurrency",
+        "c-plus-plus-tooling-and-performance"
+      ]
+    },
+    {
+      "id": "cmake-tutorial",
+      "title": "CMake tutorial",
+      "by": "Kitware",
+      "url": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The official step-by-step guide to modern, target-based CMake.",
+      "topics": [
+        "c-plus-plus-compilation-and-cmake"
+      ]
+    },
+    {
+      "id": "essence-of-linear-algebra",
+      "title": "Essence of linear algebra",
+      "by": "3Blue1Brown (Grant Sanderson)",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra",
+      "kind": "video",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Short animated videos that make matrices, determinants and eigenvectors feel geometric.",
+      "topics": [
+        "linear-algebra-essentials"
+      ]
+    },
+    {
+      "id": "mit-1806",
+      "title": "MIT 18.06: Linear Algebra",
+      "by": "Gilbert Strang, MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "kind": "course",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The classic full course, with lectures, notes and problem sets.",
+      "topics": [
+        "linear-algebra-essentials"
+      ]
+    },
+    {
+      "id": "vmls-book",
+      "title": "Introduction to Applied Linear Algebra (VMLS)",
+      "by": "Stephen Boyd and Lieven Vandenberghe",
+      "url": "https://web.stanford.edu/~boyd/vmls/",
+      "kind": "book",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Vectors, matrices and least squares with applications; free PDF and Python companion.",
+      "topics": [
+        "linear-algebra-essentials",
+        "optimization-basics"
+      ]
+    },
+    {
+      "id": "essence-of-calculus",
+      "title": "Essence of calculus",
+      "by": "3Blue1Brown (Grant Sanderson)",
+      "url": "https://www.3blue1brown.com/topics/calculus",
+      "kind": "video",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Derivatives, integrals and Taylor series explained visually.",
+      "topics": [
+        "calculus-essentials"
+      ]
+    },
+    {
+      "id": "mit-1801",
+      "title": "MIT 18.01SC: Single Variable Calculus",
+      "by": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "kind": "course",
+      "free": true,
+      "pillar": "foundations",
+      "note": "A complete self-study calculus course.",
+      "topics": [
+        "calculus-essentials"
+      ]
+    },
+    {
+      "id": "seeing-theory",
+      "title": "Seeing Theory",
+      "by": "Brown University",
+      "url": "https://seeing-theory.brown.edu/",
+      "kind": "course",
+      "free": true,
+      "pillar": "foundations",
+      "note": "An interactive visual introduction to probability and statistics.",
+      "topics": [
+        "probability-and-gaussians"
+      ]
+    },
+    {
+      "id": "probabilistic-robotics",
+      "title": "Probabilistic Robotics",
+      "by": "Sebastian Thrun, Wolfram Burgard and Dieter Fox",
+      "url": "http://www.probabilistic-robotics.org/",
+      "kind": "book",
+      "free": false,
+      "pillar": "foundations",
+      "note": "The standard reference for Bayes filters, localization and mapping.",
+      "topics": [
+        "probability-and-gaussians",
+        "information-theory",
+        "histogram-filter",
+        "particle-filter",
+        "occupancy-grid-mapping"
+      ]
+    },
+    {
+      "id": "modern-robotics",
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "by": "Kevin Lynch and Frank Park",
+      "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+      "kind": "book",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Rigid-body motion with screw theory and exponential coordinates; free book and videos.",
+      "topics": [
+        "rotations-and-transforms"
+      ]
+    },
+    {
+      "id": "micro-lie-theory",
+      "title": "A micro Lie theory for state estimation in robotics",
+      "by": "Joan Solà, Jérémie Deray and Dinesh Atchuthan",
+      "url": "https://arxiv.org/abs/1812.01537",
+      "kind": "paper",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The short, practical guide to SO(3), SE(3), exp/log maps and Jacobians on manifolds.",
+      "topics": [
+        "rotations-and-transforms",
+        "poses-on-manifolds"
+      ]
+    },
+    {
+      "id": "mit-1803",
+      "title": "MIT 18.03SC: Differential Equations",
+      "by": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+      "kind": "course",
+      "free": true,
+      "pillar": "foundations",
+      "note": "First- and second-order ODEs, linear systems and Laplace transforms.",
+      "topics": [
+        "differential-equations"
+      ]
+    },
+    {
+      "id": "boyd-convex-optimization",
+      "title": "Convex Optimization",
+      "by": "Stephen Boyd and Lieven Vandenberghe",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "kind": "book",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The standard text on convex problems, duality and interior-point methods; free PDF.",
+      "topics": [
+        "optimization-basics"
+      ]
+    },
+    {
+      "id": "nocedal-wright",
+      "title": "Numerical Optimization",
+      "by": "Jorge Nocedal and Stephen Wright",
+      "url": "https://link.springer.com/book/10.1007/978-0-387-40065-5",
+      "kind": "book",
+      "free": false,
+      "pillar": "foundations",
+      "note": "Line search, trust regions, Gauss-Newton, quasi-Newton and constrained solvers in depth.",
+      "topics": [
+        "optimization-basics"
+      ]
+    },
+    {
+      "id": "ceres-solver-docs",
+      "title": "Ceres Solver",
+      "by": "Google",
+      "url": "http://ceres-solver.org/",
+      "kind": "tool",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The nonlinear least-squares library behind many SLAM and calibration systems; good tutorials.",
+      "topics": [
+        "optimization-basics"
+      ]
+    },
+    {
+      "id": "dsp-guide",
+      "title": "The Scientist and Engineer's Guide to Digital Signal Processing",
+      "by": "Steven W. Smith",
+      "url": "https://www.dspguide.com/",
+      "kind": "book",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Sampling, convolution, Fourier transforms and digital filters, written for practitioners.",
+      "topics": [
+        "fourier-and-filtering"
+      ]
+    },
+    {
+      "id": "but-what-is-fourier",
+      "title": "But what is the Fourier Transform? A visual introduction",
+      "by": "3Blue1Brown (Grant Sanderson)",
+      "url": "https://www.youtube.com/watch?v=spUNpyF58BY",
+      "kind": "video",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The intuition behind frequency decomposition in twenty minutes.",
+      "topics": [
+        "fourier-and-filtering"
+      ]
+    },
+    {
+      "id": "visual-information-theory",
+      "title": "Visual Information Theory",
+      "by": "Christopher Olah",
+      "url": "https://colah.github.io/posts/2015-09-Visual-Information/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Entropy, cross-entropy, KL divergence and mutual information drawn as pictures.",
+      "topics": [
+        "information-theory"
+      ]
+    },
+    {
+      "id": "mackay-information-theory",
+      "title": "Information Theory, Inference, and Learning Algorithms",
+      "by": "David MacKay",
+      "url": "https://www.inference.org.uk/itprnn/book.html",
+      "kind": "book",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The classic that ties information theory to Bayesian inference and learning; free PDF.",
+      "topics": [
+        "information-theory"
+      ]
+    },
+    {
+      "id": "art-of-electronics",
+      "title": "The Art of Electronics",
+      "by": "Paul Horowitz and Winfield Hill",
+      "url": "https://artofelectronics.net/",
+      "kind": "book",
+      "free": false,
+      "pillar": "foundations",
+      "note": "The practical bible of analog and digital circuit design.",
+      "topics": [
+        "circuit-basics"
+      ]
+    },
+    {
+      "id": "learn-sparkfun-electronics",
+      "title": "SparkFun tutorials",
+      "by": "SparkFun",
+      "url": "https://learn.sparkfun.com/tutorials",
+      "kind": "course",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Beginner-friendly hands-on tutorials on voltage, resistors, sensors, motors and soldering.",
+      "topics": [
+        "circuit-basics",
+        "microcontrollers"
+      ]
+    },
+    {
+      "id": "all-about-circuits",
+      "title": "All About Circuits textbook",
+      "by": "All About Circuits",
+      "url": "https://www.allaboutcircuits.com/textbook/",
+      "kind": "book",
+      "free": true,
+      "pillar": "foundations",
+      "note": "A free online textbook from DC circuits to semiconductors and digital logic.",
+      "topics": [
+        "circuit-basics"
+      ]
+    },
+    {
+      "id": "zephyr-docs",
+      "title": "Zephyr RTOS documentation",
+      "by": "Zephyr Project",
+      "url": "https://docs.zephyrproject.org/latest/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "An open real-time OS for microcontrollers, with drivers for hundreds of boards.",
+      "topics": [
+        "microcontrollers",
+        "real-time-systems"
+      ]
+    },
+    {
+      "id": "micro-ros-docs",
+      "title": "micro-ROS",
+      "by": "micro-ROS project",
+      "url": "https://micro.ros.org/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "ROS 2 on microcontrollers, so firmware can publish and subscribe directly.",
+      "topics": [
+        "microcontrollers",
+        "ros-2-basics"
+      ]
+    },
+    {
+      "id": "sparkfun-serial-tutorials",
+      "title": "Serial communication tutorials (UART, I2C, SPI)",
+      "by": "SparkFun",
+      "url": "https://learn.sparkfun.com/tutorials/serial-communication",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Clear explanations of the common embedded serial buses, with timing diagrams.",
+      "topics": [
+        "communication-buses"
+      ]
+    },
+    {
+      "id": "can-bus-explained",
+      "title": "CAN bus explained, a simple intro",
+      "by": "CSS Electronics",
+      "url": "https://www.csselectronics.com/pages/can-bus-simple-intro-tutorial",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Frames, arbitration, bit rates and CAN FD in one page.",
+      "topics": [
+        "communication-buses"
+      ]
+    },
+    {
+      "id": "freertos-docs",
+      "title": "FreeRTOS",
+      "by": "FreeRTOS / AWS",
+      "url": "https://www.freertos.org/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The most widely used microcontroller RTOS, with tasks, queues, semaphores and priorities.",
+      "topics": [
+        "real-time-systems",
+        "microcontrollers"
+      ]
+    },
+    {
+      "id": "linux-rt-docs",
+      "title": "Real-time Linux (PREEMPT_RT)",
+      "by": "Linux Foundation",
+      "url": "https://wiki.linuxfoundation.org/realtime/start",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "How the PREEMPT_RT patch makes Linux suitable for real-time control.",
+      "topics": [
+        "real-time-systems"
+      ]
+    },
+    {
+      "id": "ros2-realtime-docs",
+      "title": "ROS 2 real-time working group",
+      "by": "ROS Real-Time Working Group",
+      "url": "https://ros-realtime.github.io/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Guides and tools for real-time ROS 2 systems.",
+      "topics": [
+        "real-time-systems"
+      ]
+    },
+    {
+      "id": "ros-rep-103",
+      "title": "REP 103: Standard units of measure and coordinate conventions",
+      "by": "Open Robotics",
+      "url": "https://www.ros.org/reps/rep-0103.html",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "SI units and the x-forward, y-left, z-up convention used across ROS.",
+      "topics": [
+        "ros-2-basics",
+        "rotations-and-transforms"
+      ]
+    },
+    {
+      "id": "ros-rep-105",
+      "title": "REP 105: Coordinate frames for mobile platforms",
+      "by": "Open Robotics",
+      "url": "https://www.ros.org/reps/rep-0105.html",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "What map, odom and base_link mean and who publishes each transform.",
+      "topics": [
+        "ros-2-basics"
+      ]
+    },
+    {
+      "id": "articulated-robotics",
+      "title": "Articulated Robotics",
+      "by": "Josh Newans",
+      "url": "https://articulatedrobotics.xyz/",
+      "kind": "course",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Friendly tutorials and videos for building a real ROS 2 robot from scratch.",
+      "topics": [
+        "ros-2-basics"
+      ]
+    },
+    {
+      "id": "ros2-control-docs",
+      "title": "ros2_control",
+      "by": "ros-controls",
+      "url": "https://control.ros.org/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The framework that connects controllers to robot hardware in ROS 2.",
+      "topics": [
+        "navigation-and-manipulation-stacks"
+      ]
+    },
+    {
+      "id": "gazebo-docs",
+      "title": "Gazebo documentation",
+      "by": "Open Robotics",
+      "url": "https://gazebosim.org/docs",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "The open-source robot simulator most used with ROS 2.",
+      "topics": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "mujoco-docs",
+      "title": "MuJoCo documentation",
+      "by": "Google DeepMind",
+      "url": "https://mujoco.readthedocs.io/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "A fast, accurate physics engine for contact-rich control and learning.",
+      "topics": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "isaac-sim-docs",
+      "title": "Isaac Sim",
+      "by": "NVIDIA",
+      "url": "https://developer.nvidia.com/isaac/sim",
+      "kind": "tool",
+      "free": true,
+      "pillar": "foundations",
+      "note": "GPU-accelerated, photorealistic robot simulation built on Omniverse.",
+      "topics": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "cuda-programming-guide",
+      "title": "CUDA C++ Programming Guide",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Threads, blocks, memory hierarchy and how to write fast GPU kernels.",
+      "topics": [
+        "accelerated-robotics-with-gpus"
+      ]
+    },
+    {
+      "id": "isaac-ros-docs",
+      "title": "Isaac ROS",
+      "by": "NVIDIA",
+      "url": "https://nvidia-isaac-ros.github.io/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "GPU-accelerated ROS 2 packages for perception, SLAM and navigation on Jetson.",
+      "topics": [
+        "accelerated-robotics-with-gpus"
+      ]
+    },
+    {
+      "id": "the-algorithms-python",
+      "title": "TheAlgorithms/Python",
+      "by": "The Algorithms community",
+      "url": "https://github.com/TheAlgorithms/Python",
+      "kind": "code",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Thousands of readable, tested algorithm implementations; the Python lesson maps the robotics-relevant files.",
+      "topics": [
+        "python-for-robotics"
+      ]
+    },
+    {
+      "id": "numpy-docs",
+      "title": "NumPy documentation",
+      "by": "NumPy",
+      "url": "https://numpy.org/doc/stable/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Arrays, broadcasting and linear algebra; start with the absolute beginner's guide.",
+      "topics": [
+        "python-for-robotics"
+      ]
+    },
+    {
+      "id": "scipy-docs",
+      "title": "SciPy documentation",
+      "by": "SciPy",
+      "url": "https://docs.scipy.org/doc/scipy/",
+      "kind": "docs",
+      "free": true,
+      "pillar": "foundations",
+      "note": "Rotations, spatial trees, optimisation, integration, signal processing and sparse solvers.",
+      "topics": [
+        "python-for-robotics"
       ]
     }
   ]

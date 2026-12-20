@@ -11,14 +11,16 @@
 
 Kritikadhi explains robotics visually and conceptually: each topic starts with intuition, then the maths,
 then an interactive widget you can play with, then exercises. Every system is input, processing and output. For a robot that is **Sensing**, **Thinking** and **Acting**,
-and every topic sits in one of those three pillars:
+with **Intelligence** (machine learning and AI) as a layer above that learns from and feeds all three.
+Every topic sits in one of these pillars:
 
 | Pillar | Covers |
 |---|---|
 | Sensing (input) | sensors, state estimation, localization and mapping, computer vision |
-| Thinking (processing) | motion planning, decision making, robot learning |
+| Thinking (processing) | motion planning, decision making, task planning, multi-robot systems, movement primitives |
 | Acting (output) | kinematics, dynamics of robots and vehicles, control, actuators |
-| Foundations | mathematics, electronics and embedded, robot software |
+| Intelligence (learning, above the loop) | machine learning, learning to act, robot foundation models, autonomy and safety |
+| Foundations | mathematics, electronics and embedded, programming, robot software |
 
 It is also built to become a **store of knowledge for agents**. Every topic is plain Markdown with
 structured front matter (difficulty, prerequisites, tags), and the build publishes a machine-readable

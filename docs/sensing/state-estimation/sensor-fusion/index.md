@@ -4,7 +4,7 @@ title: "Sensor fusion"
 summary: "Combine a fast, smooth but drifting IMU with a slow, noisy but drift-free GPS in one EKF, and even estimate the IMU's own biases on the fly."
 difficulty: intermediate
 status: draft
-prerequisites: ["extended-kalman-filter", "imu", "gnss"]
+prerequisites: ["extended-kalman-filter", "imu", "gnss", "fourier-and-filtering"]
 also_in: []
 tags: [estimation, gps, imu, ins, ekf, pythonrobotics]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Sensor fusion
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Extended Kalman filter](../extended-kalman-filter/index.md), [IMU](../../sensors/imu/index.md), [GNSS](../../sensors/gnss/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Extended Kalman filter](../extended-kalman-filter/index.md), [IMU](../../sensors/imu/index.md), [GNSS](../../sensors/gnss/index.md), [Fourier and filtering](../../../foundations/mathematics/fourier-and-filtering/index.md)</p>
 
 <!-- /kb:meta -->
 

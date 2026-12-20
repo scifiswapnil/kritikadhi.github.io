@@ -3,10 +3,13 @@
 #
 # Every system is input -> processing -> output. For a robot that is
 #   SENSING (input)  ->  THINKING (processing)  ->  ACTING (output)
-# and every topic belongs to one of those, or to FOUNDATIONS (prerequisites).
+# with INTELLIGENCE (ML and AI) as a layer above that learns from and feeds all three,
+# and FOUNDATIONS (prerequisites) underneath. Every topic belongs to one of those.
 #
 # - Top level = pillars, shown as blocks on the home page (order = order on the site).
 #   `base: true` draws a pillar as the wide slab under the others (Foundations).
+#   `top: true` draws it as the layer above them (Intelligence); its `connects:` labels the
+#   two-way link to each pillar.
 #   Pillars sit under Home in the menu; `tab: true` would give one its own top-bar tab.
 # - Sections become folders:   docs/<pillar>/<section>/<topic>/index.md
 # - `planned` is the roadmap. `kb.py suggest` uses it plus `keywords` to
@@ -36,18 +39,18 @@ areas:
         title: Localization and Mapping
         description: "Working out where you are while building a map of where you have been."
         keywords: [slam, localization, mapping, odometry, occupancy grid, pose graph, loop closure, visual odometry]
-        planned: [Odometry, Occupancy grid mapping, SLAM]
+        planned: [Odometry, Visual odometry, Occupancy grid mapping, SLAM]
       - slug: computer-vision
         title: Computer Vision
         description: "Getting geometry and meaning out of camera images."
         keywords: [synthetic data, vision, image, pinhole, camera model, feature, stereo, epipolar, optical flow, point cloud, object detection, segmentation, yolo]
-        planned: [Feature matching, Object detection, Synthetic data for perception]
+        planned: [Image processing basics, Feature matching, Camera calibration, Multi-view geometry, Object detection, Synthetic data for perception]
 
   - slug: thinking
     title: Thinking
     role: Processing
     icon: material/brain
-    description: Given what it knows, what should the robot do next? Planning paths, making decisions and learning from experience.
+    description: Given what it knows, what should the robot do next? Planning paths, sequencing tasks and making decisions, alone or as a team.
     subareas:
       - slug: motion-planning
         title: Motion Planning
@@ -57,13 +60,23 @@ areas:
       - slug: decision-making
         title: Decision Making
         description: "Choosing what to do next, from simple state machines to decisions under uncertainty."
-        keywords: [state machine, fsm, behavior tree, behaviour tree, task planning, mdp, pomdp, markov decision, value iteration]
-        planned: [State machines and behaviour trees, Markov decision processes]
+        keywords: [state machine, fsm, behavior tree, behaviour tree, mdp, pomdp, markov decision, value iteration, belief space, decision under uncertainty]
+        planned: [State machines and behaviour trees, Markov decision processes, POMDPs and belief-space planning]
+      - slug: task-planning
+        title: Task Planning
+        description: "Deciding which actions, in which order, get a job done: symbolic AI planning and how it meets motion planning."
+        keywords: [task planning, ai planning, strips, pddl, htn, hierarchical task network, symbolic planning, task and motion planning, tamp]
+        planned: [STRIPS and PDDL, Hierarchical task networks, Task and motion planning]
+      - slug: multi-robot-systems
+        title: Multi-Robot Systems
+        description: "Many robots, one job: sharing tasks, agreeing on a plan and moving as a team."
+        keywords: [multi agent, multi-agent, multi robot, swarm, task allocation, auction, consensus, formation, game theory, fleet]
+        planned: [Task allocation and auctions, Consensus and formation control, Swarm robotics, Game theory for robots]
       - slug: robot-learning
-        title: Robot Learning
-        description: "Robots that learn skills from trial, error and demonstration."
-        keywords: [reinforcement learning, rl, ppo, imitation, behaviour cloning, sim to real, policy, llm, vla, foundation model, neural network]
-        planned: [Reinforcement learning, Imitation learning, Sim-to-real transfer, Vision-language-action models]
+        title: Movement Primitives
+        description: "Compact motion building blocks a robot learns once and reuses toward new goals. The learning itself lives in Intelligence."
+        keywords: [dmp, movement primitive, motion primitive, promp, demonstration trajectory]
+        planned: [Dynamic movement primitives, Probabilistic movement primitives]
 
   - slug: acting
     title: Acting
@@ -75,22 +88,54 @@ areas:
         title: Kinematics
         description: "The geometry of motion: where joints and wheels put the robot, ignoring forces."
         keywords: [kinematics, arm, manipulator, dh parameters, inverse kinematics, jacobian, singularity, differential drive, ackermann, mecanum, wheel]
-        planned: [Forward kinematics, Inverse kinematics, Jacobians, Mobile robot kinematics]
+        planned: [Forward kinematics, Inverse kinematics, Jacobians, Mobile robot kinematics, Singularities and manipulability, Statics and the Jacobian transpose]
       - slug: dynamics
         title: Dynamics of Robots and Vehicles
         description: "Forces, torques and inertia: why robots and vehicles move the way they do."
-        keywords: [dynamics, newton euler, lagrangian, inertia, vehicle dynamics, bicycle model, tire, tyre, slip, quadrotor, drone, quadcopter, aircraft, thrust, bipedal, walking, legged, humanoid, zmp, capture point]
-        planned: [Rigid body dynamics, Bicycle model, Tire models, Quadrotor dynamics]
+        keywords: [dynamics, newton euler, lagrangian, inertia, vehicle dynamics, bicycle model, tire, tyre, slip, quadrotor, drone, quadcopter, aircraft, thrust, bipedal, walking, legged, humanoid, zmp, capture point, aerodynamics, fixed wing, lift, drag, longitudinal]
+        planned: [Rigid body dynamics, Manipulator dynamics, Bicycle model, Tire models, Longitudinal vehicle dynamics, Quadrotor dynamics, Fixed-wing flight dynamics]
       - slug: control
         title: Control
         description: "Feedback that keeps a robot on track despite disturbances and model errors."
         keywords: [control, pid, transfer function, feedback, root locus, bode, state space, lqr, mpc, model predictive, lyapunov, pure pursuit, stanley, path tracking, trajectory optimization, rocket landing]
-        planned: [Transfer functions, Feedback and block diagrams, PID control, State-space models, LQR, Model predictive control, Path tracking]
+        planned: [Transfer functions, Feedback and block diagrams, PID control, State-space models, Stability and Lyapunov, LQR, Model predictive control, Path tracking, Computed-torque control, Force and impedance control, Flight control loops]
       - slug: actuators
         title: Actuators
         description: "Motors and drivers: where electrical signals become physical motion."
-        keywords: [motor, dc motor, bldc, foc, servo, stepper, h bridge, esc, pwm, driver, hydraulic]
-        planned: [DC and BLDC motors, Motor drivers and PWM, Servos and steppers]
+        keywords: [motor, dc motor, bldc, foc, servo, stepper, h bridge, esc, pwm, driver, hydraulic, pneumatic, series elastic, gearbox, powertrain, electric vehicle]
+        planned: [DC and BLDC motors, Motor drivers and PWM, Servos and steppers, Gearboxes and transmissions, Hydraulic and pneumatic actuators, Electric powertrains]
+
+  - slug: intelligence
+    title: Intelligence
+    role: Learning and AI
+    top: true
+    icon: material/creation-outline
+    description: Machine learning and AI sit above the loop. They learn from what the robot senses, does and sees happen, and feed better perception, decisions and control back into every block.
+    connects:
+      sensing: learned perception
+      thinking: learned decisions
+      acting: learned control
+    subareas:
+      - slug: machine-learning
+        title: Machine Learning
+        description: "Learning from data: the models and training ideas every other learned piece is built from."
+        keywords: [machine learning, ml, regression, classification, neural network, deep learning, backpropagation, training, overfitting, gaussian process, cnn, transformer, pytorch]
+        planned: [Machine learning basics, Neural networks and backpropagation, Training and generalisation, Deep learning for perception, Gaussian processes]
+      - slug: learning-to-act
+        title: Learning to Act
+        description: "Robots that learn skills from trial, error and demonstration instead of hand-written rules."
+        keywords: [reinforcement learning, rl, ppo, sac, q learning, policy gradient, imitation, behaviour cloning, behavior cloning, learning from demonstration, sim to real, domain randomization, policy, learned dynamics]
+        planned: [Reinforcement learning, Imitation learning, Sim-to-real transfer, Learned dynamics models]
+      - slug: robot-foundation-models
+        title: Robot Foundation Models
+        description: "What is new: large pretrained models that see, talk and act, and how robots use them."
+        keywords: [llm, vla, vlm, foundation model, large language model, vision language, world model, diffusion policy, generalist policy, embodied ai]
+        planned: [Vision-language-action models, Language models for task planning, Diffusion policies, World models]
+      - slug: autonomy-and-safety
+        title: Autonomy and Safety
+        description: "Putting learned parts into a whole autonomous system that stays safe and can be trusted."
+        keywords: [autonomy, autonomy architecture, safety, verification, uncertainty, out of distribution, ethics, trustworthy, explainability, runtime monitor]
+        planned: [Autonomy architectures, Uncertainty in learned models, Safety and verification, Robot ethics]
 
   - slug: foundations
     title: Foundations
@@ -102,13 +147,18 @@ areas:
       - slug: mathematics
         title: Mathematics
         description: "Linear algebra, probability, calculus and rotations, explained for robotics."
-        keywords: [matrix, vector, eigen, svd, probability, gaussian, bayes, derivative, ode, differential equation, optimization, gradient descent, rotation, quaternion, transform, fourier, frequency, laplace]
-        planned: [Linear algebra essentials, Probability and Gaussians, Differential equations, Optimization basics, Rotations and transforms, Fourier and filtering]
+        keywords: [matrix, vector, eigen, svd, calculus, integral, taylor series, linearization, numerical integration, entropy, mutual information, kl divergence, probability, gaussian, bayes, derivative, ode, differential equation, optimization, gradient descent, rotation, quaternion, transform, fourier, frequency, laplace]
+        planned: [Linear algebra essentials, Calculus essentials, Probability and Gaussians, Rotations and transforms, Differential equations, Optimization basics, Fourier and filtering, Information theory]
       - slug: electronics-and-embedded
         title: Electronics and Embedded
         description: "Circuits, microcontrollers and buses that run the robot underneath."
         keywords: [circuit, ohm, voltage, resistor, op amp, mosfet, microcontroller, mcu, stm32, arduino, esp32, gpio, interrupt, uart, i2c, spi, can bus, rtos, real time, battery, power]
         planned: [Circuit basics, Microcontrollers, Communication buses, Real-time systems]
+      - slug: programming
+        title: Programming
+        description: "Modern C++ and Python the way robot code actually uses them: fast, safe and real-time aware."
+        keywords: [c++, cpp, cplusplus, modern c++, cmake, compiler, linker, header, pointer, reference, smart pointer, unique_ptr, shared_ptr, raii, move semantics, template, class, polymorphism, virtual, lambda, std, stl, vector, iterator, optional, expected, exception, thread, mutex, atomic, lock free, ring buffer, sanitizer, clang tidy, gtest, profiling, cache, python, numpy, algorithms, data structures]
+        planned: [C++ compilation and CMake, C++ types and data layout, C++ containers and algorithms, C++ memory and ownership, C++ functions and error handling, C++ classes and templates, C++ concurrency, C++ tooling and performance, Python for robotics]
       - slug: robot-software
         title: Robot Software
         description: "ROS 2, simulation and the software that ties a robot together."

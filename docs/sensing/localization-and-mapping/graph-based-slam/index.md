@@ -4,6 +4,7 @@ title: "Graph-based SLAM"
 summary: "Write the robot's trajectory as a graph of poses linked by relative measurements, then solve one big least-squares problem. Loop closures pull the drifted path back into shape."
 difficulty: advanced
 status: draft
+order: 50
 prerequisites: ["slam", "scan-matching", "optimization-basics"]
 also_in: []
 tags: [slam, pose-graph, least-squares, gauss-newton, loop-closure, pythonrobotics]
@@ -14,7 +15,7 @@ added: 2026-12-20
 # Graph-based SLAM
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="advanced">●●●</span> advanced &nbsp;·&nbsp; **Before this:** [SLAM](../slam/index.md), [Scan matching: ICP and NDT](../scan-matching/index.md), <span class="kb-missing" title="not written yet">optimization basics</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="advanced">●●●</span> advanced &nbsp;·&nbsp; **Before this:** [SLAM](../slam/index.md), [Scan matching: ICP and NDT](../scan-matching/index.md), [Optimization basics](../../../foundations/mathematics/optimization-basics/index.md) &nbsp;·&nbsp; **Leads to:** [Factor graphs and MAP estimation](../factor-graphs/index.md)</p>
 
 <!-- /kb:meta -->
 
@@ -99,9 +100,19 @@ the odometry error is spread evenly over both edges.
 
 <p class="kb-credit">Algorithm adapted from <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/GraphBasedSLAM">PythonRobotics · SLAM/GraphBasedSLAM</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation.</p>
 
+!!! abstract "Go deeper in the SLAM Handbook"
+    **Chapter 1, Factor Graphs for SLAM**, §1.4 (Gauss-Newton, Levenberg-Marquardt, Dogleg) and §1.5
+    (sparsity), generalised here in [Factor graphs and MAP estimation](../factor-graphs/index.md).
+    Wrong loop closures are tackled in **Chapter 3** ([Outliers and robust SLAM](../robust-slam/index.md)),
+    pose-graph optimisation in a real lidar system in **Chapter 8**, §8.4.2, and solvers that can *prove*
+    their answer is globally optimal in **Chapter 6**.
+    [Open the book (PDF page 35)](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release/blob/main/main.pdf){ target="_blank" }
+
 ## Learn more
 
 <!-- kb:resources -->
 - :material-code-braces: [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) <span class="kb-summary">· Atsushi Sakai and contributors · code · free</span><br><span class="kb-summary">Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder.</span>
+- :material-bookshelf: [SLAM Handbook: From Localization and Mapping to Spatial Intelligence](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release) <span class="kb-summary">· Carlone, Kim, Barfoot, Cremers, Dellaert (eds.), Cambridge University Press · book · free</span><br><span class="kb-summary">The community reference on SLAM, free as a PDF. Factor graphs, Lie groups, robustness, dense maps, visual/lidar/radar/inertial SLAM and spatial AI. Each SLAM lesson here names the chapter to read next.</span>
+- :material-code-braces: [Awesome-SLAM](https://github.com/SilenceOverflow/Awesome-SLAM) <span class="kb-summary">· Youjie Xia and contributors · code · free</span><br><span class="kb-summary">Curated list of open-source SLAM systems (visual, visual-inertial, lidar, learning-based), datasets and tutorials on Lie groups, optimisation and calibration. Last updated 2021, so newer systems are missing.</span>
 
 <!-- /kb:resources -->

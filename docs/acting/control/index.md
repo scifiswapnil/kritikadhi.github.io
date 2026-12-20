@@ -54,4 +54,20 @@ hide: [toc]
 <span class="kb-role"><b>09</b>coming soon</span>
 <span class="kb-card-title">State-space models</span>
 </div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>10</b>coming soon</span>
+<span class="kb-card-title">Stability and Lyapunov</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>11</b>coming soon</span>
+<span class="kb-card-title">Computed-torque control</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>12</b>coming soon</span>
+<span class="kb-card-title">Force and impedance control</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>13</b>coming soon</span>
+<span class="kb-card-title">Flight control loops</span>
+</div>
 </div>

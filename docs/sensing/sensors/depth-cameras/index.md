@@ -15,7 +15,7 @@ added: 2026-12-20
 # Depth cameras
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Cameras](../cameras/index.md) &nbsp;·&nbsp; **Also in:** [Computer Vision](../../computer-vision/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Cameras](../cameras/index.md) &nbsp;·&nbsp; **Also in:** [Computer Vision](../../computer-vision/index.md) &nbsp;·&nbsp; **Leads to:** [Dense maps: TSDF and distance fields](../../localization-and-mapping/dense-mapping/index.md)</p>
 
 <!-- /kb:meta -->
 

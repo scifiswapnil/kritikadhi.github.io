@@ -4,7 +4,7 @@ title: "Force-torque sensors"
 summary: "How strain gauges and a Wheatstone bridge turn tiny stretches into force, what a 6-axis wrist sensor measures, how to read its datasheet (range, resolution, overload, crosstalk), and why you must subtract the tool's weight before using it for contact control."
 difficulty: intermediate
 status: complete
-prerequisites: []
+prerequisites: ["circuit-basics", "linear-algebra-essentials"]
 also_in: ["acting/control"]
 tags: [force torque sensor, ft sensor, load cell, strain gauge, wheatstone bridge, wrench, gravity compensation, admittance, impedance, joint torque]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Force-torque sensors
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Also in:** [Control](../../../acting/control/index.md) &nbsp;·&nbsp; **Leads to:** [Tactile sensors](../tactile-sensors/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Circuit basics](../../../foundations/electronics-and-embedded/circuit-basics/index.md), [Linear algebra essentials](../../../foundations/mathematics/linear-algebra-essentials/index.md) &nbsp;·&nbsp; **Also in:** [Control](../../../acting/control/index.md) &nbsp;·&nbsp; **Leads to:** [Tactile sensors](../tactile-sensors/index.md)</p>
 
 <!-- /kb:meta -->
 

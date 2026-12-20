@@ -4,6 +4,7 @@ title: "SLAM"
 summary: "Simultaneous localization and mapping: estimate where the robot is and where the landmarks are at the same time. EKF SLAM puts both in one state vector and lets their correlations do the work."
 difficulty: advanced
 status: draft
+order: 30
 prerequisites: ["extended-kalman-filter", "odometry"]
 also_in: []
 tags: [slam, ekf, landmarks, mapping, localization, pythonrobotics]
@@ -14,7 +15,7 @@ added: 2026-12-20
 # SLAM
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="advanced">●●●</span> advanced &nbsp;·&nbsp; **Before this:** [Extended Kalman filter](../../state-estimation/extended-kalman-filter/index.md), <span class="kb-missing" title="not written yet">odometry</span> &nbsp;·&nbsp; **Leads to:** [FastSLAM](../fastslam/index.md), [Graph-based SLAM](../graph-based-slam/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="advanced">●●●</span> advanced &nbsp;·&nbsp; **Before this:** [Extended Kalman filter](../../state-estimation/extended-kalman-filter/index.md), [Odometry](../odometry/index.md) &nbsp;·&nbsp; **Leads to:** [FastSLAM](../fastslam/index.md), [Graph-based SLAM](../graph-based-slam/index.md)</p>
 
 <!-- /kb:meta -->
 
@@ -98,9 +99,56 @@ $10^8$, which is why large-scale SLAM moved to [particle](../fastslam/index.md) 
 
 <p class="kb-credit">Algorithm and demo adapted from <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/EKFSLAM">PythonRobotics · SLAM/EKFSLAM</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation.</p>
 
+## The modern picture: front end and back end
+
+EKF SLAM shows the core idea, but today's systems are built differently. The SLAM Handbook describes a
+modern system in two halves:
+
+- the **front end** turns raw sensor data into compact measurements: [odometry](../odometry/index.md)
+  (keypoint tracks, lidar [scan matching](../scan-matching/index.md),
+  [preintegrated IMU motion](../imu-preintegration/index.md)) and **loop closures** from
+  [place recognition](../loop-closure/index.md);
+- the **back end** fuses all of them in one [factor graph](../factor-graphs/index.md) and solves for the
+  trajectory and map by sparse nonlinear least squares, instead of a filter.
+
+Landmark-based back ends keep the landmarks as variables (as here, and in
+[visual SLAM](../visual-slam/index.md)); pose-graph back ends keep only poses linked by relative
+measurements ([graph-based SLAM](../graph-based-slam/index.md)). On top of the trajectory sits the map
+the robot actually uses: [occupancy grids](../occupancy-grid-mapping/index.md) or
+[dense distance fields](../dense-mapping/index.md).
+
+### Map of the SLAM Handbook
+
+The free [SLAM Handbook](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release) (Carlone, Kim, Barfoot, Cremers, Dellaert, eds., Cambridge University
+Press, 2026) is the best single reference for going deeper. Here is where each part maps onto this site.
+
+| Handbook chapter | What it covers | Start here |
+|---|---|---|
+| Prelude I | what SLAM is, front end vs back end, history | this page |
+| 1 Factor graphs | MAP estimation, sparsity, elimination, iSAM | [Factor graphs and MAP estimation](../factor-graphs/index.md) |
+| 2 State representations | Lie groups, continuous-time trajectories | [Poses on manifolds](../poses-on-manifolds/index.md) |
+| 3 Outliers | RANSAC, PCM, robust losses, GNC | [Outliers and robust SLAM](../robust-slam/index.md) |
+| 4 Differentiable optimisation | gradients through a SLAM solver, for learning | Chapter 4 |
+| 5 Dense maps | occupancy, TSDF/ESDF, surfels, meshes | [Dense maps](../dense-mapping/index.md), [Occupancy grids](../occupancy-grid-mapping/index.md) |
+| 6 Certifiable solvers | provably optimal answers, accuracy limits | Chapter 6 |
+| 7 Visual SLAM | keypoints, bundle adjustment, direct methods | [Visual SLAM and bundle adjustment](../visual-slam/index.md) |
+| 8 LiDAR SLAM · 9 Radar SLAM | scan registration, odometry, place recognition | [Scan matching](../scan-matching/index.md), [Loop closure](../loop-closure/index.md) |
+| 10 Event cameras · 11 Inertial · 12 Leg odometry | other sensors as factors, IMU preintegration | [Odometry](../odometry/index.md), [IMU preintegration](../imu-preintegration/index.md) |
+| 13–18 Spatial AI | deep learning for SLAM, NeRF and Gaussian splatting, dynamic scenes, semantics and scene graphs, open-world maps | Chapters 13–18 |
+
+The handbook's text and figures are © Cambridge University Press; this site links to it and summarises
+ideas in its own words.
+
+!!! abstract "Go deeper in the SLAM Handbook"
+    **Part I Prelude** (Carlone, Kim, Barfoot, Cremers, Dellaert): §I.1 what SLAM is, §I.2 the anatomy of a
+    modern SLAM system, §I.3 where SLAM sits in a robot's autonomy stack, §I.4 its history.
+    [Open the book (PDF page 19)](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release/blob/main/main.pdf){ target="_blank" }
+
 ## Learn more
 
 <!-- kb:resources -->
 - :material-code-braces: [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) <span class="kb-summary">· Atsushi Sakai and contributors · code · free</span><br><span class="kb-summary">Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder.</span>
+- :material-bookshelf: [SLAM Handbook: From Localization and Mapping to Spatial Intelligence](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release) <span class="kb-summary">· Carlone, Kim, Barfoot, Cremers, Dellaert (eds.), Cambridge University Press · book · free</span><br><span class="kb-summary">The community reference on SLAM, free as a PDF. Factor graphs, Lie groups, robustness, dense maps, visual/lidar/radar/inertial SLAM and spatial AI. Each SLAM lesson here names the chapter to read next.</span>
+- :material-code-braces: [Awesome-SLAM](https://github.com/SilenceOverflow/Awesome-SLAM) <span class="kb-summary">· Youjie Xia and contributors · code · free</span><br><span class="kb-summary">Curated list of open-source SLAM systems (visual, visual-inertial, lidar, learning-based), datasets and tutorials on Lie groups, optimisation and calibration. Last updated 2021, so newer systems are missing.</span>
 
 <!-- /kb:resources -->

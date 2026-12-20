@@ -13,21 +13,27 @@ hide: [toc]
 
 <div class="kb-cards">
 <div class="kb-card">
-<span class="kb-role"><b>01</b>0 of 6 written</span>
-<span class="kb-card-title">Mathematics</span>
+<span class="kb-role"><b>01</b>8 of 8 written</span>
+<a class="kb-card-title" href="mathematics/">Mathematics</a>
 <span class="kb-pillar-desc">Linear algebra, probability, calculus and rotations, explained for robotics.</span>
-<span class="kb-chips kb-soon"><span>Linear algebra essentials</span><span>Probability and Gaussians</span><span>Differential equations</span><span>Optimization basics</span><span>Rotations and transforms</span><span>Fourier and filtering</span></span>
+<ul class="kb-topics"><li><a href="mathematics/linear-algebra-essentials/">Linear algebra essentials</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="mathematics/calculus-essentials/">Calculus essentials</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="mathematics/probability-and-gaussians/">Probability and Gaussians</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="mathematics/rotations-and-transforms/">Rotations and transforms</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="mathematics/differential-equations/">Differential equations</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="mathematics/optimization-basics/">Optimization basics</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="mathematics/fourier-and-filtering/">Fourier and filtering</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="mathematics/information-theory/">Information theory</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>02</b>0 of 4 written</span>
-<span class="kb-card-title">Electronics and Embedded</span>
+<span class="kb-role"><b>02</b>4 of 4 written</span>
+<a class="kb-card-title" href="electronics-and-embedded/">Electronics and Embedded</a>
 <span class="kb-pillar-desc">Circuits, microcontrollers and buses that run the robot underneath.</span>
-<span class="kb-chips kb-soon"><span>Circuit basics</span><span>Microcontrollers</span><span>Communication buses</span><span>Real-time systems</span></span>
+<ul class="kb-topics"><li><a href="electronics-and-embedded/circuit-basics/">Circuit basics</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="electronics-and-embedded/microcontrollers/">Microcontrollers</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="electronics-and-embedded/communication-buses/">Communication buses</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="electronics-and-embedded/real-time-systems/">Real-time systems</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>03</b>0 of 4 written</span>
-<span class="kb-card-title">Robot Software</span>
+<span class="kb-role"><b>03</b>9 of 9 written</span>
+<a class="kb-card-title" href="programming/">Programming</a>
+<span class="kb-pillar-desc">Modern C++ and Python the way robot code actually uses them: fast, safe and real-time aware.</span>
+<ul class="kb-topics"><li><a href="programming/c-plus-plus-compilation-and-cmake/">C++ compilation and CMake</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="programming/c-plus-plus-containers-and-algorithms/">C++ containers and algorithms</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="programming/c-plus-plus-types-and-data-layout/">C++ types and data layout</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="programming/python-for-robotics/">Python for robotics</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="programming/c-plus-plus-classes-and-templates/">C++ classes and templates</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="programming/c-plus-plus-functions-and-error-handling/">C++ functions and error handling</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="programming/c-plus-plus-memory-and-ownership/">C++ memory and ownership</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="programming/c-plus-plus-concurrency/">C++ concurrency</a><span class="kb-level" title="advanced">●●●</span></li><li><a href="programming/c-plus-plus-tooling-and-performance/">C++ tooling and performance</a><span class="kb-level" title="advanced">●●●</span></li></ul>
+</div>
+<div class="kb-card">
+<span class="kb-role"><b>04</b>4 of 4 written</span>
+<a class="kb-card-title" href="robot-software/">Robot Software</a>
 <span class="kb-pillar-desc">ROS 2, simulation and the software that ties a robot together.</span>
-<span class="kb-chips kb-soon"><span>ROS 2 basics</span><span>Navigation and manipulation stacks</span><span>Simulation</span><span>Accelerated robotics with GPUs</span></span>
+<ul class="kb-topics"><li><a href="robot-software/ros-2-basics/">ROS 2 basics</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="robot-software/navigation-and-manipulation-stacks/">Navigation and manipulation stacks</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="robot-software/simulation/">Simulation</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="robot-software/accelerated-robotics-with-gpus/">Accelerated robotics with GPUs</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
 </div>
 </div>

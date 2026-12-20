@@ -14,7 +14,7 @@ added: 2026-12-20
 # Point cloud sampling and normals
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Lidar and radar](../../sensors/lidar-and-radar/index.md), <span class="kb-missing" title="not written yet">linear algebra essentials</span> &nbsp;·&nbsp; **Leads to:** [Clustering and shape fitting for lidar](../lidar-object-fitting/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Lidar and radar](../../sensors/lidar-and-radar/index.md), [Linear algebra essentials](../../../foundations/mathematics/linear-algebra-essentials/index.md) &nbsp;·&nbsp; **Leads to:** [Clustering and shape fitting for lidar](../lidar-object-fitting/index.md)</p>
 
 <!-- /kb:meta -->
 

@@ -4,7 +4,7 @@ title: "LQR"
 summary: "The linear quadratic regulator picks the feedback gains that best trade off state error against control effort, by solving one Riccati equation. It balances an inverted pendulum and steers cars along paths."
 difficulty: intermediate
 status: draft
-prerequisites: ["state-space-models"]
+prerequisites: ["state-space-models", "linear-algebra-essentials"]
 also_in: []
 tags: [control, optimal-control, lqr, riccati, inverted-pendulum, pythonrobotics]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # LQR
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">state space models</span> &nbsp;·&nbsp; **Leads to:** [Model predictive control](../model-predictive-control/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">state space models</span>, [Linear algebra essentials](../../../foundations/mathematics/linear-algebra-essentials/index.md) &nbsp;·&nbsp; **Leads to:** [Model predictive control](../model-predictive-control/index.md)</p>
 
 <!-- /kb:meta -->
 

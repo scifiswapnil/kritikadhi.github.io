@@ -14,7 +14,7 @@ added: 2026-12-20
 # Forward kinematics
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">rotations and transforms</span> &nbsp;·&nbsp; **Leads to:** [Configuration space](../../../thinking/motion-planning/configuration-space/index.md), [Inverse kinematics](../inverse-kinematics/index.md), [Jacobians](../jacobians/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Rotations and transforms](../../../foundations/mathematics/rotations-and-transforms/index.md) &nbsp;·&nbsp; **Leads to:** [Configuration space](../../../thinking/motion-planning/configuration-space/index.md), [Inverse kinematics](../inverse-kinematics/index.md), [Jacobians](../jacobians/index.md)</p>
 
 <!-- /kb:meta -->
 

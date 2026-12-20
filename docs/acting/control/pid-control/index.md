@@ -4,7 +4,7 @@ title: "PID control"
 summary: "The workhorse feedback controller: push harder the further you are from the goal, remember past error, and brake as you approach."
 difficulty: beginner
 status: draft
-prerequisites: ["transfer-functions", "feedback-and-block-diagrams"]
+prerequisites: ["transfer-functions", "feedback-and-block-diagrams", "differential-equations"]
 also_in: []
 tags: [feedback, tuning]
 resources:
@@ -15,7 +15,7 @@ added: 2026-12-20
 # PID control
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">transfer functions</span>, <span class="kb-missing" title="not written yet">feedback and block diagrams</span> &nbsp;·&nbsp; **Leads to:** [Path tracking](../path-tracking/index.md), [Quadrotor dynamics](../../dynamics/quadrotor-dynamics/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">transfer functions</span>, <span class="kb-missing" title="not written yet">feedback and block diagrams</span>, [Differential equations](../../../foundations/mathematics/differential-equations/index.md) &nbsp;·&nbsp; **Leads to:** [Path tracking](../path-tracking/index.md), [Quadrotor dynamics](../../dynamics/quadrotor-dynamics/index.md)</p>
 
 <!-- /kb:meta -->
 

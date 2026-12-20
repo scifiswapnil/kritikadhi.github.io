@@ -134,3 +134,457 @@ resources:
     pillar: general
     note: "Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder."
     topics: [kalman-filter, extended-kalman-filter, sigma-point-kalman-filters, particle-filter, histogram-filter, sensor-fusion, occupancy-grid-mapping, scan-matching, slam, fastslam, graph-based-slam, point-cloud-processing, lidar-object-fitting, configuration-space, a-star-search, dynamic-replanning, hybrid-a-star, rrt, roadmap-planners, potential-fields, local-planners, coverage-path-planning, trajectory-generation, splines-and-curves, dubins-and-reeds-shepp-paths, frenet-optimal-trajectory, state-machines-and-behaviour-trees, dynamic-movement-primitives, forward-kinematics, inverse-kinematics, jacobians, mobile-robot-kinematics, bicycle-model, quadrotor-dynamics, bipedal-walking, lqr, model-predictive-control, path-tracking, rocket-powered-landing]
+
+  - id: slam-handbook
+    title: "SLAM Handbook: From Localization and Mapping to Spatial Intelligence"
+    by: Carlone, Kim, Barfoot, Cremers, Dellaert (eds.), Cambridge University Press
+    url: https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release
+    kind: book
+    free: true
+    pillar: sensing
+    note: The community reference on SLAM, free as a PDF. Factor graphs, Lie groups, robustness, dense maps, visual/lidar/radar/inertial SLAM and spatial AI. Each SLAM lesson here names the chapter to read next.
+    topics: [slam, fastslam, graph-based-slam, factor-graphs, poses-on-manifolds, robust-slam, occupancy-grid-mapping, dense-mapping, scan-matching, visual-slam, odometry, loop-closure, imu-preintegration]
+
+  - id: awesome-slam
+    title: Awesome-SLAM
+    by: Youjie Xia and contributors
+    url: https://github.com/SilenceOverflow/Awesome-SLAM
+    kind: code
+    free: true
+    pillar: sensing
+    note: Curated list of open-source SLAM systems (visual, visual-inertial, lidar, learning-based), datasets and tutorials on Lie groups, optimisation and calibration. Last updated 2021, so newer systems are missing.
+    topics: [slam, graph-based-slam, factor-graphs, poses-on-manifolds, robust-slam, dense-mapping, scan-matching, visual-slam, odometry, loop-closure, imu-preintegration]
+
+  - id: robotics-cpp-notes
+    title: Robotics C++ Notes
+    by: arjunskumar
+    url: https://github.com/arjunskumar/Robotics_CPP_Notes
+    kind: course
+    free: true
+    pillar: foundations
+    note: "Modern C++17/20/23 for robotics engineers in 16 modules, from compilation to lock-free concurrency, with a multi-threaded sensor-pipeline capstone. The outline Kritikadhi's C++ lessons follow; go here for the deep study."
+    topics: [c-plus-plus-compilation-and-cmake, c-plus-plus-types-and-data-layout, c-plus-plus-containers-and-algorithms, c-plus-plus-memory-and-ownership, c-plus-plus-functions-and-error-handling, c-plus-plus-classes-and-templates, c-plus-plus-concurrency, c-plus-plus-tooling-and-performance]
+
+  - id: cppreference
+    title: cppreference.com
+    by: community
+    url: https://en.cppreference.com/w/cpp
+    kind: docs
+    free: true
+    pillar: foundations
+    note: The reference for the C++ language and standard library, with which standard each feature arrived in.
+    topics: [c-plus-plus-compilation-and-cmake, c-plus-plus-types-and-data-layout, c-plus-plus-containers-and-algorithms, c-plus-plus-memory-and-ownership, c-plus-plus-functions-and-error-handling, c-plus-plus-classes-and-templates, c-plus-plus-concurrency, c-plus-plus-tooling-and-performance]
+
+  - id: cpp-core-guidelines
+    title: C++ Core Guidelines
+    by: Bjarne Stroustrup and Herb Sutter
+    url: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
+    kind: docs
+    free: true
+    pillar: foundations
+    note: Rules for safe, modern C++ (ownership, interfaces, concurrency) that clang-tidy can check for you.
+    topics: [c-plus-plus-memory-and-ownership, c-plus-plus-functions-and-error-handling, c-plus-plus-classes-and-templates, c-plus-plus-concurrency, c-plus-plus-tooling-and-performance]
+
+  - id: cmake-tutorial
+    title: CMake tutorial
+    by: Kitware
+    url: https://cmake.org/cmake/help/latest/guide/tutorial/index.html
+    kind: docs
+    free: true
+    pillar: foundations
+    note: The official step-by-step guide to modern, target-based CMake.
+    topics: [c-plus-plus-compilation-and-cmake]
+
+  # --- Foundations: mathematics -------------------------------------------
+  - id: essence-of-linear-algebra
+    title: Essence of linear algebra
+    by: 3Blue1Brown (Grant Sanderson)
+    url: https://www.3blue1brown.com/topics/linear-algebra
+    kind: video
+    free: true
+    pillar: foundations
+    note: Short animated videos that make matrices, determinants and eigenvectors feel geometric.
+    topics: [linear-algebra-essentials]
+
+  - id: mit-1806
+    title: "MIT 18.06: Linear Algebra"
+    by: Gilbert Strang, MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+    kind: course
+    free: true
+    pillar: foundations
+    note: The classic full course, with lectures, notes and problem sets.
+    topics: [linear-algebra-essentials]
+
+  - id: vmls-book
+    title: Introduction to Applied Linear Algebra (VMLS)
+    by: Stephen Boyd and Lieven Vandenberghe
+    url: https://web.stanford.edu/~boyd/vmls/
+    kind: book
+    free: true
+    pillar: foundations
+    note: Vectors, matrices and least squares with applications; free PDF and Python companion.
+    topics: [linear-algebra-essentials, optimization-basics]
+
+  - id: essence-of-calculus
+    title: Essence of calculus
+    by: 3Blue1Brown (Grant Sanderson)
+    url: https://www.3blue1brown.com/topics/calculus
+    kind: video
+    free: true
+    pillar: foundations
+    note: Derivatives, integrals and Taylor series explained visually.
+    topics: [calculus-essentials]
+
+  - id: mit-1801
+    title: "MIT 18.01SC: Single Variable Calculus"
+    by: MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+    kind: course
+    free: true
+    pillar: foundations
+    note: A complete self-study calculus course.
+    topics: [calculus-essentials]
+
+  - id: seeing-theory
+    title: Seeing Theory
+    by: Brown University
+    url: https://seeing-theory.brown.edu/
+    kind: course
+    free: true
+    pillar: foundations
+    note: An interactive visual introduction to probability and statistics.
+    topics: [probability-and-gaussians]
+
+  - id: probabilistic-robotics
+    title: Probabilistic Robotics
+    by: Sebastian Thrun, Wolfram Burgard and Dieter Fox
+    url: http://www.probabilistic-robotics.org/
+    kind: book
+    free: false
+    pillar: foundations
+    note: The standard reference for Bayes filters, localization and mapping.
+    topics: [probability-and-gaussians, information-theory, histogram-filter, particle-filter, occupancy-grid-mapping]
+
+  - id: modern-robotics
+    title: "Modern Robotics: Mechanics, Planning, and Control"
+    by: Kevin Lynch and Frank Park
+    url: https://hades.mech.northwestern.edu/index.php/Modern_Robotics
+    kind: book
+    free: true
+    pillar: foundations
+    note: Rigid-body motion with screw theory and exponential coordinates; free book and videos.
+    topics: [rotations-and-transforms]
+
+  - id: micro-lie-theory
+    title: A micro Lie theory for state estimation in robotics
+    by: Joan Solà, Jérémie Deray and Dinesh Atchuthan
+    url: https://arxiv.org/abs/1812.01537
+    kind: paper
+    free: true
+    pillar: foundations
+    note: The short, practical guide to SO(3), SE(3), exp/log maps and Jacobians on manifolds.
+    topics: [rotations-and-transforms, poses-on-manifolds]
+
+  - id: mit-1803
+    title: "MIT 18.03SC: Differential Equations"
+    by: MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/
+    kind: course
+    free: true
+    pillar: foundations
+    note: First- and second-order ODEs, linear systems and Laplace transforms.
+    topics: [differential-equations]
+
+  - id: boyd-convex-optimization
+    title: Convex Optimization
+    by: Stephen Boyd and Lieven Vandenberghe
+    url: https://web.stanford.edu/~boyd/cvxbook/
+    kind: book
+    free: true
+    pillar: foundations
+    note: The standard text on convex problems, duality and interior-point methods; free PDF.
+    topics: [optimization-basics]
+
+  - id: nocedal-wright
+    title: Numerical Optimization
+    by: Jorge Nocedal and Stephen Wright
+    url: https://link.springer.com/book/10.1007/978-0-387-40065-5
+    kind: book
+    free: false
+    pillar: foundations
+    note: Line search, trust regions, Gauss-Newton, quasi-Newton and constrained solvers in depth.
+    topics: [optimization-basics]
+
+  - id: ceres-solver-docs
+    title: Ceres Solver
+    by: Google
+    url: http://ceres-solver.org/
+    kind: tool
+    free: true
+    pillar: foundations
+    note: The nonlinear least-squares library behind many SLAM and calibration systems; good tutorials.
+    topics: [optimization-basics]
+
+  - id: dsp-guide
+    title: The Scientist and Engineer's Guide to Digital Signal Processing
+    by: Steven W. Smith
+    url: https://www.dspguide.com/
+    kind: book
+    free: true
+    pillar: foundations
+    note: Sampling, convolution, Fourier transforms and digital filters, written for practitioners.
+    topics: [fourier-and-filtering]
+
+  - id: but-what-is-fourier
+    title: But what is the Fourier Transform? A visual introduction
+    by: 3Blue1Brown (Grant Sanderson)
+    url: https://www.youtube.com/watch?v=spUNpyF58BY
+    kind: video
+    free: true
+    pillar: foundations
+    note: The intuition behind frequency decomposition in twenty minutes.
+    topics: [fourier-and-filtering]
+
+  - id: visual-information-theory
+    title: Visual Information Theory
+    by: Christopher Olah
+    url: https://colah.github.io/posts/2015-09-Visual-Information/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: Entropy, cross-entropy, KL divergence and mutual information drawn as pictures.
+    topics: [information-theory]
+
+  - id: mackay-information-theory
+    title: Information Theory, Inference, and Learning Algorithms
+    by: David MacKay
+    url: https://www.inference.org.uk/itprnn/book.html
+    kind: book
+    free: true
+    pillar: foundations
+    note: The classic that ties information theory to Bayesian inference and learning; free PDF.
+    topics: [information-theory]
+
+  # --- Foundations: electronics and embedded --------------------------------
+  - id: art-of-electronics
+    title: The Art of Electronics
+    by: Paul Horowitz and Winfield Hill
+    url: https://artofelectronics.net/
+    kind: book
+    free: false
+    pillar: foundations
+    note: The practical bible of analog and digital circuit design.
+    topics: [circuit-basics]
+
+  - id: learn-sparkfun-electronics
+    title: SparkFun tutorials
+    by: SparkFun
+    url: https://learn.sparkfun.com/tutorials
+    kind: course
+    free: true
+    pillar: foundations
+    note: Beginner-friendly hands-on tutorials on voltage, resistors, sensors, motors and soldering.
+    topics: [circuit-basics, microcontrollers]
+
+  - id: all-about-circuits
+    title: All About Circuits textbook
+    by: All About Circuits
+    url: https://www.allaboutcircuits.com/textbook/
+    kind: book
+    free: true
+    pillar: foundations
+    note: A free online textbook from DC circuits to semiconductors and digital logic.
+    topics: [circuit-basics]
+
+  - id: zephyr-docs
+    title: Zephyr RTOS documentation
+    by: Zephyr Project
+    url: https://docs.zephyrproject.org/latest/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: An open real-time OS for microcontrollers, with drivers for hundreds of boards.
+    topics: [microcontrollers, real-time-systems]
+
+  - id: micro-ros-docs
+    title: micro-ROS
+    by: micro-ROS project
+    url: https://micro.ros.org/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: ROS 2 on microcontrollers, so firmware can publish and subscribe directly.
+    topics: [microcontrollers, ros-2-basics]
+
+  - id: sparkfun-serial-tutorials
+    title: Serial communication tutorials (UART, I2C, SPI)
+    by: SparkFun
+    url: https://learn.sparkfun.com/tutorials/serial-communication
+    kind: docs
+    free: true
+    pillar: foundations
+    note: Clear explanations of the common embedded serial buses, with timing diagrams.
+    topics: [communication-buses]
+
+  - id: can-bus-explained
+    title: CAN bus explained, a simple intro
+    by: CSS Electronics
+    url: https://www.csselectronics.com/pages/can-bus-simple-intro-tutorial
+    kind: docs
+    free: true
+    pillar: foundations
+    note: Frames, arbitration, bit rates and CAN FD in one page.
+    topics: [communication-buses]
+
+  - id: freertos-docs
+    title: FreeRTOS
+    by: FreeRTOS / AWS
+    url: https://www.freertos.org/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: The most widely used microcontroller RTOS, with tasks, queues, semaphores and priorities.
+    topics: [real-time-systems, microcontrollers]
+
+  - id: linux-rt-docs
+    title: Real-time Linux (PREEMPT_RT)
+    by: Linux Foundation
+    url: https://wiki.linuxfoundation.org/realtime/start
+    kind: docs
+    free: true
+    pillar: foundations
+    note: How the PREEMPT_RT patch makes Linux suitable for real-time control.
+    topics: [real-time-systems]
+
+  - id: ros2-realtime-docs
+    title: ROS 2 real-time working group
+    by: ROS Real-Time Working Group
+    url: https://ros-realtime.github.io/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: Guides and tools for real-time ROS 2 systems.
+    topics: [real-time-systems]
+
+  # --- Foundations: robot software -----------------------------------------
+  - id: ros-rep-103
+    title: "REP 103: Standard units of measure and coordinate conventions"
+    by: Open Robotics
+    url: https://www.ros.org/reps/rep-0103.html
+    kind: docs
+    free: true
+    pillar: foundations
+    note: SI units and the x-forward, y-left, z-up convention used across ROS.
+    topics: [ros-2-basics, rotations-and-transforms]
+
+  - id: ros-rep-105
+    title: "REP 105: Coordinate frames for mobile platforms"
+    by: Open Robotics
+    url: https://www.ros.org/reps/rep-0105.html
+    kind: docs
+    free: true
+    pillar: foundations
+    note: What map, odom and base_link mean and who publishes each transform.
+    topics: [ros-2-basics]
+
+  - id: articulated-robotics
+    title: Articulated Robotics
+    by: Josh Newans
+    url: https://articulatedrobotics.xyz/
+    kind: course
+    free: true
+    pillar: foundations
+    note: Friendly tutorials and videos for building a real ROS 2 robot from scratch.
+    topics: [ros-2-basics]
+
+  - id: ros2-control-docs
+    title: ros2_control
+    by: ros-controls
+    url: https://control.ros.org/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: The framework that connects controllers to robot hardware in ROS 2.
+    topics: [navigation-and-manipulation-stacks]
+
+  - id: gazebo-docs
+    title: Gazebo documentation
+    by: Open Robotics
+    url: https://gazebosim.org/docs
+    kind: docs
+    free: true
+    pillar: foundations
+    note: The open-source robot simulator most used with ROS 2.
+    topics: [simulation]
+
+  - id: mujoco-docs
+    title: MuJoCo documentation
+    by: Google DeepMind
+    url: https://mujoco.readthedocs.io/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: A fast, accurate physics engine for contact-rich control and learning.
+    topics: [simulation]
+
+  - id: isaac-sim-docs
+    title: Isaac Sim
+    by: NVIDIA
+    url: https://developer.nvidia.com/isaac/sim
+    kind: tool
+    free: true
+    pillar: foundations
+    note: GPU-accelerated, photorealistic robot simulation built on Omniverse.
+    topics: [simulation]
+
+  - id: cuda-programming-guide
+    title: CUDA C++ Programming Guide
+    by: NVIDIA
+    url: https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: Threads, blocks, memory hierarchy and how to write fast GPU kernels.
+    topics: [accelerated-robotics-with-gpus]
+
+  - id: isaac-ros-docs
+    title: Isaac ROS
+    by: NVIDIA
+    url: https://nvidia-isaac-ros.github.io/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: GPU-accelerated ROS 2 packages for perception, SLAM and navigation on Jetson.
+    topics: [accelerated-robotics-with-gpus]
+
+  # --- Foundations: programming --------------------------------------------
+  - id: the-algorithms-python
+    title: TheAlgorithms/Python
+    by: The Algorithms community
+    url: https://github.com/TheAlgorithms/Python
+    kind: code
+    free: true
+    pillar: foundations
+    note: Thousands of readable, tested algorithm implementations; the Python lesson maps the robotics-relevant files.
+    topics: [python-for-robotics]
+
+  - id: numpy-docs
+    title: NumPy documentation
+    by: NumPy
+    url: https://numpy.org/doc/stable/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: Arrays, broadcasting and linear algebra; start with the absolute beginner's guide.
+    topics: [python-for-robotics]
+
+  - id: scipy-docs
+    title: SciPy documentation
+    by: SciPy
+    url: https://docs.scipy.org/doc/scipy/
+    kind: docs
+    free: true
+    pillar: foundations
+    note: Rotations, spatial trees, optimisation, integration, signal processing and sparse solvers.
+    topics: [python-for-robotics]

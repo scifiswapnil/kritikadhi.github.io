@@ -26,7 +26,8 @@ docs/assets/widgets/*.js         interactive widgets shared by any page
 docs/catalog.json                generated, machine-readable index of every topic
 ```
 
-The site has three pillars, **Sensing** (input), **Thinking** (processing) and **Acting** (output), plus
+The site has three pillars, **Sensing** (input), **Thinking** (processing) and **Acting** (output), with
+**Intelligence** (machine learning and AI) as a layer above that learns from and feeds all three, plus
 **Foundations** for prerequisites like maths and electronics. Each pillar is split into a few sections.
 
 Each topic has **exactly one home folder**. If it matters to another pillar too, list it in `also_in` and

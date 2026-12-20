@@ -14,7 +14,7 @@ added: 2026-12-20
 # Model predictive control
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="advanced">●●●</span> advanced &nbsp;·&nbsp; **Before this:** [LQR](../lqr/index.md), <span class="kb-missing" title="not written yet">optimization basics</span> &nbsp;·&nbsp; **Leads to:** [Rocket landing with trajectory optimisation](../rocket-powered-landing/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="advanced">●●●</span> advanced &nbsp;·&nbsp; **Before this:** [LQR](../lqr/index.md), [Optimization basics](../../../foundations/mathematics/optimization-basics/index.md) &nbsp;·&nbsp; **Leads to:** [Rocket landing with trajectory optimisation](../rocket-powered-landing/index.md)</p>
 
 <!-- /kb:meta -->
 

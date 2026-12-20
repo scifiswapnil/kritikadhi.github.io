@@ -14,7 +14,7 @@ added: 2026-12-20
 # Trajectory generation: polynomials and optimisation
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">optimization basics</span> &nbsp;·&nbsp; **Leads to:** [Frenet optimal trajectory](../frenet-optimal-trajectory/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Optimization basics](../../../foundations/mathematics/optimization-basics/index.md) &nbsp;·&nbsp; **Leads to:** [Frenet optimal trajectory](../frenet-optimal-trajectory/index.md)</p>
 
 <!-- /kb:meta -->
 

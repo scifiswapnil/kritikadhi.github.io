@@ -4,6 +4,7 @@ title: "Occupancy grid mapping"
 summary: "Turn lidar scans into a map: split the world into cells and let every beam vote, free along its length and occupied where it hits, using log-odds so the votes simply add up."
 difficulty: beginner
 status: draft
+order: 10
 prerequisites: ["lidar-and-radar", "probability-and-gaussians"]
 also_in: []
 tags: [mapping, lidar, grid-map, log-odds, distance-map, pythonrobotics]
@@ -14,7 +15,7 @@ added: 2026-12-20
 # Occupancy grid mapping
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Lidar and radar](../../sensors/lidar-and-radar/index.md), <span class="kb-missing" title="not written yet">probability and gaussians</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Lidar and radar](../../sensors/lidar-and-radar/index.md), [Probability and Gaussians](../../../foundations/mathematics/probability-and-gaussians/index.md) &nbsp;·&nbsp; **Leads to:** [Dense maps: TSDF and distance fields](../dense-mapping/index.md)</p>
 
 <!-- /kb:meta -->
 
@@ -100,9 +101,17 @@ it to $\ell = 1.9$, $p = 0.87$: the cell remembers the majority.
 
 <p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/lidar_to_grid_map">lidar_to_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/ray_casting_grid_map">ray_casting_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/gaussian_grid_map">gaussian_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/grid_map_lib">grid_map_lib</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/DistanceMap">DistanceMap</a> by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations.</p>
 
+!!! abstract "Go deeper in the SLAM Handbook"
+    **Chapter 5, Dense Map Representations**, §5.2.1 (occupancy maps and the log-odds update) and §5.2.3
+    (when to prefer occupancy over distance fields). Next lesson here:
+    [Dense maps: TSDF and distance fields](../dense-mapping/index.md).
+    [Open the book (PDF page 139)](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release/blob/main/main.pdf){ target="_blank" }
+
 ## Learn more
 
 <!-- kb:resources -->
 - :material-code-braces: [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) <span class="kb-summary">· Atsushi Sakai and contributors · code · free</span><br><span class="kb-summary">Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder.</span>
+- :material-bookshelf: [SLAM Handbook: From Localization and Mapping to Spatial Intelligence](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release) <span class="kb-summary">· Carlone, Kim, Barfoot, Cremers, Dellaert (eds.), Cambridge University Press · book · free</span><br><span class="kb-summary">The community reference on SLAM, free as a PDF. Factor graphs, Lie groups, robustness, dense maps, visual/lidar/radar/inertial SLAM and spatial AI. Each SLAM lesson here names the chapter to read next.</span>
+- :material-bookshelf: [Probabilistic Robotics](http://www.probabilistic-robotics.org/) <span class="kb-summary">· Sebastian Thrun, Wolfram Burgard and Dieter Fox · book</span><br><span class="kb-summary">The standard reference for Bayes filters, localization and mapping.</span>
 
 <!-- /kb:resources -->

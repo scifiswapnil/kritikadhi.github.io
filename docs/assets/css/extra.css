@@ -151,6 +151,59 @@ body:has(.kb-house) .md-main {
 }
 @media (prefers-reduced-motion: reduce) { .kb-wire i { animation: none; display: none; } .kb-pillar { transition: none; } }
 
+/* Intelligence layer: a wide block above the loop that trades data with every pillar.
+   Grid columns: pillar, wire, pillar, wire, pillar, return path. */
+.kb-cycle { --kb-ret: 2.6rem; display: grid; grid-template-columns: 1fr 2.2rem 1fr 2.2rem 1fr var(--kb-ret);
+  grid-template-rows: auto 3.2rem auto; align-items: stretch;
+  margin-right: calc(-1 * var(--kb-ret)); /* the return path hangs outside so the blocks line up with Foundations */ }
+.kb-cycle > .kb-pillar:not(.kb-intel) { grid-row: 3; }
+.kb-cycle > .kb-wire { grid-row: 3; }
+.kb-intel { grid-row: 1; grid-column: 1 / 6; text-align: center; align-items: center;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--kb-cyan) 8%, var(--kb-card)), color-mix(in srgb, var(--kb-violet) 10%, var(--kb-card))); }
+.kb-intel .kb-pillar-title { background: linear-gradient(90deg, var(--kb-cyan), var(--kb-violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kb-intel .kb-role b { color: var(--kb-violet); }
+.kb-intel .kb-pillar-desc { max-width: 38rem; }
+.kb-intel .kb-chips { justify-content: center; }
+.kb-intel:hover { border-color: color-mix(in srgb, var(--kb-violet) 60%, transparent);
+  box-shadow: 0 10px 40px -12px color-mix(in srgb, var(--kb-violet) 45%, transparent); }
+
+/* two-way links between Intelligence and each pillar */
+.kb-link { grid-row: 2; position: relative; justify-self: center; width: 2px;
+  background: repeating-linear-gradient(180deg, var(--md-default-fg-color--lighter) 0 4px, transparent 4px 8px); }
+.kb-link::before, .kb-link::after { content: ""; position: absolute; left: -5px; border: 6px solid transparent; }
+.kb-link::before { top: -1px; border-bottom: 7px solid var(--md-default-fg-color--lighter); border-top: 0; }
+.kb-link::after { bottom: -1px; border-top: 7px solid var(--md-default-fg-color--lighter); border-bottom: 0; }
+.kb-link em { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); white-space: nowrap; font-style: normal;
+  font-family: var(--md-code-font-family); font-size: .56rem; letter-spacing: .08em; color: var(--md-default-fg-color--lighter); }
+.kb-link i { position: absolute; left: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--kb-violet);
+  box-shadow: 0 0 10px var(--kb-violet); animation: kb-updown 3s ease-in-out infinite alternate; }
+@keyframes kb-updown { from { top: 0; } to { top: calc(100% - 6px); } }
+
+/* return path: out of Acting's right side, up the edge, back into Intelligence */
+.kb-return { grid-column: 6; position: relative; pointer-events: none; }
+.kb-return-up { grid-row: 1 / 3; margin-top: 2.2rem; border: 2px dashed var(--md-default-fg-color--lightest); border-left: 0; border-bottom: 0;
+  border-radius: 0 1rem 0 0; margin-right: .6rem; }
+.kb-return-up::before { content: ""; position: absolute; left: -2px; top: -7px; border: 6px solid transparent;
+  border-right: 8px solid var(--md-default-fg-color--lighter); border-left: 0; }
+.kb-return-up em { position: absolute; right: -.55rem; top: 55%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+  font-style: normal; background: var(--md-default-bg-color); padding: .4rem 0; white-space: nowrap;
+  font-family: var(--md-code-font-family); font-size: .56rem; letter-spacing: .08em; color: var(--md-default-fg-color--lighter); }
+.kb-return-out { grid-row: 3; height: 2.2rem; border: 2px dashed var(--md-default-fg-color--lightest); border-left: 0; border-top: 0;
+  border-radius: 0 0 1rem 0; margin-right: .6rem; }
+.kb-cycle-note { text-align: center; margin: .9rem auto 0; max-width: 36rem; font-family: var(--md-code-font-family);
+  font-size: .58rem; letter-spacing: .06em; color: var(--md-default-fg-color--lighter); }
+
+@media (max-width: 50rem) {
+  .kb-cycle { display: flex; flex-direction: column; margin-right: 0; }
+  .kb-link { height: 2.4rem; align-self: center; }
+  .kb-link ~ .kb-link { display: none; }
+  .kb-link em { font-size: 0; }
+  .kb-link em::after { content: "learns from and feeds every block"; font-size: .56rem; }
+  .kb-return { display: none; }
+}
+@media (min-width: 50rem) and (max-width: 64rem) { .kb-cycle { margin-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .kb-link i { animation: none; display: none; } }
+
 /* ---------- pillar + section pages ---------- */
 .kb-lead { font-size: .95rem; color: var(--md-default-fg-color--light); max-width: 40rem; }
 .md-typeset ul:not(.kb-topics) li:has(> a + .kb-level) { list-style: none; margin-left: 0; padding: .55rem .8rem; border: 1px solid var(--kb-line);

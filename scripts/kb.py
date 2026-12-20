@@ -315,17 +315,42 @@ def pillar_card(a: dict, num: str, cls: str = "kb-pillar") -> list[str]:
 
 
 def render_dashboard(areas: list[dict], topics: list[dict], areas_by: dict) -> str:
-    """Block diagram: Sensing -> Thinking -> Acting with a feedback loop, standing on a Foundations slab."""
-    pillars = [a for a in areas if not a.get("base")]
+    """Block diagram: Sensing -> Thinking -> Acting, with an Intelligence layer above that trades data
+    with every block. Acting's output (the world's response) returns up to Intelligence, and the whole
+    thing stands on a Foundations slab. `top: true` areas form the layer, `base: true` areas the slab;
+    a top area's `connects:` maps each pillar slug to the label on its link."""
+    pillars = [a for a in areas if not a.get("base") and not a.get("top")]
+    tops = [a for a in areas if a.get("top")]
     base = [a for a in areas if a.get("base")]
-    out = ["", '<div class="kb-house">', '<div class="kb-loop">']
-    for i, a in enumerate(pillars):
-        out += pillar_card(a, f"{i + 1:02d}")
-        if i < len(pillars) - 1:
-            out.append('<span class="kb-wire" aria-hidden="true"><i></i></span>')
-    out.append("</div>")
-    if len(pillars) > 1:
-        out.append('<div class="kb-feedback" aria-hidden="true"><span>the world responds, and the loop starts again</span></div>')
+    out = ["", '<div class="kb-house">']
+    if tops:
+        out.append(f'<div class="kb-cycle" style="--kb-n:{len(pillars)}">')
+        for a in tops:
+            out += pillar_card(a, pillar_number(a, areas), "kb-pillar kb-intel")
+        links = {}
+        for a in tops:
+            links.update(a.get("connects") or {})
+        for i, a in enumerate(pillars):
+            label = esc(links.get(a["slug"], ""))
+            out.append(f'<span class="kb-link" style="grid-column:{2 * i + 1}" aria-hidden="true"><i></i><em>{label}</em></span>')
+        for i, a in enumerate(pillars):
+            out += pillar_card(a, f"{i + 1:02d}")
+            if i < len(pillars) - 1:
+                out.append('<span class="kb-wire" aria-hidden="true"><i></i></span>')
+        out += ['<span class="kb-return kb-return-up" aria-hidden="true"><em>the world responds</em></span>',
+                '<span class="kb-return kb-return-out" aria-hidden="true"></span>',
+                "</div>",
+                '<p class="kb-cycle-note">What happens after acting flows back up to Intelligence, '
+                "which feeds every block, and the loop starts again.</p>"]
+    else:
+        out.append('<div class="kb-loop">')
+        for i, a in enumerate(pillars):
+            out += pillar_card(a, f"{i + 1:02d}")
+            if i < len(pillars) - 1:
+                out.append('<span class="kb-wire" aria-hidden="true"><i></i></span>')
+        out.append("</div>")
+        if len(pillars) > 1:
+            out.append('<div class="kb-feedback" aria-hidden="true"><span>the world responds, and the loop starts again</span></div>')
     for a in base:
         out += pillar_card(a, "00", "kb-pillar kb-foundation")
     out += ["</div>", ""]

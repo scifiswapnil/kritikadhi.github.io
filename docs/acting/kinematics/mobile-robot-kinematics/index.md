@@ -14,7 +14,7 @@ added: 2026-12-20
 # Mobile robot kinematics
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">rotations and transforms</span> &nbsp;·&nbsp; **Leads to:** [Bicycle model](../../dynamics/bicycle-model/index.md), [Dubins and Reeds-Shepp paths](../../../thinking/motion-planning/dubins-and-reeds-shepp-paths/index.md), [Dynamic window approach and elastic bands](../../../thinking/motion-planning/local-planners/index.md), [Extended Kalman filter](../../../sensing/state-estimation/extended-kalman-filter/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Rotations and transforms](../../../foundations/mathematics/rotations-and-transforms/index.md) &nbsp;·&nbsp; **Leads to:** [Odometry](../../../sensing/localization-and-mapping/odometry/index.md), [Bicycle model](../../dynamics/bicycle-model/index.md), [Dubins and Reeds-Shepp paths](../../../thinking/motion-planning/dubins-and-reeds-shepp-paths/index.md), [Dynamic window approach and elastic bands](../../../thinking/motion-planning/local-planners/index.md), [Extended Kalman filter](../../../sensing/state-estimation/extended-kalman-filter/index.md)</p>
 
 <!-- /kb:meta -->
 

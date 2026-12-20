@@ -13,30 +13,31 @@ hide: [toc]
 
 <div class="kb-cards">
 <div class="kb-card">
-<span class="kb-role"><b>01</b>4 of 4 written</span>
+<span class="kb-role"><b>01</b>4 of 6 written</span>
 <a class="kb-card-title" href="kinematics/">Kinematics</a>
 <span class="kb-pillar-desc">The geometry of motion: where joints and wheels put the robot, ignoring forces.</span>
 <ul class="kb-topics"><li><a href="kinematics/forward-kinematics/">Forward kinematics</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="kinematics/mobile-robot-kinematics/">Mobile robot kinematics</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="kinematics/inverse-kinematics/">Inverse kinematics</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="kinematics/jacobians/">Jacobians</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
+<span class="kb-chips kb-soon"><span>Singularities and manipulability</span><span>Statics and the Jacobian transpose</span></span>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>02</b>3 of 5 written</span>
+<span class="kb-role"><b>02</b>3 of 8 written</span>
 <a class="kb-card-title" href="dynamics/">Dynamics of Robots and Vehicles</a>
 <span class="kb-pillar-desc">Forces, torques and inertia: why robots and vehicles move the way they do.</span>
 <ul class="kb-topics"><li><a href="dynamics/bicycle-model/">Bicycle model</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="dynamics/bipedal-walking/">Bipedal walking with the inverted pendulum</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="dynamics/quadrotor-dynamics/">Quadrotor dynamics</a><span class="kb-level" title="intermediate">●●○</span></li></ul>
-<span class="kb-chips kb-soon"><span>Rigid body dynamics</span><span>Tire models</span></span>
+<span class="kb-chips kb-soon"><span>Rigid body dynamics</span><span>Manipulator dynamics</span><span>Tire models</span><span>Longitudinal vehicle dynamics</span><span>Fixed-wing flight dynamics</span></span>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>03</b>5 of 8 written</span>
+<span class="kb-role"><b>03</b>5 of 12 written</span>
 <a class="kb-card-title" href="control/">Control</a>
 <span class="kb-pillar-desc">Feedback that keeps a robot on track despite disturbances and model errors.</span>
 <ul class="kb-topics"><li><a href="control/pid-control/">PID control</a><span class="kb-level" title="beginner">●○○</span></li><li><a href="control/lqr/">LQR</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="control/path-tracking/">Path tracking</a><span class="kb-level" title="intermediate">●●○</span></li><li><a href="control/model-predictive-control/">Model predictive control</a><span class="kb-level" title="advanced">●●●</span></li><li><a href="control/rocket-powered-landing/">Rocket landing with trajectory optimisation</a><span class="kb-level" title="advanced">●●●</span></li></ul>
-<span class="kb-chips kb-soon"><span>Transfer functions</span><span>Feedback and block diagrams</span><span>State-space models</span></span>
+<span class="kb-chips kb-soon"><span>Transfer functions</span><span>Feedback and block diagrams</span><span>State-space models</span><span>Stability and Lyapunov</span><span>Computed-torque control</span><span>Force and impedance control</span><span>Flight control loops</span></span>
 </div>
 <div class="kb-card">
-<span class="kb-role"><b>04</b>0 of 3 written</span>
+<span class="kb-role"><b>04</b>0 of 6 written</span>
 <span class="kb-card-title">Actuators</span>
 <span class="kb-pillar-desc">Motors and drivers: where electrical signals become physical motion.</span>
-<span class="kb-chips kb-soon"><span>DC and BLDC motors</span><span>Motor drivers and PWM</span><span>Servos and steppers</span></span>
+<span class="kb-chips kb-soon"><span>DC and BLDC motors</span><span>Motor drivers and PWM</span><span>Servos and steppers</span><span>Gearboxes and transmissions</span><span>Hydraulic and pneumatic actuators</span><span>Electric powertrains</span></span>
 </div>
 </div>
 

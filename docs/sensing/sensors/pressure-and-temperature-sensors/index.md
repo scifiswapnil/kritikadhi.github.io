@@ -4,7 +4,7 @@ title: "Pressure and temperature sensors"
 summary: "Barometers turn air pressure into altitude (about 8 m per hPa) but drift with the weather, so drones fuse them with the accelerometer; temperature sensors (thermistors, RTDs, thermocouples, chip sensors) keep batteries and motors safe and let you correct other sensors' temperature drift."
 difficulty: beginner
 status: complete
-prerequisites: ["imu"]
+prerequisites: ["imu", "circuit-basics"]
 also_in: []
 tags: [barometer, pressure sensor, altimeter, altitude, complementary filter, temperature sensor, thermistor, rtd, thermocouple, internal sensors]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Pressure and temperature sensors
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [IMU](../imu/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [IMU](../imu/index.md), [Circuit basics](../../../foundations/electronics-and-embedded/circuit-basics/index.md)</p>
 
 <!-- /kb:meta -->
 

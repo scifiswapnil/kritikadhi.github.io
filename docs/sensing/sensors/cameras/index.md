@@ -18,7 +18,7 @@ added: 2026-12-20
 # Cameras
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">rotations and transforms</span> &nbsp;·&nbsp; **Also in:** [Computer Vision](../../computer-vision/index.md) &nbsp;·&nbsp; **Leads to:** [Depth cameras](../depth-cameras/index.md), [Image sensors and shutters](../image-sensors/index.md), [Optical flow sensors](../optical-flow-sensors/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Rotations and transforms](../../../foundations/mathematics/rotations-and-transforms/index.md) &nbsp;·&nbsp; **Also in:** [Computer Vision](../../computer-vision/index.md) &nbsp;·&nbsp; **Leads to:** [Visual SLAM and bundle adjustment](../../localization-and-mapping/visual-slam/index.md), [Depth cameras](../depth-cameras/index.md), [Image sensors and shutters](../image-sensors/index.md), [Optical flow sensors](../optical-flow-sensors/index.md)</p>
 
 <!-- /kb:meta -->
 

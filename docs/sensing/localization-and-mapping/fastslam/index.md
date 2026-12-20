@@ -4,6 +4,7 @@ title: "FastSLAM"
 summary: "SLAM with particles: each particle guesses the robot's path and, given that path, maps every landmark with its own tiny EKF. Scales far better than one giant EKF."
 difficulty: advanced
 status: draft
+order: 40
 prerequisites: ["slam", "particle-filter"]
 also_in: []
 tags: [slam, particle-filter, rao-blackwellization, pythonrobotics]
@@ -97,9 +98,16 @@ EKF SLAM: one update over a $2003 \times 2003$ covariance, about $4 \times 10^6$
 
 <p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/FastSLAM1">SLAM/FastSLAM1</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM/FastSLAM2">SLAM/FastSLAM2</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation of both versions.</p>
 
+!!! abstract "Go deeper in the SLAM Handbook"
+    The handbook's **Part I Prelude**, §I.4 (Past, Present and Future of SLAM), places filter-based methods
+    such as EKF SLAM and FastSLAM in the history of the field and explains why most modern systems moved
+    to factor-graph smoothing ([Factor graphs and MAP estimation](../factor-graphs/index.md)).
+    [Open the book (PDF page 29)](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release/blob/main/main.pdf){ target="_blank" }
+
 ## Learn more
 
 <!-- kb:resources -->
 - :material-code-braces: [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) <span class="kb-summary">· Atsushi Sakai and contributors · code · free</span><br><span class="kb-summary">Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder.</span>
+- :material-bookshelf: [SLAM Handbook: From Localization and Mapping to Spatial Intelligence](https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release) <span class="kb-summary">· Carlone, Kim, Barfoot, Cremers, Dellaert (eds.), Cambridge University Press · book · free</span><br><span class="kb-summary">The community reference on SLAM, free as a PDF. Factor graphs, Lie groups, robustness, dense maps, visual/lidar/radar/inertial SLAM and spatial AI. Each SLAM lesson here names the chapter to read next.</span>
 
 <!-- /kb:resources -->

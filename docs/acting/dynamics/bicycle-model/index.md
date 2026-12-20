@@ -4,7 +4,7 @@ title: "Bicycle model"
 summary: "Squash a four-wheeled car into a bicycle with one front and one rear wheel. Three lines of equations then predict how steering and speed move the car, which is all most planners and controllers need."
 difficulty: beginner
 status: draft
-prerequisites: ["mobile-robot-kinematics"]
+prerequisites: ["mobile-robot-kinematics", "differential-equations"]
 also_in: []
 tags: [vehicle, kinematics, ackermann, steering, bicycle-model, pythonrobotics]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Bicycle model
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Mobile robot kinematics](../../kinematics/mobile-robot-kinematics/index.md) &nbsp;·&nbsp; **Leads to:** [Path tracking](../../control/path-tracking/index.md), [Hybrid A* and state lattices](../../../thinking/motion-planning/hybrid-a-star/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Mobile robot kinematics](../../kinematics/mobile-robot-kinematics/index.md), [Differential equations](../../../foundations/mathematics/differential-equations/index.md) &nbsp;·&nbsp; **Leads to:** [Path tracking](../../control/path-tracking/index.md), [Hybrid A* and state lattices](../../../thinking/motion-planning/hybrid-a-star/index.md)</p>
 
 <!-- /kb:meta -->
 

@@ -4,7 +4,7 @@ title: "Extended Kalman filter"
 summary: "The Kalman filter for curved (nonlinear) models: linearise the motion and sensor models around the current guess with Jacobians, then run the usual predict and update."
 difficulty: intermediate
 status: draft
-prerequisites: ["kalman-filter", "mobile-robot-kinematics"]
+prerequisites: ["kalman-filter", "mobile-robot-kinematics", "calculus-essentials"]
 also_in: []
 tags: [estimation, localization, jacobian, pythonrobotics]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Extended Kalman filter
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Kalman filter](../kalman-filter/index.md), [Mobile robot kinematics](../../../acting/kinematics/mobile-robot-kinematics/index.md) &nbsp;·&nbsp; **Leads to:** [Sensor fusion](../sensor-fusion/index.md), [SLAM](../../localization-and-mapping/slam/index.md), [Unscented, cubature and ensemble Kalman filters](../sigma-point-kalman-filters/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Kalman filter](../kalman-filter/index.md), [Mobile robot kinematics](../../../acting/kinematics/mobile-robot-kinematics/index.md), [Calculus essentials](../../../foundations/mathematics/calculus-essentials/index.md) &nbsp;·&nbsp; **Leads to:** [SLAM](../../localization-and-mapping/slam/index.md), [Sensor fusion](../sensor-fusion/index.md), [Unscented, cubature and ensemble Kalman filters](../sigma-point-kalman-filters/index.md)</p>
 
 <!-- /kb:meta -->
 

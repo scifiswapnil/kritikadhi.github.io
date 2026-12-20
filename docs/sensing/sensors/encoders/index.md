@@ -4,7 +4,7 @@ title: "Encoders"
 summary: "How incremental and absolute encoders measure rotation, what PPR, CPR and quadrature mean, and why counts per loop limit how well you can measure slow speeds and odometry."
 difficulty: beginner
 status: complete
-prerequisites: []
+prerequisites: ["microcontrollers"]
 also_in: []
 tags: [encoder, quadrature, odometry, ppr, cpr, absolute encoder, incremental encoder, velocity estimation]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Encoders
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Microcontrollers](../../../foundations/electronics-and-embedded/microcontrollers/index.md) &nbsp;·&nbsp; **Leads to:** [Odometry](../../localization-and-mapping/odometry/index.md)</p>
 
 <!-- /kb:meta -->
 

@@ -4,7 +4,7 @@ title: "Lidar and radar"
 summary: "How lidar measures range by timing light and radar by FMCW chirps, what channels, angular resolution, range precision, reflectivity and range resolution mean on a datasheet, and when to pick which."
 difficulty: beginner
 status: complete
-prerequisites: []
+prerequisites: ["fourier-and-filtering"]
 also_in: []
 tags: [lidar, radar, time of flight, fmcw, doppler, point cloud, range resolution, angular resolution]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Lidar and radar
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Leads to:** [Occupancy grid mapping](../../localization-and-mapping/occupancy-grid-mapping/index.md), [Point cloud sampling and normals](../../computer-vision/point-cloud-processing/index.md), [Scan matching: ICP and NDT](../../localization-and-mapping/scan-matching/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Fourier and filtering](../../../foundations/mathematics/fourier-and-filtering/index.md) &nbsp;·&nbsp; **Leads to:** [Occupancy grid mapping](../../localization-and-mapping/occupancy-grid-mapping/index.md), [Scan matching: ICP and NDT](../../localization-and-mapping/scan-matching/index.md), [Point cloud sampling and normals](../../computer-vision/point-cloud-processing/index.md)</p>
 
 <!-- /kb:meta -->
 

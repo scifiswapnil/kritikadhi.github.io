@@ -4,7 +4,7 @@ title: "IMU"
 summary: "What an accelerometer and gyroscope really measure, how to read an IMU datasheet (noise density, random walk, bias instability, Allan deviation) and how to pick one for your robot."
 difficulty: beginner
 status: complete
-prerequisites: ["probability-and-gaussians"]
+prerequisites: ["probability-and-gaussians", "calculus-essentials"]
 also_in: []
 tags: [imu, accelerometer, gyroscope, magnetometer, mems, allan variance, noise, datasheet]
 resources:
@@ -17,7 +17,7 @@ added: 2026-12-20
 # IMU
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">probability and gaussians</span> &nbsp;·&nbsp; **Leads to:** [Magnetometers](../magnetometers/index.md), [Pressure and temperature sensors](../pressure-and-temperature-sensors/index.md), [Optical flow sensors](../optical-flow-sensors/index.md), [Sensor fusion](../../state-estimation/sensor-fusion/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Probability and Gaussians](../../../foundations/mathematics/probability-and-gaussians/index.md), [Calculus essentials](../../../foundations/mathematics/calculus-essentials/index.md) &nbsp;·&nbsp; **Leads to:** [IMU preintegration and visual-inertial odometry](../../localization-and-mapping/imu-preintegration/index.md), [Magnetometers](../magnetometers/index.md), [Pressure and temperature sensors](../pressure-and-temperature-sensors/index.md), [Optical flow sensors](../optical-flow-sensors/index.md), [Sensor fusion](../../state-estimation/sensor-fusion/index.md)</p>
 
 <!-- /kb:meta -->
 

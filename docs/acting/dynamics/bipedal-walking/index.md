@@ -14,7 +14,7 @@ added: 2026-12-20
 # Bipedal walking with the inverted pendulum
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">differential equations</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Differential equations](../../../foundations/mathematics/differential-equations/index.md)</p>
 
 <!-- /kb:meta -->
 

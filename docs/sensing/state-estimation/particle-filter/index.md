@@ -14,7 +14,7 @@ added: 2026-12-20
 # Particle filter
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">probability and gaussians</span>, [Kalman filter](../kalman-filter/index.md) &nbsp;·&nbsp; **Leads to:** [FastSLAM](../../localization-and-mapping/fastslam/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Probability and Gaussians](../../../foundations/mathematics/probability-and-gaussians/index.md), [Kalman filter](../kalman-filter/index.md) &nbsp;·&nbsp; **Leads to:** [FastSLAM](../../localization-and-mapping/fastslam/index.md)</p>
 
 <!-- /kb:meta -->
 
@@ -95,5 +95,6 @@ Normalised weights: 0.05, 0.91, 0.03. Effective sample size $1/(0.05^2+0.91^2+0.
 <!-- kb:resources -->
 - :material-bookshelf: [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python) <span class="kb-summary">· Roger Labbe · book · free</span>
 - :material-code-braces: [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) <span class="kb-summary">· Atsushi Sakai and contributors · code · free</span><br><span class="kb-summary">Python sample code for robotics algorithms (MIT License). Many Kritikadhi lessons and widgets are adapted from it; each one links to the exact source folder.</span>
+- :material-bookshelf: [Probabilistic Robotics](http://www.probabilistic-robotics.org/) <span class="kb-summary">· Sebastian Thrun, Wolfram Burgard and Dieter Fox · book</span><br><span class="kb-summary">The standard reference for Bayes filters, localization and mapping.</span>
 
 <!-- /kb:resources -->

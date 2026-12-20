@@ -4,7 +4,7 @@ title: "GNSS"
 summary: "How satellite positioning works from pseudoranges, where the metres of error come from, what DOP, CEP, RTK and TTFF mean on a receiver datasheet, and how GNSS fits into a robot's frames and filters."
 difficulty: beginner
 status: complete
-prerequisites: ["probability-and-gaussians"]
+prerequisites: ["probability-and-gaussians", "rotations-and-transforms"]
 also_in: []
 tags: [gnss, gps, galileo, beidou, glonass, rtk, dop, pseudorange, enu, ecef, navsatfix]
 resources:
@@ -16,7 +16,7 @@ added: 2026-12-20
 # GNSS
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">probability and gaussians</span> &nbsp;·&nbsp; **Leads to:** [Sensor fusion](../../state-estimation/sensor-fusion/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Probability and Gaussians](../../../foundations/mathematics/probability-and-gaussians/index.md), [Rotations and transforms](../../../foundations/mathematics/rotations-and-transforms/index.md) &nbsp;·&nbsp; **Leads to:** [Sensor fusion](../../state-estimation/sensor-fusion/index.md)</p>
 
 <!-- /kb:meta -->
 

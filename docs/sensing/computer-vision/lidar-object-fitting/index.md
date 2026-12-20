@@ -14,7 +14,7 @@ added: 2026-12-20
 # Clustering and shape fitting for lidar
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Point cloud sampling and normals](../point-cloud-processing/index.md), <span class="kb-missing" title="not written yet">optimization basics</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Point cloud sampling and normals](../point-cloud-processing/index.md), [Optimization basics](../../../foundations/mathematics/optimization-basics/index.md)</p>
 
 <!-- /kb:meta -->
 

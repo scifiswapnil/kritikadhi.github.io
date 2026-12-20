@@ -32,4 +32,12 @@ hide: [toc]
 <span class="kb-card-title">Jacobians</span>
 <span class="kb-pillar-desc">The Jacobian tells you how fast the hand moves when each joint turns a little. Invert it (carefully) and you can steer any arm&#x27;s hand toward a target step by step, and see where it gets stuck at singularities.</span>
 </a>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>05</b>coming soon</span>
+<span class="kb-card-title">Singularities and manipulability</span>
+</div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>06</b>coming soon</span>
+<span class="kb-card-title">Statics and the Jacobian transpose</span>
+</div>
 </div>

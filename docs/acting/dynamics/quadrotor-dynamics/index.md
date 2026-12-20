@@ -4,7 +4,7 @@ title: "Quadrotor dynamics"
 summary: "A quadrotor can only push along its own up-axis, so to move sideways it must tilt first. Newton's and Euler's equations plus a cascaded controller (position loop outside, attitude loop inside) let it follow a smooth trajectory."
 difficulty: intermediate
 status: draft
-prerequisites: ["rigid-body-dynamics", "pid-control"]
+prerequisites: ["rigid-body-dynamics", "pid-control", "rotations-and-transforms"]
 also_in: []
 tags: [dynamics, drone, quadrotor, underactuated, cascaded-control, pythonrobotics]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Quadrotor dynamics
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">rigid body dynamics</span>, [PID control](../../control/pid-control/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">rigid body dynamics</span>, [PID control](../../control/pid-control/index.md), [Rotations and transforms](../../../foundations/mathematics/rotations-and-transforms/index.md)</p>
 
 <!-- /kb:meta -->
 

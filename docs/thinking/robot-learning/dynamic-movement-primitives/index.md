@@ -5,7 +5,7 @@ summary: "Learn a motion from one demonstration and replay it toward a new goal 
 difficulty: intermediate
 status: draft
 prerequisites: ["imitation-learning", "differential-equations"]
-also_in: ["acting"]
+also_in: ["acting", "intelligence"]
 tags: [learning-from-demonstration, dmp, imitation, trajectory, pythonrobotics]
 resources: []
 added: 2026-12-20
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Dynamic movement primitives
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">imitation learning</span>, <span class="kb-missing" title="not written yet">differential equations</span> &nbsp;·&nbsp; **Also in:** [Acting](../../../acting/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">imitation learning</span>, [Differential equations](../../../foundations/mathematics/differential-equations/index.md) &nbsp;·&nbsp; **Also in:** [Acting](../../../acting/index.md), [Intelligence](../../../intelligence/index.md)</p>
 
 <!-- /kb:meta -->
 

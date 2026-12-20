@@ -4,7 +4,7 @@ title: "Magnetometers"
 summary: "Using the Earth's magnetic field as a compass: how Hall, magnetoresistive and fluxgate magnetometers work, hard and soft iron distortion, calibration by rotating the sensor, declination, tilt compensation, and why motors and steel ruin headings."
 difficulty: beginner
 status: complete
-prerequisites: ["imu"]
+prerequisites: ["imu", "linear-algebra-essentials"]
 also_in: []
 tags: [magnetometer, compass, heading, hall effect, magnetoresistive, fluxgate, hard iron, soft iron, declination, ahrs]
 resources:
@@ -15,7 +15,7 @@ added: 2026-12-20
 # Magnetometers
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [IMU](../imu/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [IMU](../imu/index.md), [Linear algebra essentials](../../../foundations/mathematics/linear-algebra-essentials/index.md)</p>
 
 <!-- /kb:meta -->
 

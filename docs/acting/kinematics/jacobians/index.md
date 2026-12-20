@@ -4,7 +4,7 @@ title: "Jacobians"
 summary: "The Jacobian tells you how fast the hand moves when each joint turns a little. Invert it (carefully) and you can steer any arm's hand toward a target step by step, and see where it gets stuck at singularities."
 difficulty: intermediate
 status: draft
-prerequisites: ["forward-kinematics", "inverse-kinematics", "linear-algebra-essentials"]
+prerequisites: ["forward-kinematics", "inverse-kinematics", "linear-algebra-essentials", "calculus-essentials"]
 also_in: []
 tags: [kinematics, jacobian, inverse-kinematics, singularity, manipulability, pythonrobotics]
 resources: []
@@ -14,7 +14,7 @@ added: 2026-12-20
 # Jacobians
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Forward kinematics](../forward-kinematics/index.md), [Inverse kinematics](../inverse-kinematics/index.md), <span class="kb-missing" title="not written yet">linear algebra essentials</span></p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="intermediate">●●○</span> intermediate &nbsp;·&nbsp; **Before this:** [Forward kinematics](../forward-kinematics/index.md), [Inverse kinematics](../inverse-kinematics/index.md), [Linear algebra essentials](../../../foundations/mathematics/linear-algebra-essentials/index.md), [Calculus essentials](../../../foundations/mathematics/calculus-essentials/index.md)</p>
 
 <!-- /kb:meta -->
 

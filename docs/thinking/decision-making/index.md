@@ -21,4 +21,8 @@ hide: [toc]
 <span class="kb-role"><b>02</b>coming soon</span>
 <span class="kb-card-title">Markov decision processes</span>
 </div>
+<div class="kb-card kb-card-soon">
+<span class="kb-role"><b>03</b>coming soon</span>
+<span class="kb-card-title">POMDPs and belief-space planning</span>
+</div>
 </div>

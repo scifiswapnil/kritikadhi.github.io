@@ -14,7 +14,7 @@ added: 2026-12-20
 # Kalman filter
 
 <!-- kb:meta -->
-<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** <span class="kb-missing" title="not written yet">probability and gaussians</span> &nbsp;·&nbsp; **Leads to:** [Extended Kalman filter](../extended-kalman-filter/index.md), [Particle filter](../particle-filter/index.md)</p>
+<p class="kb-meta" markdown="1"><span class="kb-level" title="beginner">●○○</span> beginner &nbsp;·&nbsp; **Before this:** [Probability and Gaussians](../../../foundations/mathematics/probability-and-gaussians/index.md) &nbsp;·&nbsp; **Leads to:** [Extended Kalman filter](../extended-kalman-filter/index.md), [Particle filter](../particle-filter/index.md)</p>
 
 <!-- /kb:meta -->
 
