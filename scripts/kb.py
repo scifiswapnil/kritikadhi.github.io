@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -192,33 +193,72 @@ def section_topics(a: dict, s: dict, topics: list[dict]) -> list[dict]:
     return sorted([t for t in topics if t["area"] == a["slug"] and t["subarea"] == s["slug"]], key=sort_key)
 
 
+def pillar_number(a: dict, areas: list[dict]) -> str:
+    if a.get("base"):
+        return "00"
+    pillars = [x for x in areas if not x.get("base")]
+    return f"{pillars.index(a) + 1:02d}" if a in pillars else ""
+
+
+def page_head(num: str, role: str, title: str, lead: str) -> list[str]:
+    return ['<div class="kb-pagehead">',
+            f'<span class="kb-role"><b>{num}</b>{esc(role)}</span>',
+            f"<h1>{esc(title)}</h1>",
+            f'<p class="kb-lead">{lead}</p>',
+            "</div>", ""]
+
+
+def esc(s) -> str:
+    return html.escape(str(s or ""), quote=True)
+
+
 def render_area(a: dict, topics: list[dict], areas_by: dict) -> str:
     d = a["slug"]
+    areas = list(areas_by.values())
     out = ["---", "generated: true", f"title: {yaml_str(a['title'])}", "hide: [toc]", "---", GEN_NOTE, ""]
-    out += [f"# {a['title']}", "", f'<p class="kb-lead">{a.get("description", "")}</p>', ""]
-    for s in a["subareas"]:
+    out += page_head(pillar_number(a, areas), a.get("role", ""), a["title"], esc(a.get("description", "")))
+    out.append('<div class="kb-cards">')
+    for i, s in enumerate(a["subareas"], 1):
         here = section_topics(a, s, topics)
-        title = f"[{s['title']}]({s['slug']}/index.md)" if here else s["title"]
-        out += [f"## {title}", ""]
-        if s.get("description"):
-            out += [s["description"], ""]
-        out += [topic_list(here, d)] if here else []
-        out += planned_line([p["title"] for p, m in planned_status(s, topics, d) if m is None])
-    loose = sorted([t for t in topics if t["area"] == d and t["subarea"] is None], key=sort_key)
-    if loose:
-        out += ["## Other topics", "", topic_list(loose, d)]
+        todo = [p["title"] for p, m in planned_status(s, topics, d) if m is None]
+        title = (f'<a class="kb-card-title" href="{s["slug"]}/">{esc(s["title"])}</a>' if here
+                 else f'<span class="kb-card-title">{esc(s["title"])}</span>')
+        out += ['<div class="kb-card">', f'<span class="kb-role"><b>{i:02d}</b>{len(here)} of {len(here) + len(todo)} written</span>',
+                title, f'<span class="kb-pillar-desc">{esc(s.get("description", ""))}</span>']
+        if here:
+            out.append('<ul class="kb-topics">' + "".join(
+                f'<li><a href="{rel(d, t["dir"])}/">{esc(t["title"])}</a>{level(t)}</li>' for t in here) + "</ul>")
+        if todo:
+            out.append('<span class="kb-chips kb-soon">' + "".join(f"<span>{esc(x)}</span>" for x in todo) + "</span>")
+        out.append("</div>")
+    out.append("</div>")
     related = sorted([t for t in topics if d in t["also_in"]], key=sort_key)
     if related:
-        out += ["## Also useful here", "", topic_list(related, d)]
+        out += ["", "## Also useful here", "", topic_list(related, d)]
     return "\n".join(out).rstrip() + "\n"
 
 
 def render_subarea(a: dict, s: dict, topics: list[dict], areas_by: dict) -> str:
     d = f"{a['slug']}/{s['slug']}"
-    out = ["---", "generated: true", f"title: {yaml_str(s['title'])}", "hide: [toc]", "---", GEN_NOTE, "",
-           f"# {s['title']}", "", f'<p class="kb-lead">Part of <a href="../">{a["title"]}</a>. {s.get("description", "")}</p>', "",
-           topic_list(section_topics(a, s, topics), d)]
-    out += planned_line([p["title"] for p, m in planned_status(s, topics, a["slug"]) if m is None])
+    here = section_topics(a, s, topics)
+    todo = [p["title"] for p, m in planned_status(s, topics, a["slug"]) if m is None]
+    out = ["---", "generated: true", f"title: {yaml_str(s['title'])}", "hide: [toc]", "---", GEN_NOTE, ""]
+    lead = f'{esc(s.get("description", ""))} <span class="kb-summary">Part of <a href="../">{esc(a["title"])}</a>.</span>'
+    out += page_head(pillar_number(a, list(areas_by.values())), a.get("title", ""), s["title"], lead)
+    out.append('<div class="kb-cards">')
+    n = 0
+    for t in here:
+        n += 1
+        st = "" if t.get("status") == "complete" else f'<span class="kb-status">{esc(t.get("status"))}</span>'
+        out += [f'<a class="kb-card kb-card-link" href="{t["dir"].split("/")[-1]}/">',
+                f'<span class="kb-role"><b>{n:02d}</b>{esc(t.get("difficulty", ""))} {level(t)}{st}</span>',
+                f'<span class="kb-card-title">{esc(t["title"])}</span>',
+                f'<span class="kb-pillar-desc">{esc(t.get("summary", ""))}</span>', "</a>"]
+    for x in todo:
+        n += 1
+        out += ['<div class="kb-card kb-card-soon">', f'<span class="kb-role"><b>{n:02d}</b>coming soon</span>',
+                f'<span class="kb-card-title">{esc(x)}</span>', "</div>"]
+    out.append("</div>")
     return "\n".join(out).rstrip() + "\n"
 
 

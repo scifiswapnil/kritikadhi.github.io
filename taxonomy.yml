@@ -24,18 +24,22 @@ areas:
     subareas:
       - slug: sensors
         title: Sensors
+        description: "The hardware a robot feels the world with, and what its numbers really mean."
         keywords: [sensor, imu, accelerometer, gyroscope, encoder, gps, gnss, lidar, camera, radar, ultrasonic, calibration, noise]
         planned: [IMU, Encoders, GNSS, Cameras, Lidar and radar]
       - slug: state-estimation
         title: State Estimation
+        description: "Blending noisy measurements and models into one best guess of the robot's state."
         keywords: [kalman, ekf, ukf, particle filter, complementary filter, estimation, sensor fusion, bayes filter]
         planned: [Kalman filter, Extended Kalman filter, Particle filter, Sensor fusion]
       - slug: localization-and-mapping
         title: Localization and Mapping
+        description: "Working out where you are while building a map of where you have been."
         keywords: [slam, localization, mapping, odometry, occupancy grid, pose graph, loop closure, visual odometry]
         planned: [Odometry, Occupancy grid mapping, SLAM]
       - slug: computer-vision
         title: Computer Vision
+        description: "Getting geometry and meaning out of camera images."
         keywords: [synthetic data, vision, image, pinhole, camera model, feature, stereo, epipolar, optical flow, point cloud, object detection, segmentation, yolo]
         planned: [Camera model and calibration, Feature matching, Object detection, Synthetic data for perception]
 
@@ -47,14 +51,17 @@ areas:
     subareas:
       - slug: motion-planning
         title: Motion Planning
+        description: "Finding a safe path through space and turning it into a trajectory."
         keywords: [path planning, a star, a*, dijkstra, rrt, prm, configuration space, collision, trajectory, spline, minimum snap, obstacle avoidance]
         planned: [Configuration space, A-star search, RRT, Trajectory generation]
       - slug: decision-making
         title: Decision Making
+        description: "Choosing what to do next, from simple state machines to decisions under uncertainty."
         keywords: [state machine, fsm, behavior tree, behaviour tree, task planning, mdp, pomdp, markov decision, value iteration]
         planned: [State machines and behaviour trees, Markov decision processes]
       - slug: robot-learning
         title: Robot Learning
+        description: "Robots that learn skills from trial, error and demonstration."
         keywords: [reinforcement learning, rl, ppo, imitation, behaviour cloning, sim to real, policy, llm, vla, foundation model, neural network]
         planned: [Reinforcement learning, Imitation learning, Sim-to-real transfer, Vision-language-action models]
 
@@ -66,18 +73,22 @@ areas:
     subareas:
       - slug: kinematics
         title: Kinematics
+        description: "The geometry of motion: where joints and wheels put the robot, ignoring forces."
         keywords: [kinematics, arm, manipulator, dh parameters, inverse kinematics, jacobian, singularity, differential drive, ackermann, mecanum, wheel]
         planned: [Forward kinematics, Inverse kinematics, Jacobians, Mobile robot kinematics]
       - slug: dynamics
         title: Dynamics of Robots and Vehicles
+        description: "Forces, torques and inertia: why robots and vehicles move the way they do."
         keywords: [dynamics, newton euler, lagrangian, inertia, vehicle dynamics, bicycle model, tire, tyre, slip, quadrotor, drone, quadcopter, aircraft, thrust]
         planned: [Rigid body dynamics, Bicycle model, Tire models, Quadrotor dynamics]
       - slug: control
         title: Control
+        description: "Feedback that keeps a robot on track despite disturbances and model errors."
         keywords: [control, pid, transfer function, feedback, root locus, bode, state space, lqr, mpc, model predictive, lyapunov, pure pursuit, stanley, path tracking]
         planned: [Transfer functions, Feedback and block diagrams, PID control, State-space models, LQR, Model predictive control, Path tracking]
       - slug: actuators
         title: Actuators
+        description: "Motors and drivers: where electrical signals become physical motion."
         keywords: [motor, dc motor, bldc, foc, servo, stepper, h bridge, esc, pwm, driver, hydraulic]
         planned: [DC and BLDC motors, Motor drivers and PWM, Servos and steppers]
 
@@ -90,14 +101,17 @@ areas:
     subareas:
       - slug: mathematics
         title: Mathematics
+        description: "Linear algebra, probability, calculus and rotations, explained for robotics."
         keywords: [matrix, vector, eigen, svd, probability, gaussian, bayes, derivative, ode, differential equation, optimization, gradient descent, rotation, quaternion, transform, fourier, frequency, laplace]
         planned: [Linear algebra essentials, Probability and Gaussians, Differential equations, Optimization basics, Rotations and transforms, Fourier and filtering]
       - slug: electronics-and-embedded
         title: Electronics and Embedded
+        description: "Circuits, microcontrollers and buses that run the robot underneath."
         keywords: [circuit, ohm, voltage, resistor, op amp, mosfet, microcontroller, mcu, stm32, arduino, esp32, gpio, interrupt, uart, i2c, spi, can bus, rtos, real time, battery, power]
         planned: [Circuit basics, Microcontrollers, Communication buses, Real-time systems]
       - slug: robot-software
         title: Robot Software
+        description: "ROS 2, simulation and the software that ties a robot together."
         keywords: [ros, ros2, ros 2, middleware, nav2, moveit, simulation, simulator, gazebo, mujoco, isaac, gpu, cuda, architecture]
         planned: [ROS 2 basics, Navigation and manipulation stacks, Simulation, Accelerated robotics with GPUs]
 
