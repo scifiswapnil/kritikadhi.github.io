@@ -71,6 +71,13 @@ cells by their distance to the nearest wall.
 
 <div class="kb-widget" data-widget="occupancy-grid"></div>
 
+**Other grids for obstacles.** A *Gaussian grid map* stores how likely each cell is to be occupied given
+uncertain obstacle points, $1 - \Phi(d/\sigma)$ for distance $d$ to the nearest point. A *distance map* stores
+the distance to the nearest obstacle in every cell (negative inside obstacles for a *signed* distance field),
+which planners use for instant clearance checks.
+
+<div class="kb-widget" data-widget="grid-maps"></div>
+
 ## Worked example
 
 $\ell_\text{hit} = 0.9$. A cell hit by three beams and passed by one ($\ell_\text{free} = 0.4$):
@@ -91,7 +98,7 @@ it to $\ell = 1.9$, $p = 0.87$: the cell remembers the majority.
 - Grids assume the robot's pose is known. Estimating the pose at the same time is [SLAM](../slam/index.md).
 - A distance map (distance transform) of the grid speeds up planning, collision checks and scan matching.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/lidar_to_grid_map">lidar_to_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/ray_casting_grid_map">ray_casting_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/gaussian_grid_map">gaussian_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/grid_map_lib">grid_map_lib</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/DistanceMap">DistanceMap</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/lidar_to_grid_map">lidar_to_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/ray_casting_grid_map">ray_casting_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/gaussian_grid_map">gaussian_grid_map</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/grid_map_lib">grid_map_lib</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping/DistanceMap">DistanceMap</a> by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations.</p>
 
 ## Learn more
 

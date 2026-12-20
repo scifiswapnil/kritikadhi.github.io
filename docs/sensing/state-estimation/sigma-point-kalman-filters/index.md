@@ -74,6 +74,11 @@ filter's ellipse and mean (filled dot) to the black one. Rings are the sigma/cub
 
 <div class="kb-widget" data-widget="sigma-points"></div>
 
+**All four filters localising the same robot.** Same noisy odometry and GPS fixes fed to an EKF, UKF, CKF and
+EnKF at once. Make the fixes rare and the heading noisy to see where linearisation starts to hurt.
+
+<div class="kb-widget" data-widget="sigma-localization"></div>
+
 ## Worked example
 
 $n = 2$ (range, bearing), $\lambda = 1$, $\Sigma = \mathrm{diag}(0.4^2, 0.52^2)$ (30° bearing noise).
@@ -96,7 +101,7 @@ The EKF keeps the mean at exactly $r$ on the arc, which is too far out.
 - EnKF uses random samples and scales to very large states.
 - When the distribution becomes multi-modal (two possible places), no Gaussian fits: use a [particle filter](../particle-filter/index.md).
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/unscented_kalman_filter">unscented_kalman_filter</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/cubature_kalman_filter">cubature_kalman_filter</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/ensemble_kalman_filter">ensemble_kalman_filter</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/unscented_kalman_filter">unscented_kalman_filter</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/cubature_kalman_filter">cubature_kalman_filter</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/ensemble_kalman_filter">ensemble_kalman_filter</a> by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations.</p>
 
 ## Learn more
 

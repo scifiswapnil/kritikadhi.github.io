@@ -71,6 +71,12 @@ Four stacked plots: position, velocity, acceleration (red lines are the limit) a
 
 <div class="kb-widget" data-widget="quintic"></div>
 
+**A speed profile along a path.** Given a geometric path (here four η³ spline segments), choose speed over time
+with limits on speed, acceleration *and* jerk. The result is the classic S-curve: jerk switches between
+$\pm j_\text{max}$ and zero, so acceleration ramps instead of jumping.
+
+<div class="kb-widget" data-widget="eta3-trajectory"></div>
+
 ## Worked example
 
 Rest to rest ($v_0 = v_T = 0$, zero accelerations), 10 m in $T = 4$ s. The solution is the classic minimum-jerk
@@ -91,7 +97,7 @@ $\dot x = 10 \cdot 30\tau^2(1-\tau)^2 / T = 1.875 \cdot 10/4 = 4.69$ m/s. Peak a
 - Planners search over $T$ (and end states) to respect limits; see [Frenet planning](../frenet-optimal-trajectory/index.md).
 - Optimisation-based generation adjusts a model's inputs until the simulated motion hits a target state.
 
-<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/QuinticPolynomialsPlanner">QuinticPolynomialsPlanner</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ModelPredictiveTrajectoryGenerator">ModelPredictiveTrajectoryGenerator</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/LQRPlanner">LQRPlanner</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/Eta3SplineTrajectory">Eta3SplineTrajectory</a> by Atsushi Sakai and contributors (MIT License). The widget is a browser re-implementation.</p>
+<p class="kb-credit">Covers PythonRobotics <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/QuinticPolynomialsPlanner">QuinticPolynomialsPlanner</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/ModelPredictiveTrajectoryGenerator">ModelPredictiveTrajectoryGenerator</a>, <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/LQRPlanner">LQRPlanner</a> and <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/Eta3SplineTrajectory">Eta3SplineTrajectory</a> by Atsushi Sakai and contributors (MIT License). The widgets are browser re-implementations.</p>
 
 ## Learn more
 

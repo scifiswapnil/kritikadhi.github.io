@@ -107,6 +107,9 @@ extra_javascript:
   - assets/widgets/arm-rrt.js
   - assets/widgets/eta3-spline.js
   - assets/widgets/multi-robot-grid.js
+  - assets/widgets/grid-maps.js
+  - assets/widgets/eta3-trajectory.js
+  - assets/widgets/sigma-localization.js
   - assets/widgets/occupancy-grid.js
   - assets/widgets/icp-matching.js
   - assets/widgets/ekf-slam.js
