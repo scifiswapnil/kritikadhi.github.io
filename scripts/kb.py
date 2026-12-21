@@ -315,44 +315,35 @@ def pillar_card(a: dict, num: str, cls: str = "kb-pillar") -> list[str]:
 
 
 def render_dashboard(areas: list[dict], topics: list[dict], areas_by: dict) -> str:
-    """Block diagram: Sensing -> Thinking -> Acting, with an Intelligence layer above that trades data
-    with every block. Acting's output (the world's response) returns up to Intelligence, and the whole
-    thing stands on a Foundations slab. `top: true` areas form the layer, `base: true` areas the slab;
-    a top area's `connects:` maps each pillar slug to the label on its link."""
+    """Numbered block diagram. 00 Foundations at the top is where you start; it feeds 01 Sensing ->
+    02 Thinking -> 03 Acting; underneath, the Intelligence layer trades data with each of the three.
+    `base: true` areas form the top slab, `top: true` areas the layer underneath; a top area's
+    `connects:` maps each pillar slug to the label on its link."""
     pillars = [a for a in areas if not a.get("base") and not a.get("top")]
     tops = [a for a in areas if a.get("top")]
     base = [a for a in areas if a.get("base")]
-    out = ["", '<div class="kb-house">']
+    out = ["", '<div class="kb-house">', f'<div class="kb-cycle" style="--kb-n:{len(pillars)}">']
+    for a in base:
+        out += pillar_card(a, "00", "kb-pillar kb-foundation")
+    if base and pillars:
+        out.append('<span class="kb-feed" aria-hidden="true"><i></i><em>00 &rarr; 01<span> &nbsp;start the loop</span></em></span>')
+    for i, a in enumerate(pillars):
+        out += pillar_card(a, f"{i + 1:02d}")
+        if i < len(pillars) - 1:
+            out.append(f'<span class="kb-wire" aria-hidden="true"><i></i><em>{i + 1:02d} &rarr; {i + 2:02d}</em></span>')
     if tops:
-        out.append(f'<div class="kb-cycle" style="--kb-n:{len(pillars)}">')
-        for a in tops:
-            out += pillar_card(a, pillar_number(a, areas), "kb-pillar kb-intel")
         links = {}
         for a in tops:
             links.update(a.get("connects") or {})
         for i, a in enumerate(pillars):
             label = esc(links.get(a["slug"], ""))
             out.append(f'<span class="kb-link" style="grid-column:{2 * i + 1}" aria-hidden="true"><i></i><em>{label}</em></span>')
-        for i, a in enumerate(pillars):
-            out += pillar_card(a, f"{i + 1:02d}")
-            if i < len(pillars) - 1:
-                out.append('<span class="kb-wire" aria-hidden="true"><i></i></span>')
-        out += ['<span class="kb-return kb-return-up" aria-hidden="true"><em>the world responds</em></span>',
-                '<span class="kb-return kb-return-out" aria-hidden="true"></span>',
-                "</div>",
-                '<p class="kb-cycle-note">What happens after acting flows back up to Intelligence, '
-                "which feeds every block, and the loop starts again.</p>"]
-    else:
-        out.append('<div class="kb-loop">')
-        for i, a in enumerate(pillars):
-            out += pillar_card(a, f"{i + 1:02d}")
-            if i < len(pillars) - 1:
-                out.append('<span class="kb-wire" aria-hidden="true"><i></i></span>')
-        out.append("</div>")
-        if len(pillars) > 1:
-            out.append('<div class="kb-feedback" aria-hidden="true"><span>the world responds, and the loop starts again</span></div>')
-    for a in base:
-        out += pillar_card(a, "00", "kb-pillar kb-foundation")
+        for a in tops:
+            out += pillar_card(a, pillar_number(a, areas), "kb-pillar kb-intel")
+    out.append("</div>")
+    if tops:
+        out.append('<p class="kb-cycle-note">Start at 00, then follow 01 &rarr; 02 &rarr; 03. '
+                   "What the robot does changes what it senses next, and Intelligence learns from every pass.</p>")
     out += ["</div>", ""]
     return "\n".join(out) + "\n"
 
@@ -431,22 +422,102 @@ def render_resources_block(t: dict, lib: dict) -> str:
     return "\n" + "\n".join(resource_line(r) for r in res) + "\n\n"
 
 
+KIND_LABEL = {"course": "Course", "book": "Book", "video": "Video", "docs": "Docs", "code": "Code", "tool": "Tool",
+              "paper": "Paper"}
+
+
 def render_library(lib: dict, areas: list[dict], topics: list[dict]) -> str:
+    """Resources page: a shelf per pillar in flow order (00 Foundations first), cards grouped by the
+    section their lessons live in. A resource whose lessons span three or more pillars goes on the
+    "Across the whole loop" shelf. `pillar:` in resources.yml is only the fallback for one with no lessons."""
     topics_by = {t["id"]: t for t in topics}
+    planned = planned_index(areas)
+    areas_by = {a["slug"]: a for a in areas}
+    flow = ([a for a in areas if a.get("base")] + [a for a in areas if not a.get("base") and not a.get("top")]
+            + [a for a in areas if a.get("top")])
+    nums = {a["slug"]: pillar_number(a, areas) for a in areas}
     d = "resources"
-    out = ["---", "generated: true", 'title: "Resources"', "hide: [toc]", "---", GEN_NOTE, "",
-           "# Resources", "",
-           '<p class="kb-lead">Courses, docs and tools from around the web that are worth your time. '
-           "Each lesson also lists the ones relevant to it.</p>", ""]
-    groups: dict[str, list] = {}
+
+    def where(tid: str) -> tuple[str, str] | None:
+        if tid in topics_by:
+            t = topics_by[tid]
+            return t["area"], t["subarea"] or ""
+        if tid in planned:
+            return planned[tid]["area"]["slug"], planned[tid]["subarea"]["slug"]
+        return None
+
+    def most(items: list[str], order: list[str]) -> str:
+        return max(sorted(set(items), key=lambda x: order.index(x) if x in order else 99), key=items.count)
+
+    order = [a["slug"] for a in flow]
+    shelves: dict[str, dict[str, list]] = {}
     for r in lib.values():
-        groups.setdefault(r.get("pillar", "general"), []).append(r)
-    order = [a["slug"] for a in areas] + ["general"]
-    titles = {a["slug"]: a["title"] for a in areas} | {"general": "General"}
-    for g in sorted(groups, key=lambda g: order.index(g) if g in order else 99):
-        out += [f"## {titles.get(g, g.title())}", ""]
-        out += [resource_line(r, d, topics_by) for r in sorted(groups[g], key=lambda r: r["title"].lower())]
+        spots = [w for w in (where(i) for i in r.get("topics") or []) if w]
+        pillars = [w[0] for w in spots]
+        if len(set(pillars)) >= 3:
+            g, sec = "general", ""
+        elif pillars:
+            g = most(pillars, order)
+            secs = [w[1] for w in spots if w[0] == g]
+            sec = most(secs, [x["slug"] for x in areas_by[g]["subareas"]])
+        else:
+            g, sec = r.get("pillar", "general"), ""
+            g = g if g in areas_by else "general"
+        shelves.setdefault(g, {}).setdefault(sec, []).append(r)
+
+    def card(r: dict) -> list[str]:
+        kind = r.get("kind", "")
+        top = f'<span class="kb-res-kind">{KIND_ICON.get(kind, ":material-link-variant:")} {KIND_LABEL.get(kind, "Link")}</span>'
+        if r.get("free"):
+            top += '<span class="kb-res-free">Free</span>'
+        title = f"[{esc(r['title'])}]({r['url']}){{ .kb-res-title }}" if r.get("url") else f'<span class="kb-res-title">{esc(r["title"])}</span>'
+        out = [f'<div class="kb-res" data-kind="{esc(kind or "link")}" markdown="1">', top, "", title]
+        if r.get("by"):
+            out.append(f'<span class="kb-res-by">{esc(r["by"])}</span>')
         out.append("")
+        if r.get("note"):
+            out += [f'<p class="kb-res-note">{esc(r["note"])}</p>', ""]
+        links = [f"[{topics_by[i]['title']}]({rel(d, topics_by[i]['file'])})" for i in r.get("topics") or [] if i in topics_by]
+        if len(links) > 3:
+            out += [f'<details class="kb-res-used" markdown="1">', f"<summary>Used in {len(links)} lessons</summary>", "",
+                    ", ".join(links), "", "</details>", ""]
+        elif links:
+            out += [f'<p class="kb-res-used" markdown="1">Used in {", ".join(links)}</p>', ""]
+        out += ["</div>", ""]
+        return out
+
+    names = {a["slug"]: a["title"] for a in areas} | {"general": "Across the whole loop"}
+    groups = [g for g in order + ["general"] if g in shelves]
+    count = {g: sum(len(v) for v in shelves[g].values()) for g in groups}
+    out = ["---", "generated: true", 'title: "Resources"', "hide: [navigation, toc]", "---", GEN_NOTE, "",
+           "# Resources", "",
+           '<p class="kb-lead">Courses, books, docs and tools from around the web that are worth your time, '
+           "shelved in the same order as the site. Each lesson also lists the ones relevant to it.</p>", "",
+           '<nav class="kb-res-map">']
+    for g in groups:
+        num = nums.get(g, "") or "All"
+        out.append(f'<a href="#{g}"><b>{num}</b><span>{esc(names[g])}</span><em>{count[g]}</em></a>')
+    out += ["</nav>", "", '<div class="kb-widget" data-widget="resource-filter"></div>', ""]
+    for g in groups:
+        num = nums.get(g, "") or "All"
+        desc = areas_by[g].get("role", "") if g in areas_by else "Resources that cover most of the site"
+        out += [f'<section class="kb-res-shelf" id="{g}" markdown="1">',
+                f'<h2 class="kb-res-head"><b>{num}</b>{esc(names[g])}<span>{esc(desc)} &middot; {count[g]}</span></h2>', ""]
+        subs = areas_by[g]["subareas"] if g in areas_by else []
+        sec_order = [x["slug"] for x in subs] + [""]
+        sec_title = {x["slug"]: x["title"] for x in subs}
+        for sec in sorted(shelves[g], key=lambda x: sec_order.index(x) if x in sec_order else 99):
+            out.append('<div class="kb-res-section" markdown="1">')
+            if sec and len(shelves[g]) > 1:
+                out.append(f'<h3 class="kb-res-sub">{esc(sec_title.get(sec, sec))}</h3>')
+            elif not sec and len(shelves[g]) > 1:
+                out.append('<h3 class="kb-res-sub">Other</h3>')
+            out += ['<div class="kb-res-grid" markdown="1">', ""]
+            kinds = list(KIND_LABEL)
+            for r in sorted(shelves[g][sec], key=lambda r: (kinds.index(r["kind"]) if r.get("kind") in kinds else 99, r["title"].lower())):
+                out += card(r)
+            out += ["</div>", "</div>", ""]
+        out += ["</section>", ""]
     return "\n".join(out).rstrip() + "\n"
 
 

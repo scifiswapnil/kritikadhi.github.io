@@ -117,16 +117,6 @@ resources:
 
   - id: python-robotics
     title: PythonRobotics
-    by: Atsushi Sakai
-    url: https://github.com/AtsushiSakai/PythonRobotics
-    kind: code
-    free: true
-    pillar: general
-    note: Short, runnable Python implementations of classic robotics algorithms.
-    topics: [a-star-search, rrt, slam, path-tracking]
-
-  - id: python-robotics
-    title: PythonRobotics
     by: Atsushi Sakai and contributors
     url: https://github.com/AtsushiSakai/PythonRobotics
     kind: code

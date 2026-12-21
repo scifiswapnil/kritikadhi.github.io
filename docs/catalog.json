@@ -137,7 +137,7 @@
     {
       "slug": "intelligence",
       "title": "Intelligence",
-      "description": "Machine learning and AI sit above the loop. They learn from what the robot senses, does and sees happen, and feed better perception, decisions and control back into every block.",
+      "description": "Machine learning and AI run underneath the loop. They learn from what the robot senses, does and sees happen, and feed better perception, decisions and control back into every block.",
       "subareas": [
         {
           "slug": "machine-learning",

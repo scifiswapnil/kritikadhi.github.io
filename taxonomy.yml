@@ -3,12 +3,12 @@
 #
 # Every system is input -> processing -> output. For a robot that is
 #   SENSING (input)  ->  THINKING (processing)  ->  ACTING (output)
-# with INTELLIGENCE (ML and AI) as a layer above that learns from and feeds all three,
+# with INTELLIGENCE (ML and AI) as a layer underneath that learns from and feeds all three,
 # and FOUNDATIONS (prerequisites) underneath. Every topic belongs to one of those.
 #
 # - Top level = pillars, shown as blocks on the home page (order = order on the site).
-#   `base: true` draws a pillar as the wide slab under the others (Foundations).
-#   `top: true` draws it as the layer above them (Intelligence); its `connects:` labels the
+#   `base: true` draws a pillar as step 00, the wide slab at the top where you start (Foundations).
+#   `top: true` draws it as the layer underneath the loop (Intelligence); its `connects:` labels the
 #   two-way link to each pillar.
 #   Pillars sit under Home in the menu; `tab: true` would give one its own top-bar tab.
 # - Sections become folders:   docs/<pillar>/<section>/<topic>/index.md
@@ -110,7 +110,7 @@ areas:
     role: Learning and AI
     top: true
     icon: material/creation-outline
-    description: Machine learning and AI sit above the loop. They learn from what the robot senses, does and sees happen, and feed better perception, decisions and control back into every block.
+    description: Machine learning and AI run underneath the loop. They learn from what the robot senses, does and sees happen, and feed better perception, decisions and control back into every block.
     connects:
       sensing: learned perception
       thinking: learned decisions

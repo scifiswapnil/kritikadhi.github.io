@@ -1,6 +1,6 @@
 ---
 title: Ask
-hide: [toc]
+hide: [navigation, toc]
 ---
 
 # Ask

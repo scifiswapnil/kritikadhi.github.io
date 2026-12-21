@@ -27,7 +27,7 @@ docs/catalog.json                generated, machine-readable index of every topi
 ```
 
 The site has three pillars, **Sensing** (input), **Thinking** (processing) and **Acting** (output), with
-**Intelligence** (machine learning and AI) as a layer above that learns from and feeds all three, plus
+**Intelligence** (machine learning and AI) as a layer underneath that learns from and feeds all three, plus
 **Foundations** for prerequisites like maths and electronics. Each pillar is split into a few sections.
 
 Each topic has **exactly one home folder**. If it matters to another pillar too, list it in `also_in` and

@@ -1,6 +1,6 @@
 # Working on Kritikadhi
 
-Robotics learning portal built with MkDocs Material. Structure: Sensing (input) -> Thinking (processing) -> Acting (output), with Intelligence (ML and AI, `top: true`) as a layer above that trades data with all three, plus Foundations underneath. Keep the UI minimal and the topic list short. Read README.md and docs/guide/index.md first.
+Robotics learning portal built with MkDocs Material. Structure: Sensing (input) -> Thinking (processing) -> Acting (output), with Intelligence (ML and AI, `top: true`) as a layer underneath that trades data with all three, plus Foundations as step 00 at the top. Keep the UI minimal and the topic list short. Read README.md and docs/guide/index.md first.
 
 ## When asked to add or learn a topic ("today I want to learn X")
 

@@ -1,6 +1,6 @@
 ---
 title: Applications
-hide: [toc]
+hide: [navigation, toc]
 ---
 
 # Applications

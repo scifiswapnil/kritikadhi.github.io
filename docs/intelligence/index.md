@@ -8,7 +8,7 @@ hide: [toc]
 <div class="kb-pagehead">
 <span class="kb-role"><b>04</b>Learning and AI</span>
 <h1>Intelligence</h1>
-<p class="kb-lead">Machine learning and AI sit above the loop. They learn from what the robot senses, does and sees happen, and feed better perception, decisions and control back into every block.</p>
+<p class="kb-lead">Machine learning and AI run underneath the loop. They learn from what the robot senses, does and sees happen, and feed better perception, decisions and control back into every block.</p>
 </div>
 
 <div class="kb-cards">

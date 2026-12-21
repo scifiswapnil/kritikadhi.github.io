@@ -81,6 +81,7 @@ extra_javascript:
   - assets/js/kb-plot.js
   - assets/widgets/pid-tuner.js
   - assets/widgets/ask-form.js
+  - assets/widgets/resource-filter.js
   - assets/widgets/kalman-1d.js
   - assets/widgets/ekf-localization.js
   - assets/widgets/sigma-points.js
