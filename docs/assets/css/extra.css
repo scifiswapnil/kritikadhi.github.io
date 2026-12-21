@@ -152,9 +152,9 @@ body:has(.kb-house) .md-main {
 @media (prefers-reduced-motion: reduce) { .kb-wire i { animation: none; display: none; } .kb-pillar { transition: none; } }
 
 /* Numbered flow. Grid columns: pillar, wire, pillar, wire, pillar.
-   Rows: 00 Foundations, feed arrow, 01-03 pillars, two-way links, Intelligence layer. */
+   Rows: 00 Foundations, gap, 01-03 pillars, two-way links, Intelligence layer. */
 .kb-cycle { display: grid; grid-template-columns: 1fr 2.6rem 1fr 2.6rem 1fr;
-  grid-template-rows: auto 3.4rem auto 3.4rem auto; align-items: stretch; }
+  grid-template-rows: auto 1.6rem auto 3.4rem auto; align-items: stretch; }
 .kb-cycle > .kb-foundation { grid-row: 1; grid-column: 1 / 6; margin-top: 0; }
 .kb-cycle > .kb-pillar:not(.kb-intel):not(.kb-foundation) { grid-row: 3; }
 .kb-cycle > .kb-wire { grid-row: 3; }
@@ -166,14 +166,7 @@ body:has(.kb-house) .md-main {
 .kb-wire em { position: absolute; left: 50%; bottom: .55rem; transform: translateX(-50%); white-space: nowrap; font-style: normal;
   font-family: var(--md-code-font-family); font-size: .5rem; letter-spacing: .04em; color: var(--md-default-fg-color--lighter); }
 
-/* 00 -> 01: down from Foundations into the first block of the loop */
-.kb-feed { grid-row: 2; grid-column: 1; position: relative; justify-self: center; width: 2px; background: var(--kb-line); }
-.kb-feed::after { content: ""; position: absolute; left: -5px; bottom: -1px; border: 6px solid transparent;
-  border-top: 7px solid var(--md-default-fg-color--lighter); border-bottom: 0; }
-.kb-feed i { position: absolute; left: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--kb-violet);
-  box-shadow: 0 0 10px var(--kb-violet); animation: kb-down 2.4s linear infinite; }
-@keyframes kb-down { from { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 6px); opacity: 0; } }
-.kb-feed em, .kb-link em { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); white-space: nowrap; font-style: normal;
+.kb-link em { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); white-space: nowrap; font-style: normal;
   font-family: var(--md-code-font-family); font-size: .56rem; letter-spacing: .08em; color: var(--md-default-fg-color--lighter); }
 
 .kb-intel { grid-row: 5; grid-column: 1 / 6; text-align: center; align-items: center;
@@ -199,15 +192,14 @@ body:has(.kb-house) .md-main {
 
 @media (max-width: 50rem) {
   .kb-cycle { display: flex; flex-direction: column; }
-  .kb-feed { height: 2.4rem; align-self: center; }
-  .kb-feed em span { display: none; }
+  .kb-cycle > .kb-foundation { margin-bottom: 1.6rem; }
   .kb-wire em { left: .7rem; bottom: auto; top: 50%; transform: translateY(-50%); }
   .kb-link { height: 2.4rem; align-self: center; }
   .kb-link ~ .kb-link { display: none; }
   .kb-link em { font-size: 0; }
   .kb-link em::after { content: "learns from and feeds every block"; font-size: .56rem; }
 }
-@media (prefers-reduced-motion: reduce) { .kb-link i, .kb-feed i { animation: none; display: none; } }
+@media (prefers-reduced-motion: reduce) { .kb-link i { animation: none; display: none; } }
 
 /* ---------- pillar + section pages ---------- */
 .kb-lead { font-size: .95rem; color: var(--md-default-fg-color--light); max-width: 40rem; }

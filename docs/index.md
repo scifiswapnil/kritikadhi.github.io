@@ -26,7 +26,6 @@ Each lesson here belongs to one of those blocks, with equations you can see, in 
 <span class="kb-pillar-desc">The maths, electronics and software every block stands on. Dip in whenever a lesson needs it.</span>
 <span class="kb-chips"><span>Mathematics</span><span>Electronics and Embedded</span><span>Programming</span><span>Robot Software</span></span>
 </a>
-<span class="kb-feed" aria-hidden="true"><i></i><em>00 &rarr; 01<span> &nbsp;start the loop</span></em></span>
 <a class="kb-pillar" href="sensing/">
 <span class="kb-role"><b>01</b>Input</span>
 <span class="kb-pillar-title">Sensing</span>

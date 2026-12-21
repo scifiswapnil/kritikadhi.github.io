@@ -315,7 +315,7 @@ def pillar_card(a: dict, num: str, cls: str = "kb-pillar") -> list[str]:
 
 
 def render_dashboard(areas: list[dict], topics: list[dict], areas_by: dict) -> str:
-    """Numbered block diagram. 00 Foundations at the top is where you start; it feeds 01 Sensing ->
+    """Numbered block diagram. 00 Foundations at the top is where you start (no arrows); then 01 Sensing ->
     02 Thinking -> 03 Acting; underneath, the Intelligence layer trades data with each of the three.
     `base: true` areas form the top slab, `top: true` areas the layer underneath; a top area's
     `connects:` maps each pillar slug to the label on its link."""
@@ -325,8 +325,6 @@ def render_dashboard(areas: list[dict], topics: list[dict], areas_by: dict) -> s
     out = ["", '<div class="kb-house">', f'<div class="kb-cycle" style="--kb-n:{len(pillars)}">']
     for a in base:
         out += pillar_card(a, "00", "kb-pillar kb-foundation")
-    if base and pillars:
-        out.append('<span class="kb-feed" aria-hidden="true"><i></i><em>00 &rarr; 01<span> &nbsp;start the loop</span></em></span>')
     for i, a in enumerate(pillars):
         out += pillar_card(a, f"{i + 1:02d}")
         if i < len(pillars) - 1:
